@@ -17,6 +17,7 @@ import {
   EXTRA_PARENTS,
   INTRINSIC_COMPONENTS,
   LEVELS,
+  PART_ROLES,
   SUMMARIES,
 } from "./overrides.js";
 
@@ -132,6 +133,16 @@ const categoryOf = (name: string): string => {
   return "Other";
 };
 
+/** "The header area of Card." for `CardHeader`, when nothing better is written. */
+function partSummary(component: GeneratedComponent): string | undefined {
+  if (!component.partOf || SUMMARIES[component.name] || component.description)
+    return undefined;
+  const role = PART_ROLES[component.name.slice(component.partOf.length)];
+  return role
+    ? `${role} ${component.partOf}.`
+    : `A part of ${component.partOf}.`;
+}
+
 /** Merges the generated component list with the hand-written overrides. */
 export function buildRegistry(source: GeneratedRegistry = generated): Registry {
   const byGeneratedName = new Map(source.components.map((c) => [c.name, c]));
@@ -163,6 +174,7 @@ export function buildRegistry(source: GeneratedRegistry = generated): Registry {
       level,
       category,
       summary:
+        partSummary(component) ??
         SUMMARIES[component.name] ??
         (component.description?.trim() ||
           `${component.name} from ${source.package.name}.`),

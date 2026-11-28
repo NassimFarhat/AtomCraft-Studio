@@ -392,6 +392,41 @@ export const NOT_IN_PALETTE: readonly string[] = [
 ];
 
 export const SUMMARIES: Record<string, string> = {
+  ActivityFeed:
+    "A chronological list of events with a title, time and status tone.",
+  BottomNavigation:
+    "Primary navigation pinned to the bottom of the screen on phones.",
+  Carousel:
+    "Shows one slide at a time with previous and next controls and announcements.",
+  Chart:
+    "A bar or line chart for one series, with an accessible data table behind it.",
+  Chat: "A message thread with an input to send new messages.",
+  CommentsThread: "A list of comments with a form to add one.",
+  DataList: "A list of items, each with a title, a description and a value.",
+  DescriptionList: "Term and description pairs, in one to three columns.",
+  FileManager:
+    "Browse files and folders with open, download and delete actions.",
+  FormDescription: "Helper text that explains a form or a section of it.",
+  Kanban:
+    "Columns of cards, with an accessible control to move a card between columns.",
+  LoadingOverlay: "Covers content with a spinner while it loads.",
+  Map: "A lightweight canvas that places labelled markers on an optional image.",
+  MapView: "Same as Map: labelled markers on an optional image.",
+  MultiStepForm:
+    "A form split into steps with previous, next and complete actions.",
+  NavigationRail: "Compact vertical navigation with icons, for wide screens.",
+  NotificationCenter:
+    "A list of notifications that can be marked read or dismissed.",
+  OfflineIndicator:
+    "Tells people when the connection drops and when it comes back.",
+  OnboardingTour: "A guided series of steps that introduces an interface.",
+  PaginationControls: "Previous, next and page buttons for paged content.",
+  PricingTable: "Plans side by side with price, features and a call to action.",
+  ProgressOverlay: "Covers content with a progress bar during a long task.",
+  SkipLink: "A link, visible on focus, that jumps past repeated navigation.",
+  TableToolbar: "Search, filters, actions and column visibility above a table.",
+  Timeline: "Events in order along a line, with time and status tone.",
+  ValidationMessage: "An inline warning or error message tied to a field.",
   Button:
     "The primary action control, in five variants, six tones and four sizes.",
   IconButton:
@@ -900,6 +935,32 @@ export const ALLOWED_CHILDREN: Record<string, readonly string[]> = {
 export const EXTRA_PARENTS: Record<string, readonly string[]> = {
   CollapsibleTrigger: ["Collapsible", "Disclosure"],
   CollapsibleContent: ["Collapsible", "Disclosure"],
+};
+
+/** Describes a compound part from its name, e.g. `CardHeader` -> "The header area of Card." */
+export const PART_ROLES: Record<string, string> = {
+  Header: "The header area of",
+  Footer: "The footer area of",
+  Content: "The content of",
+  Body: "The main body of",
+  Title: "The title of",
+  Description: "The supporting text of",
+  Trigger: "The element that opens or toggles",
+  Close: "The element that closes",
+  Item: "One item of",
+  List: "The list that holds the triggers of",
+  Label: "A label inside",
+  Separator: "A divider between groups of",
+  Group: "A labelled group inside",
+  Action: "An action slot of",
+  Caption: "The caption of",
+  Row: "One row of",
+  Cell: "One cell of",
+  Head: "One header cell of",
+  Link: "A link inside",
+  Page: "The current page entry of",
+  CheckboxItem: "A checkable item of",
+  RadioItem: "A single-choice item of",
 };
 
 /** Library props that the Studio supplies itself and never exposes as controls. */

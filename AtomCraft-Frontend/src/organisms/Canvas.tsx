@@ -97,22 +97,35 @@ export function Canvas() {
               {selected.component}
             </Text>
             <ButtonGroup aria-label={`Actions for ${selected.component}`}>
-              <IconButton label="Move up" size="xs" variant="ghost" onClick={() => move("up")}>
+              <IconButton label="Move up" size="xs" variant="ghost" tone="neutral" onClick={() => move("up")}>
                 <IconArrowUp />
               </IconButton>
-              <IconButton label="Move down" size="xs" variant="ghost" onClick={() => move("down")}>
+              <IconButton label="Move down" size="xs" variant="ghost" tone="neutral" onClick={() => move("down")}>
                 <IconArrowDown />
               </IconButton>
-              <IconButton label="Move out of its parent" size="xs" variant="ghost" onClick={() => move("out")}>
+              <IconButton
+                label="Move out of its parent"
+                size="xs"
+                variant="ghost"
+                tone="neutral"
+                onClick={() => move("out")}
+              >
                 <IconChevronLeft />
               </IconButton>
-              <IconButton label="Move into the previous sibling" size="xs" variant="ghost" onClick={() => move("in")}>
+              <IconButton
+                label="Move into the previous sibling"
+                size="xs"
+                variant="ghost"
+                tone="neutral"
+                onClick={() => move("in")}
+              >
                 <IconChevronRight />
               </IconButton>
               <IconButton
                 label="Duplicate"
                 size="xs"
                 variant="ghost"
+                tone="neutral"
                 onClick={() => dispatch(compositionActions.duplicateSelected(undefined))}
               >
                 <IconCopy />
@@ -173,6 +186,7 @@ export function Canvas() {
                   key={template.id}
                   size="sm"
                   variant="outline"
+                  tone="neutral"
                   onClick={() =>
                     dispatch(
                       compositionActions.replaceComposition({

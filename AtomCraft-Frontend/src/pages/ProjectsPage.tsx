@@ -139,7 +139,7 @@ export function ProjectsPage() {
                       </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent
-                      title={`Delete â€œ${item.name}â€?`}
+                      title={`Delete “${item.name}”?`}
                       description="This permanently removes the composition from your account."
                       confirmLabel="Delete"
                       cancelLabel="Keep it"

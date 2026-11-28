@@ -1,6 +1,7 @@
 import { SkipLink } from "@atomscraft/react";
 import { Outlet } from "react-router-dom";
 import { AiAssistant } from "@/organisms/AiAssistant";
+import { GlobalSearch } from "@/organisms/GlobalSearch";
 import { LiveRegion } from "@/organisms/LiveRegion";
 import { SiteFooter } from "@/organisms/SiteFooter";
 import { SiteHeader } from "@/organisms/SiteHeader";
@@ -22,6 +23,7 @@ export function AppLayout() {
       <LiveRegion />
       <AiAssistant />
       <UpsellDialog />
+      <GlobalSearch />
     </div>
   );
 }

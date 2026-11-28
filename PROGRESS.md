@@ -19,6 +19,8 @@ Branch `feat/studio`. See `CLAUDE.md` for permanent rules and `.claude/skills/` 
 
 7. Design pass 2: the chrome now uses the library's own Header (with NavItem and mobile drawer), Sidebar (SidebarProvider, SidebarGroup, SidebarItem, mobile Sheet) for the component docs, Footer, Logo with a new Studio mark (`atoms/BrandMark.tsx`) and Carousel. New landing page: interactive hero playground (real Button props and code), component marquee, Stat cards, template Carousel, bento features, catalogue by level, call to action; scroll-reveal and entrance motion that switches off with `prefers-reduced-motion`. Templates feature (`features/templates`: sign-in, pricing, analytics, settings; validated by a test) available on the landing page and on the empty canvas. Canvas preview widths (desktop, tablet, mobile). Studio accent: `violet`. Mobile header overflow fixed.
 
+8. Design pass 3: syntax-highlighted code editor (`molecules/CodeEditor`: line numbers, file tab, editable, native textarea underneath for accessibility) used for generated code, JSON, imports and usage; component pages gain Usage (paste-ready example), Anatomy (parts with descriptions) and Related sections; descriptions for every component (26 written, compound parts described from their role); site-wide search with the library CommandPalette (Ctrl+K, mounted once); secondary buttons use the `neutral` tone for readable contrast in light mode; footer copyright centred.
+
 ## Commands run (all passing at the last commit)
 - Shared: `npm run build`, `npx vitest run` (23 tests).
 - Frontend: `npx tsc --noEmit`, `npx oxlint src tests` (1 warning, 1 in a test), `npx vitest run` (24 tests: codegen with a real `tsc` compile of every component example, round trip of every example, reducers, route guards, deep-link focus, code editing errors, axe on `/`, `/explorer`, `/components/Button`, `/studio`, `/pricing`, `/login`, `/register`, 404), `npm run build`.
@@ -49,4 +51,6 @@ Provide a `GEMINI_API_KEY`, run the backend with it, and test `POST /ai/compose`
 4. Compound parts are not declared in types; inferred from names.
 5. Required callbacks (`DataTable.getRowId`, `Carousel.slideLabel`, `OnboardingTour.stepLabel`) need functions, so the Studio supplies fixed implementations.
 6. `ListboxContent` and `ListboxItems` need a hook value, so they are code-only.
-7. Redesign check: `@atomscraft/css@0.3.0` tokens are identical to the library repo.
+7. `CommandPalette` renders stale items when commands use many `group` values while filtering; the Studio uses two groups to avoid it.
+8. Ghost and outline Buttons with the default `primary` tone are pale in light mode with the `violet` theme; the Studio uses `tone="neutral"` for secondary actions.
+9. Redesign check: `@atomscraft/css@0.3.0` tokens are identical to the library repo.

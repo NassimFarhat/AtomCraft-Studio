@@ -1,4 +1,4 @@
-﻿import {
+import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +16,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { PLANS } from "@atomcraft-studio/shared";
 import { logout } from "@/features/auth/authSlice";
 import { BrandLogo } from "@/molecules/BrandLogo";
+import { SearchTrigger } from "./GlobalSearch";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const NAV = [
@@ -34,7 +35,7 @@ export function SiteHeader() {
   const account = user ? (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <IconButton label={`Account menu for ${user.displayName}`} variant="ghost" size="sm">
+        <IconButton label={`Account menu for ${user.displayName}`} variant="ghost" tone="neutral" size="sm">
           <IconUser />
         </IconButton>
       </DropdownMenuTrigger>
@@ -52,7 +53,7 @@ export function SiteHeader() {
     </DropdownMenu>
   ) : (
     <>
-      <Button asChild variant="ghost" size="sm" className="studio-header__signin">
+      <Button asChild variant="ghost" tone="neutral" size="sm" className="studio-header__signin">
         <NavLink to="/login">Sign in</NavLink>
       </Button>
       <Button asChild size="sm">
@@ -70,6 +71,7 @@ export function SiteHeader() {
       brand={<BrandLogo />}
       actions={
         <>
+          <SearchTrigger />
           <ThemeSwitcher compact size="sm" />
           {account}
         </>

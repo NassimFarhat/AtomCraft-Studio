@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+﻿import { useEffect, useId, useRef, useState } from "react";
 import {
   Alert,
   Badge,
@@ -180,7 +180,7 @@ export function AiAssistant() {
             <Text id={titleId} weight="semibold">
               <IconSparkles /> AI assistant
             </Text>
-            <IconButton label="Close the AI assistant" variant="ghost" size="sm" onClick={close}>
+            <IconButton label="Close the AI assistant" variant="ghost" tone="neutral" size="sm" onClick={close}>
               <IconX />
             </IconButton>
           </div>
@@ -196,7 +196,7 @@ export function AiAssistant() {
                     Sign in
                   </NavLink>
                 </Button>
-                <Button asChild variant="outline">
+                <Button asChild variant="outline" tone="neutral">
                   <NavLink to="/register" onClick={close}>
                     Create account
                   </NavLink>
@@ -241,12 +241,18 @@ export function AiAssistant() {
                         >
                           Apply to {surface === "studio" ? "canvas" : "playground"}
                         </Button>
-                        <Button size="sm" variant="outline" onClick={() => setPreview(entry.composition ?? null)}>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          tone="neutral"
+                          onClick={() => setPreview(entry.composition ?? null)}
+                        >
                           Preview
                         </Button>
                         <Button
                           size="sm"
                           variant="ghost"
+                          tone="neutral"
                           onClick={() => void copy(generateCode(entry.composition as Composition, registry), "Code")}
                         >
                           Copy code
@@ -259,7 +265,7 @@ export function AiAssistant() {
                   <div className="studio-toolbar-row" role="status">
                     <Spinner label="The assistant is thinking" size="sm" />
                     <Text size="sm">Thinking…</Text>
-                    <Button size="sm" variant="outline" onClick={() => abortRef.current?.abort()}>
+                    <Button size="sm" variant="outline" tone="neutral" onClick={() => abortRef.current?.abort()}>
                       Cancel
                     </Button>
                   </div>
@@ -305,7 +311,9 @@ export function AiAssistant() {
           <DialogBody>{preview ? <CompositionRenderer composition={preview} /> : null}</DialogBody>
           <DialogFooter>
             <DialogClose>
-              <Button variant="outline">Close</Button>
+              <Button variant="outline" tone="neutral">
+                Close
+              </Button>
             </DialogClose>
             <Button
               onClick={() => {

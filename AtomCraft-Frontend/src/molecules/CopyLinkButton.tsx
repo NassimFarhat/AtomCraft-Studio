@@ -20,6 +20,7 @@ export function CopyLinkButton({ sectionId, sectionName, tabIndex }: CopyLinkBut
     <IconButton
       label={copied ? "Link copied" : `Copy link to ${sectionName}`}
       variant="ghost"
+      tone="neutral"
       size="sm"
       {...(tabIndex !== undefined ? { tabIndex } : {})}
       onClick={() => void copy(link, "Link")}

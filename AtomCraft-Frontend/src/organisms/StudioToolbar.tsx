@@ -58,6 +58,7 @@ export function StudioToolbar({ codeOpen, onToggleCode }: StudioToolbarProps) {
         <Button
           size="sm"
           variant="ghost"
+          tone="neutral"
           disabled={past.length === 0}
           onClick={() => dispatch(compositionActions.undo())}
         >
@@ -66,6 +67,7 @@ export function StudioToolbar({ codeOpen, onToggleCode }: StudioToolbarProps) {
         <Button
           size="sm"
           variant="ghost"
+          tone="neutral"
           disabled={future.length === 0}
           onClick={() => dispatch(compositionActions.redo())}
         >
@@ -73,13 +75,19 @@ export function StudioToolbar({ codeOpen, onToggleCode }: StudioToolbarProps) {
         </Button>
       </ButtonGroup>
       <span className="studio-toolbar-row__spacer studio-toolbar-row">
-        <Button size="sm" variant="ghost" onClick={startNew}>
+        <Button size="sm" variant="ghost" tone="neutral" onClick={startNew}>
           New
         </Button>
-        <IconButton label="Keyboard shortcuts" size="sm" variant="ghost" onClick={() => setShowShortcuts(true)}>
+        <IconButton
+          label="Keyboard shortcuts"
+          size="sm"
+          variant="ghost"
+          tone="neutral"
+          onClick={() => setShowShortcuts(true)}
+        >
           <IconCommand />
         </IconButton>
-        <Button size="sm" variant="outline" onClick={() => setAdding(true)}>
+        <Button size="sm" variant="outline" tone="neutral" onClick={() => setAdding(true)}>
           <IconPlus /> Add component
         </Button>
         <Button size="sm" variant={codeOpen ? "soft" : "outline"} aria-pressed={codeOpen} onClick={onToggleCode}>

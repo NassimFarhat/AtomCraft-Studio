@@ -1,4 +1,4 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import {
   Button,
   DropdownMenu,
@@ -53,7 +53,7 @@ export function ExportMenu({ composition, name, onImport }: ExportMenuProps) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger>
-          <Button variant="outline" size="sm">
+          <Button variant="outline" tone="neutral" size="sm">
             Export <IconChevronDown />
           </Button>
         </DropdownMenuTrigger>

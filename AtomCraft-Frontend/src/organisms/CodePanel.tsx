@@ -1,10 +1,11 @@
 ﻿import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Alert, Button, Field, SegmentedControl, Textarea } from "@atomscraft/react";
+import { Alert, Button, SegmentedControl, Text } from "@atomscraft/react";
 import type { Composition } from "@atomcraft-studio/shared";
 import { generateCode } from "@/codegen/generate";
 import type { CodeLanguage } from "@/codegen/generate";
 import { parseCode } from "@/codegen/parse";
 import { useCopy } from "@/hooks/useCopy";
+import { CodeEditor } from "@/molecules/CodeEditor";
 import { InstallLine } from "@/molecules/InstallLine";
 import { registry } from "@/registry";
 import { downloadText, fileSafe } from "@/utils/download";
@@ -63,6 +64,8 @@ export function CodePanel({
     }
   };
 
+  const languageName = language === "tsx" ? "TypeScript" : "JavaScript";
+
   return (
     <div className="studio-panel" id={`${idPrefix}-panel`}>
       <div className="studio-panel__header">
@@ -75,39 +78,46 @@ export function CodePanel({
           value={language}
           onValueChange={(next) => onLanguageChange(next as CodeLanguage)}
         />
-        <span className="studio-toolbar-row">
-          <Button size="sm" variant="outline" onClick={() => void copy(draft, "Code")}>
-            Copy code
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => downloadText(`${fileSafe(name)}.${language}`, draft)}>
-            Download
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            disabled={draft === generated && !error}
-            onClick={() => {
-              appliedFromEditor.current = null;
-              setDraft(generated);
-              setError(null);
-            }}
-          >
-            Reset code
-          </Button>
-        </span>
+        <Text size="xs" tone="secondary">
+          Edit the code: valid changes update the preview.
+        </Text>
       </div>
-      <Field label="Code" description="Edit the JSX: valid changes update the preview.">
-        <Textarea
-          className="studio-code"
-          value={draft}
-          spellCheck={false}
-          invalid={error !== null}
-          aria-describedby={error ? errorId : undefined}
-          aria-label={`Generated ${language === "tsx" ? "TypeScript" : "JavaScript"} code, editable`}
-          onChange={(event) => onEdit(event.target.value)}
-          resize="vertical"
-        />
-      </Field>
+      <CodeEditor
+        value={draft}
+        onChange={onEdit}
+        filename={`${fileSafe(name)}.${language}`}
+        label={`Generated ${languageName} code, editable`}
+        invalid={error !== null}
+        {...(error ? { describedBy: errorId } : {})}
+        actions={
+          <>
+            <Button
+              size="xs"
+              variant="ghost"
+              tone="neutral"
+              disabled={draft === generated && !error}
+              onClick={() => {
+                appliedFromEditor.current = null;
+                setDraft(generated);
+                setError(null);
+              }}
+            >
+              Reset
+            </Button>
+            <Button
+              size="xs"
+              variant="ghost"
+              tone="neutral"
+              onClick={() => downloadText(`${fileSafe(name)}.${language}`, draft)}
+            >
+              Download
+            </Button>
+            <Button size="xs" variant="soft" tone="neutral" onClick={() => void copy(draft, "Code")}>
+              Copy
+            </Button>
+          </>
+        }
+      />
       {error ? (
         <Alert tone="danger" title="This code cannot be read yet" id={errorId} role="alert">
           <pre className="studio-inline-error">

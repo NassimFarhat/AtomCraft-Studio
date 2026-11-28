@@ -62,7 +62,7 @@ export function UpsellDialog() {
           </Stack>
         </DialogBody>
         <DialogFooter>
-          <Button variant="outline" onClick={dismiss}>
+          <Button variant="outline" tone="neutral" onClick={dismiss}>
             Not now
           </Button>
           <Button asChild onClick={dismiss}>

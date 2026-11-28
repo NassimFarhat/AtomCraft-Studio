@@ -1,4 +1,4 @@
-import { Button, EmptyState } from "@atomscraft/react";
+﻿import { Button, EmptyState } from "@atomscraft/react";
 import { NavLink } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
@@ -15,10 +15,10 @@ export function NotFoundPage() {
             <Button asChild>
               <NavLink to="/explorer">Browse components</NavLink>
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" tone="neutral">
               <NavLink to="/studio">Open the Studio</NavLink>
             </Button>
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" tone="neutral">
               <NavLink to="/">Go home</NavLink>
             </Button>
           </span>

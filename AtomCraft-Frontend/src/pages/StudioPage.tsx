@@ -1,15 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import {
-  Alert,
-  Button,
-  CodeBlock,
-  Spinner,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  VisuallyHidden,
-} from "@atomscraft/react";
+import { Alert, Button, Spinner, Tabs, TabsContent, TabsList, TabsTrigger, VisuallyHidden } from "@atomscraft/react";
 import { useNavigate, useParams } from "react-router-dom";
 import { formatIssues, validateComposition } from "@atomcraft-studio/shared";
 import { toJson } from "@/codegen/generate";
@@ -18,6 +8,7 @@ import { compositionActions } from "@/features/composition/compositionSlice";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useStudioMode } from "@/hooks/useStudioMode";
+import { CodeViewer } from "@/molecules/CodeViewer";
 import { SkipBar } from "@/molecules/SkipBar";
 import { Canvas } from "@/organisms/Canvas";
 import { CodePanel } from "@/organisms/CodePanel";
@@ -29,6 +20,7 @@ import { registry } from "@/registry";
 import { compositionsApi } from "@/services/api";
 import { ApiError } from "@/services/http";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fileSafe } from "@/utils/download";
 
 const SKIP = [
   { id: "studio-library", label: "Skip to the components" },
@@ -167,7 +159,7 @@ export function StudioPage() {
                   />
                 </TabsContent>
                 <TabsContent value="json">
-                  <CodeBlock code={toJson(present)} language="json" copyable showLineNumbers maxLines={30} />
+                  <CodeViewer code={toJson(present)} filename={`${fileSafe(name)}.json`} label="Composition JSON" />
                 </TabsContent>
               </Tabs>
             </section>

@@ -62,7 +62,13 @@ export function AddComponentDialog({ open, onOpenChange }: AddComponentDialogPro
             <ul className="studio-plain-list" aria-label="Matching components" onKeyDown={roving.onKeyDown}>
               {results.map((component, index) => (
                 <li key={component.name}>
-                  <Button variant="ghost" block {...roving.itemProps(index)} onClick={() => add(component.name)}>
+                  <Button
+                    variant="ghost"
+                    tone="neutral"
+                    block
+                    {...roving.itemProps(index)}
+                    onClick={() => add(component.name)}
+                  >
                     <span>{component.name}</span>
                     <Text size="xs" tone="secondary">
                       {component.category}

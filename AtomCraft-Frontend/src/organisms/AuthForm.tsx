@@ -109,7 +109,13 @@ export function AuthForm({ mode }: AuthFormProps) {
       <Button type="submit" loading={status === "loading"} block>
         {isRegister ? "Create account" : "Sign in"}
       </Button>
-      <Button variant="outline" disabled block title="Google sign-in is documented but not configured in this build">
+      <Button
+        variant="outline"
+        tone="neutral"
+        disabled
+        block
+        title="Google sign-in is documented but not configured in this build"
+      >
         Continue with Google (not configured)
       </Button>
       <Text size="sm" tone="secondary">

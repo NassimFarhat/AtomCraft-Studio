@@ -1,4 +1,4 @@
-import { Button, IconCopy, IconCircleCheck } from "@atomscraft/react";
+﻿import { Button, IconCopy, IconCircleCheck } from "@atomscraft/react";
 import { INSTALL_COMMAND } from "@/codegen/generate";
 import { useCopy } from "@/hooks/useCopy";
 
@@ -10,7 +10,7 @@ export function InstallLine() {
       <code className="studio-mono" aria-label="Install command">
         {INSTALL_COMMAND}
       </code>
-      <Button size="sm" variant="ghost" onClick={() => void copy(INSTALL_COMMAND, "Install command")}>
+      <Button size="sm" variant="ghost" tone="neutral" onClick={() => void copy(INSTALL_COMMAND, "Install command")}>
         {copied ? <IconCircleCheck /> : <IconCopy />} {copied ? "Copied" : "Copy"}
       </Button>
     </div>

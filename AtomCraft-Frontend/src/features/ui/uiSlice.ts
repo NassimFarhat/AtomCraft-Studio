@@ -8,6 +8,7 @@ export interface UiState {
   aiOpen: boolean;
   upsell: UpsellReason | null;
   shortcutsOpen: boolean;
+  searchOpen: boolean;
 }
 
 const initialState: UiState = {
@@ -15,6 +16,7 @@ const initialState: UiState = {
   aiOpen: false,
   upsell: null,
   shortcutsOpen: false,
+  searchOpen: false,
 };
 
 const uiSlice = createSlice({
@@ -32,6 +34,9 @@ const uiSlice = createSlice({
     },
     hideUpsell(state) {
       state.upsell = null;
+    },
+    setSearchOpen(state, action: PayloadAction<boolean>) {
+      state.searchOpen = action.payload;
     },
     setShortcutsOpen(state, action: PayloadAction<boolean>) {
       state.shortcutsOpen = action.payload;

@@ -98,7 +98,7 @@ export function LandingPage() {
               <Button asChild size="lg">
                 <NavLink to="/studio">Open the Studio</NavLink>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" tone="neutral">
                 <NavLink to="/explorer">Browse components</NavLink>
               </Button>
             </div>
@@ -202,7 +202,7 @@ export function LandingPage() {
               <Button asChild size="lg">
                 <NavLink to="/studio">Start composing</NavLink>
               </Button>
-              <Button asChild size="lg" variant="ghost">
+              <Button asChild size="lg" variant="ghost" tone="neutral">
                 <NavLink to="/pricing">See plans</NavLink>
               </Button>
             </div>

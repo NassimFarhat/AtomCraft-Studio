@@ -52,7 +52,7 @@ export function ExplorerPage() {
         <ul className="studio-toolbar-row studio-plain-list" aria-label="All icons">
           {icons.map((icon) => (
             <li key={icon.name}>
-              <Button asChild variant="ghost" size="xs">
+              <Button asChild variant="ghost" tone="neutral" size="xs">
                 <NavLink to={`/components/${icon.name}`}>{icon.name.replace(/^Icon/, "")}</NavLink>
               </Button>
             </li>

@@ -7,7 +7,8 @@ import {
   Alert,
   Badge,
   Button,
-  CodeBlock,
+  Code,
+  DescriptionList,
   Heading,
   Spinner,
   Tabs,
@@ -19,11 +20,13 @@ import {
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { LevelBadge } from "@/atoms/LevelBadge";
 import { compositionActions } from "@/features/composition/compositionSlice";
-import { playgroundActions } from "@/features/playground/playgroundSlice";
+import { compositionFor, playgroundActions } from "@/features/playground/playgroundSlice";
+import { generateCode } from "@/codegen/generate";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useStudioMode } from "@/hooks/useStudioMode";
 import { CompositionRenderer } from "@/molecules/CompositionRenderer";
+import { CodeViewer } from "@/molecules/CodeViewer";
 import { InstallLine } from "@/molecules/InstallLine";
 import { PropsTable } from "@/molecules/PropsTable";
 import { SectionHeading } from "@/molecules/SectionHeading";
@@ -33,12 +36,13 @@ import { VariantGallery } from "@/molecules/VariantGallery";
 import { CodePanel } from "@/organisms/CodePanel";
 import { ExportMenu } from "@/organisms/ExportMenu";
 import { PropsPanel } from "@/organisms/PropsPanel";
-import { componentSectionId, registry } from "@/registry";
+import { catalogueComponents, componentSectionId, registry } from "@/registry";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const SKIP = [
   { id: "playground-preview", label: "Skip to the playground" },
   { id: "component-install", label: "Skip to installation" },
+  { id: "component-usage", label: "Skip to usage" },
   { id: "component-variants", label: "Skip to variants" },
   { id: "component-props-table", label: "Skip to the props reference" },
 ];
@@ -74,6 +78,20 @@ export function ComponentPage() {
   const { composition, selectedId, language } = state;
   const sectionId = componentSectionId(def.name);
   const parts = (def.parts ?? []).map((part) => registry.byName.get(part)).filter((p) => p !== undefined);
+
+  const family = def.partOf ?? def.name;
+  const importCode = `import "@atomscraft/css";\nimport { ${[family, ...parts.map((p) => p.name)].join(", ")} } from "@atomscraft/react";\n`;
+  const example = compositionFor(def.name);
+  const usageCode = example
+    ? generateCode(example, registry, {
+        includeProvider: false,
+        includeCssImport: false,
+        componentName: `${def.name}Example`,
+      })
+    : "";
+  const related = catalogueComponents()
+    .filter((c) => c.category === def.category && c.name !== def.name)
+    .slice(0, 6);
 
   const addToStudio = () => {
     dispatch(compositionActions.addComponent({ component: def.name }));
@@ -128,7 +146,7 @@ export function ComponentPage() {
               <div className="studio-demo__props" aria-label="Props">
                 <div className="studio-panel__header">
                   <Text weight="semibold">Props</Text>
-                  <Button size="xs" variant="ghost" onClick={() => dispatch(playgroundActions.reset())}>
+                  <Button size="xs" variant="ghost" tone="neutral" onClick={() => dispatch(playgroundActions.reset())}>
                     Reset
                   </Button>
                 </div>
@@ -173,13 +191,33 @@ export function ComponentPage() {
           Installation
         </SectionHeading>
         <InstallLine />
-        <CodeBlock
-          language="tsx"
-          code={`import "@atomscraft/css";\nimport { ${def.partOf ?? def.name}${parts.length ? `, ${parts.map((p) => p.name).join(", ")}` : ""} } from "@atomscraft/react";`}
-          copyable
-        />
+        <CodeViewer code={importCode} filename="imports.tsx" label={`How to import ${def.name}`} />
       </section>
 
+      <section id="component-usage" aria-labelledby="component-usage-heading" className="studio-doc__section">
+        <SectionHeading sectionId="component-usage" name="usage" level={2} size={4}>
+          Usage
+        </SectionHeading>
+        <Text size="sm" tone="secondary">
+          The default example, ready to paste. Change it in the playground above and the code follows.
+        </Text>
+        <CodeViewer code={usageCode} filename={`${def.name}Example.tsx`} label={`Example code for ${def.name}`} />
+      </section>
+
+      {parts.length > 0 ? (
+        <section id="component-anatomy" aria-labelledby="component-anatomy-heading" className="studio-doc__section">
+          <SectionHeading sectionId="component-anatomy" name="anatomy" level={2} size={4}>
+            Anatomy
+          </SectionHeading>
+          <DescriptionList
+            items={[def, ...parts].map((part) => ({
+              id: part.name,
+              term: <Code>{part.name}</Code>,
+              description: part.summary,
+            }))}
+          />
+        </section>
+      ) : null}
       <section id="component-variants" aria-labelledby="component-variants-heading" className="studio-doc__section">
         <SectionHeading sectionId="component-variants" name="variants and states" level={2} size={4}>
           Variants and states
@@ -209,6 +247,24 @@ export function ComponentPage() {
           </Accordion>
         ) : null}
       </section>
+
+      {related.length > 0 ? (
+        <section id="component-related" aria-labelledby="component-related-heading" className="studio-doc__section">
+          <SectionHeading sectionId="component-related" name="related components" level={2} size={4}>
+            Related in {def.category}
+          </SectionHeading>
+          <div className="studio-related">
+            {related.map((item) => (
+              <NavLink key={item.name} to={`/components/${item.name}`} className="studio-related__card">
+                <Text weight="semibold">{item.name}</Text>
+                <Text size="sm" tone="secondary">
+                  {item.summary}
+                </Text>
+              </NavLink>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </article>
   );
 }
