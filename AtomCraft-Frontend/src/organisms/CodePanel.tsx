@@ -25,7 +25,14 @@ export interface CodePanelProps {
  * parses back into the schema updates the preview; one that does not shows an
  * error and leaves the preview on the last good composition.
  */
-export function CodePanel({ composition, onCodeChange, language, onLanguageChange, name, idPrefix = "code" }: CodePanelProps) {
+export function CodePanel({
+  composition,
+  onCodeChange,
+  language,
+  onLanguageChange,
+  name,
+  idPrefix = "code",
+}: CodePanelProps) {
   const generated = useMemo(() => generateCode(composition, registry, { language }), [composition, language]);
   const [draft, setDraft] = useState(generated);
   const [error, setError] = useState<{ message: string; line?: number } | null>(null);

@@ -5,7 +5,18 @@ import { CompositionRenderer } from "./CompositionRenderer";
 import { registry } from "@/registry";
 
 const AXES = ["variant", "tone", "size", "orientation", "side", "level", "layout"];
-const STATES = ["disabled", "loading", "invalid", "required", "readOnly", "block", "dot", "indeterminate", "interactive", "striped"];
+const STATES = [
+  "disabled",
+  "loading",
+  "invalid",
+  "required",
+  "readOnly",
+  "block",
+  "dot",
+  "indeterminate",
+  "interactive",
+  "striped",
+];
 const MAX_OPTIONS = 8;
 
 export interface VariantGalleryProps {
@@ -30,7 +41,9 @@ function Preview({ component, theme, prop, value }: VariantGalleryProps & { prop
  */
 export function VariantGallery({ component, theme }: VariantGalleryProps) {
   if (component.partOf) return null;
-  const axes = component.props.filter((p) => AXES.includes(p.name) && p.kind === "enum" && (p.options?.length ?? 0) <= MAX_OPTIONS);
+  const axes = component.props.filter(
+    (p) => AXES.includes(p.name) && p.kind === "enum" && (p.options?.length ?? 0) <= MAX_OPTIONS,
+  );
   const states = component.props.filter((p) => STATES.includes(p.name) && p.kind === "boolean");
   if (axes.length === 0 && states.length === 0) {
     return <Text tone="secondary">{component.name} has no variants, sizes or states to compare.</Text>;

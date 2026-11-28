@@ -62,7 +62,14 @@ export function StudioToolbar() {
           <ExportMenu
             composition={present}
             name={name}
-            onImport={(composition) => dispatch(compositionActions.replaceComposition({ composition, message: "Composition imported. Undo is available." }))}
+            onImport={(composition) =>
+              dispatch(
+                compositionActions.replaceComposition({
+                  composition,
+                  message: "Composition imported. Undo is available.",
+                }),
+              )
+            }
             {...(savedId ? { savedLink: `${window.location.origin}/studio/p/${savedId}` } : {})}
           />
         </span>
@@ -72,35 +79,85 @@ export function StudioToolbar() {
           <IconPlus /> Add component
         </Button>
         <ButtonGroup aria-label="History">
-          <Button size="sm" variant="outline" disabled={past.length === 0} onClick={() => dispatch(compositionActions.undo())}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={past.length === 0}
+            onClick={() => dispatch(compositionActions.undo())}
+          >
             Undo
           </Button>
-          <Button size="sm" variant="outline" disabled={future.length === 0} onClick={() => dispatch(compositionActions.redo())}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={future.length === 0}
+            onClick={() => dispatch(compositionActions.redo())}
+          >
             Redo
           </Button>
         </ButtonGroup>
         <ButtonGroup aria-label="Selected component">
-          <IconButton label="Duplicate the selected component" variant="outline" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.duplicateSelected(undefined))}>
+          <IconButton
+            label="Duplicate the selected component"
+            variant="outline"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.duplicateSelected(undefined))}
+          >
             <IconCopy />
           </IconButton>
-          <IconButton label="Move up" variant="outline" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.moveSelected({ direction: "up" }))}>
+          <IconButton
+            label="Move up"
+            variant="outline"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.moveSelected({ direction: "up" }))}
+          >
             <IconArrowUp />
           </IconButton>
-          <IconButton label="Move down" variant="outline" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.moveSelected({ direction: "down" }))}>
+          <IconButton
+            label="Move down"
+            variant="outline"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.moveSelected({ direction: "down" }))}
+          >
             <IconArrowDown />
           </IconButton>
-          <IconButton label="Move out of its parent" variant="outline" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.moveSelected({ direction: "out" }))}>
+          <IconButton
+            label="Move out of its parent"
+            variant="outline"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.moveSelected({ direction: "out" }))}
+          >
             <IconChevronLeft />
           </IconButton>
-          <IconButton label="Move into the previous sibling" variant="outline" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.moveSelected({ direction: "in" }))}>
+          <IconButton
+            label="Move into the previous sibling"
+            variant="outline"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.moveSelected({ direction: "in" }))}
+          >
             <IconChevronRight />
           </IconButton>
-          <IconButton label="Remove the selected component" variant="outline" tone="danger" size="sm" disabled={!hasSelection} onClick={() => dispatch(compositionActions.removeSelected(undefined))}>
+          <IconButton
+            label="Remove the selected component"
+            variant="outline"
+            tone="danger"
+            size="sm"
+            disabled={!hasSelection}
+            onClick={() => dispatch(compositionActions.removeSelected(undefined))}
+          >
             <IconTrash />
           </IconButton>
         </ButtonGroup>
         <span className="studio-toolbar-row__spacer studio-toolbar-row">
-          <Button size="sm" variant="ghost" onClick={() =>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() =>
               dispatch(
                 compositionActions.replaceComposition({
                   composition: emptyComposition(),
@@ -109,7 +166,8 @@ export function StudioToolbar() {
                   message: "New composition. Undo brings the previous one back.",
                 }),
               )
-            }>
+            }
+          >
             New
           </Button>
           <Button size="sm" variant="ghost" onClick={() => setShowShortcuts(true)}>

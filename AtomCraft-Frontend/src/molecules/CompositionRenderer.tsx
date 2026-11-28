@@ -44,7 +44,13 @@ function renderNode(node: CompositionNode, markNodes: boolean): ReactNode {
 export function CompositionRenderer({ composition, markNodes = false, onError }: CompositionRendererProps) {
   const { theme } = composition;
   return (
-    <AtomCraftProvider mode={theme.mode} theme={theme.theme} density={theme.density} shape={theme.shape} contrast={theme.contrast}>
+    <AtomCraftProvider
+      mode={theme.mode}
+      theme={theme.theme}
+      density={theme.density}
+      shape={theme.shape}
+      contrast={theme.contrast}
+    >
       <PreviewBoundary resetKey={composition} {...(onError ? { onError } : {})}>
         {renderNode(composition.root, markNodes)}
       </PreviewBoundary>

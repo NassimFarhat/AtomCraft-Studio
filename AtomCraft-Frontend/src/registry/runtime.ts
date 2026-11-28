@@ -9,8 +9,12 @@ const noop = (): undefined => undefined;
 /** Runtime twins of the sources in `CALLBACK_SOURCES` (shared). */
 const CALLBACK_IMPLEMENTATIONS: Record<string, (...args: never[]) => unknown> = {
   "DataTable.getRowId": ((row: { id?: unknown }) => String(row.id)) as (...args: never[]) => unknown,
-  "Carousel.slideLabel": ((index: number, total: number) => `Slide ${index + 1} of ${total}`) as (...args: never[]) => unknown,
-  "OnboardingTour.stepLabel": ((step: number, total: number) => `Step ${step + 1} of ${total}`) as (...args: never[]) => unknown,
+  "Carousel.slideLabel": ((index: number, total: number) => `Slide ${index + 1} of ${total}`) as (
+    ...args: never[]
+  ) => unknown,
+  "OnboardingTour.stepLabel": ((step: number, total: number) => `Step ${step + 1} of ${total}`) as (
+    ...args: never[]
+  ) => unknown,
 };
 
 export const callbackFor = (component: string, prop: string): ((...args: never[]) => unknown) =>
@@ -23,7 +27,10 @@ function convert(value: PropValue | undefined, schema: TypeSchema | undefined): 
   if (schema.kind === "object" && typeof value === "object" && value !== null && !Array.isArray(value)) {
     const result: Record<string, unknown> = {};
     for (const [key, item] of Object.entries(value)) {
-      result[key] = convert(item, schema.fields?.find((f) => f.name === key));
+      result[key] = convert(
+        item,
+        schema.fields?.find((f) => f.name === key),
+      );
     }
     for (const field of schema.fields ?? []) {
       if (field.required && field.kind === "function" && !(field.name in result)) result[field.name] = noop;
@@ -36,7 +43,10 @@ function convert(value: PropValue | undefined, schema: TypeSchema | undefined): 
 export function runtimeProps(component: RegistryComponent, props: Record<string, PropValue>): Record<string, unknown> {
   const result: Record<string, unknown> = {};
   for (const [name, value] of Object.entries(props)) {
-    result[name] = convert(value, component.props.find((p) => p.name === name));
+    result[name] = convert(
+      value,
+      component.props.find((p) => p.name === name),
+    );
   }
   for (const prop of component.props) {
     if (prop.required && prop.kind === "function") result[prop.name] = callbackFor(component.name, prop.name);

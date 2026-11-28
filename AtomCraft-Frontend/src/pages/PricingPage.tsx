@@ -33,9 +33,18 @@ const SKIP = [
 ];
 
 const FAQ = [
-  { q: "Is the upgrade real?", a: "No. This is a demonstration: upgrading only changes the plan on your account and the limits that go with it. No card is requested and nothing is charged." },
-  { q: "What happens at the free limits?", a: "You will see a dialog that explains what was reached and what Pro adds. Nothing is deleted, and you can dismiss it and keep working." },
-  { q: "Can I go back to Free?", a: "Yes, at any time. Compositions above the Free limit stay yours, you just cannot add more until you are under it." },
+  {
+    q: "Is the upgrade real?",
+    a: "No. This is a demonstration: upgrading only changes the plan on your account and the limits that go with it. No card is requested and nothing is charged.",
+  },
+  {
+    q: "What happens at the free limits?",
+    a: "You will see a dialog that explains what was reached and what Pro adds. Nothing is deleted, and you can dismiss it and keep working.",
+  },
+  {
+    q: "Can I go back to Free?",
+    a: "Yes, at any time. Compositions above the Free limit stay yours, you just cannot add more until you are under it.",
+  },
 ];
 
 /** Plans are loaded from the API (so the limits stay in one place) and fall back to the shared defaults. */
@@ -106,7 +115,7 @@ export function PricingPage() {
           Plans
         </SectionHeading>
         <PricingTable
-          label="Plans"
+          label="Plan comparison"
           actionLabel={user ? "Choose this plan" : "Get started"}
           periodLabel="month"
           plans={plans.map((plan) => ({

@@ -74,11 +74,7 @@ export function ControlField(props: ControlFieldProps) {
   if (prop.kind === "boolean") {
     return (
       <Field label={label} description={description} layout="inline">
-        <Switch
-          checked={value === true}
-          onCheckedChange={(checked) => onChange(checked)}
-          tone="primary"
-        />
+        <Switch checked={value === true} onCheckedChange={(checked) => onChange(checked)} tone="primary" />
       </Field>
     );
   }

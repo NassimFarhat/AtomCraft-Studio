@@ -22,7 +22,10 @@ export function ComponentCatalogue({ components, id }: ComponentCatalogueProps) 
   if (components.length === 0) {
     return (
       <div id={id}>
-        <EmptyState title="No components match" description="Try a shorter search, or clear the level and category filters." />
+        <EmptyState
+          title="No components match"
+          description="Try a shorter search, or clear the level and category filters."
+        />
       </div>
     );
   }

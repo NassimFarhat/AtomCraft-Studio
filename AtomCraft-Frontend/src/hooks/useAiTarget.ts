@@ -25,13 +25,16 @@ export function useAiTarget(): AiTarget {
     (composition: Composition) => {
       if (onPlayground) dispatch(playgroundActions.applyComposition(composition));
       else if (onStudio) {
-        dispatch(compositionActions.replaceComposition({ composition, message: "AI composition applied. Undo is available." }));
+        dispatch(
+          compositionActions.replaceComposition({ composition, message: "AI composition applied. Undo is available." }),
+        );
       }
     },
     [dispatch, onPlayground, onStudio],
   );
 
-  if (onPlayground) return { surface: "playground", composition: playground.composition, selectedId: playground.selectedId, apply };
+  if (onPlayground)
+    return { surface: "playground", composition: playground.composition, selectedId: playground.selectedId, apply };
   if (onStudio) return { surface: "studio", composition: studio.present, selectedId: studio.selectedId, apply };
   return { surface: null, composition: null, selectedId: null, apply };
 }

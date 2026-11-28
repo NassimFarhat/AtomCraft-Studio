@@ -1,58 +1,49 @@
-﻿# AtomCraft Studio: progress
+# AtomCraft Studio: progress
 
-Branch `feat/studio`. Local commits only; nothing is pushed.
+Branch `feat/studio`. See `CLAUDE.md` for permanent rules and `.claude/skills/` for the workflow and verify skills.
 
-## Plan (one page)
-
-**Users and goals.**
-- *Developer exploring the library:* find a component, tune real props, copy code. Fewest steps: land on the explorer, type in search, tweak a control, copy.
-- *Developer composing a screen:* drag or add components, edit properties, undo, export a runnable project.
-- *Developer in a hurry:* describe a layout to Gemini, apply it, edit it, export it.
-
-**Architecture.**
-- `AtomCraft-Shared`: composition schema, registry generator and merged registry, the single validator, tree helpers, AI catalog, plan definitions. Built to `dist` and consumed by both apps, so the frontend and the backend validate with the same code and the same data.
-- `AtomCraft-Frontend`: Vite, React, TypeScript, Redux Toolkit, React Router, `@atomscraft/*` only.
-- `AtomCraft-Backend`: NestJS (`auth`, `users`, `compositions`, `ai`, `plans`).
+## Architecture
+- `AtomCraft-Shared`: registry generator (TypeScript compiler API over the published `@atomscraft/react` types, 298 components), merged registry, the single validator and sanitizer, tree helpers, insertion rules, AI catalog, plans.
+- `AtomCraft-Frontend`: Vite, React, TypeScript, Redux Toolkit (`redux-persist` whitelist `auth.user`, `theme`), React Router with protected routes and 404, Atomic Design folders.
+- `AtomCraft-Backend`: NestJS 12. Modules: auth, users, plans, usage, compositions, ai. Storage behind abstract repositories: PostgreSQL through Prisma when `DATABASE_URL` is set, SQLite (`node:sqlite`) otherwise.
 - `wiremock/`: mappings for every endpoint the frontend calls.
+- Package scope is `@atomscraft/*` (with an "s"), version 0.3.0. `@atomcraft/*` is an obsolete line and is not used.
 
-**Decisions.**
-- Registry lives in Shared (not in the frontend `src/registry`) because the backend needs it to validate AI output. The frontend `src/registry` only adds UI-specific presentation.
-- Installed `@atomscraft/*` `0.3.0`, the latest on npm (the brief said 0.2.0; 0.3.0 was published afterwards).
-- Theme `"default"` in the brief's sample does not exist. The installed CSS defines `indigo, blue, cyan, emerald, fuchsia, mono, orange, rose, teal, violet`; the default is `indigo`. A test compares these lists with the installed `tokens.css`.
-- Persistence: see "Persistence choice" below.
+## Completed
+1. Shared package, registry generation, validator, 23 tests.
+2. Frontend: explorer, playground (preview, props, code both ways, theme), composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts, drag and drop), export menu (TSX, JSX, JSON, import, starter ZIP, share link, install line), pricing and mock upgrade, auth, projects, AI popup, upsell dialog, deep links with focus, skip links and in-page TOC.
+3. Backend: argon2id passwords, JWT access token plus rotating refresh cookie (race grace), global guard, ownership-scoped repositories, plan limits, atomic daily AI quota with refund on failure, Gemini compose with structured output, one retry with validation feedback, sanitizer, throttling, uniform error shape, request logging without bodies.
+4. PostgreSQL via Prisma: schema and initial migration in `prisma/`. The same 18 e2e tests pass on both SQLite and PostgreSQL 17 (Docker).
+5. WireMock mappings, deployment and auth docs, `.env.example` files, `vercel.json`.
 
-## Done
+## Commands run (all passing at the last commit)
+- Shared: `npm run build`, `npx vitest run` (23 tests).
+- Frontend: `npx tsc --noEmit`, `npx oxlint src tests` (1 warning, 1 in a test), `npx vitest run` (24 tests: codegen with a real `tsc` compile of every component example, round trip of every example, reducers, route guards, deep-link focus, code editing errors, axe on `/`, `/explorer`, `/components/Button`, `/studio`, `/pricing`, `/login`, `/register`, 404), `npm run build`.
+- Backend: `npx tsc --noEmit`, `npx oxlint --type-aware src test`, prettier check, `npx vitest run` (3), `npm run test:e2e` (18, on SQLite and on PostgreSQL), `npm run build`.
+- Live check on real servers (browser): register, redirect to Studio, add two components (siblings), save, reload, session restored from the cookie, project listed with usage. This found and fixed two bugs the tests missed (NestJS Observe wrapping `DatabaseSync`; refresh-token race under React StrictMode).
 
-- Phase 0: repo clean, branch `feat/studio` created, `origin` has no newer commits, packages installed.
-- `AtomCraft-Shared`: registry generator (TypeScript compiler API over `dist/index.d.ts`), 298 components discovered, overrides, validator, sanitizer, tree helpers, catalog, plans. 23 tests passing.
+## Not verified (honest limits)
+- A real Gemini call: no key was available. The client is isolated behind `GeminiClient` and tested with a fake. Uses `@google/genai` 3.6.1 `generateContent` with `responseJsonSchema`. Default model `gemini-3.5-flash-lite` came from a docs read and must be checked against your key; set `GEMINI_MODEL`.
+- Deployment: nothing is deployed. `docs/DEPLOYMENT.md` lists the steps.
+- Axe runs in jsdom without colour contrast; contrast was not measured. A manual keyboard walk-through of every page has not been done.
+- Reopening a saved project by clicking "Open" was not clicked in the browser (covered by the e2e API test and the route).
 
-- Frontend: Redux store (persist whitelist auth.user + theme, PersistGate), API client with silent refresh, codegen (TSX/JSX, JSON, starter ZIP, share link) with a code-to-composition parser. 9 codegen tests pass, including a real tsc compile of every component example and a round trip of all examples.
-- Frontend UI: landing, explorer (roving-tabindex catalogue, deep links, TOC, skip bars), component playground, composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts), pricing, auth, projects, AI assistant popup, upsell dialog, 404. Typechecks and renders in the browser; not yet axe-tested or walked through with a keyboard.
-- Backend (partial, NOT compiled or tested yet): config, SQLite database module, plans, users repository/service, compositions repository/service/controller.
+## Remaining
+- Google sign-in (documented stub, `docs/AUTH.md`).
+- Real contrast audit in both modes; manual screen-reader pass.
+- Component descriptions: many are generic one-liners (the library has no component JSDoc).
+- Code-split the 1.5 MB frontend bundle (lazy routes).
+- Default values in the props table ("not declared": the library has no `@default` JSDoc).
+- Copy of the development SQLite data to PostgreSQL is not provided (development data is disposable).
 
-## Doing
-
-- Backend: auth (argon2, jose JWT, refresh cookie), users controller, usage/quota, AI module, exception filter, configureApp, AppModule wiring.
-
-## Next
-
-Finish and test the backend (e2e: auth, ownership, AI with a mocked Gemini client, 429, free quota, guest blocked), frontend reducer/guard/axe/deep-link tests, WireMock mappings in wiremock/, lint and format, production builds, keyboard walk-through, remaining component summaries.
+## Exact next action
+Provide a `GEMINI_API_KEY`, run the backend with it, and test `POST /ai/compose` from the AI popup; then deploy following `docs/DEPLOYMENT.md`.
 
 ## Library gaps
-
-1. **No `@default` JSDoc.** Defaults are not discoverable from the declarations, so the props table shows "default" only where an override provides one.
-2. **Native `<option>` has no wrapper.** `Select` needs `<option>` children, so the Studio models the two intrinsic elements `option` and `optgroup` itself. A library `SelectOption` would remove this.
-3. **No icon prop on `Button`.** Icons go in as children (`<Button><IconPlus /> Add</Button>`).
-4. **Compound parts are not declared.** Parts are inferred from names (`TabsTrigger` belongs to `Tabs`); the types carry no relationship.
-5. **Required callbacks are not JSON.** `DataTable.getRowId`, `Carousel.slideLabel`, `OnboardingTour.stepLabel` and similar need functions, so the Studio supplies fixed implementations.
-6. **Redesign.** Compared `@atomscraft/css@0.3.0` `tokens.css` with the library repo: identical. No gap.
-
-## Persistence choice
-
-SQLite through Node's built-in node:sqlite (Node 22.13+), behind abstract repository classes. No server and no native build.
-
-Gemini note: the installed @google/genai 3.6.1 exposes ai.models.generateContent with config.responseJsonSchema. A docs read reported a newer interactions API and model names that I could not verify; the plan is to call generateContent behind a GeminiClient interface, ask for {explanation, compositionJson} as the structured output, and take the model from GEMINI_MODEL.
-
-## Feature log
-
-Filled in as features land.
+1. No `@default` JSDoc, so defaults are not discoverable.
+2. `Select` needs native `<option>` children; the Studio models `option` and `optgroup` itself.
+3. No icon prop on `Button`; icons go in as children.
+4. Compound parts are not declared in types; inferred from names.
+5. Required callbacks (`DataTable.getRowId`, `Carousel.slideLabel`, `OnboardingTour.stepLabel`) need functions, so the Studio supplies fixed implementations.
+6. `ListboxContent` and `ListboxItems` need a hook value, so they are code-only.
+7. Redesign check: `@atomscraft/css@0.3.0` tokens are identical to the library repo.

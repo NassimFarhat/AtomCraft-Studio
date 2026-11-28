@@ -31,67 +31,118 @@ const sample = (): Composition =>
     component: "Stack",
     props: { gap: "3" },
     children: [
-      { id: "n2", component: "Button", props: { variant: "solid", tone: "primary" }, children: ["Save"] },
+      {
+        id: "n2",
+        component: "Button",
+        props: { variant: "solid", tone: "primary" },
+        children: ["Save"],
+      },
       { id: "n3", component: "Text", props: {}, children: ["Hello"] },
     ],
   });
 
 describe("validateComposition", () => {
   it("accepts a valid composition", () => {
-    expect(validateComposition(sample(), registry)).toEqual({ ok: true, issues: [] });
+    expect(validateComposition(sample(), registry)).toEqual({
+      ok: true,
+      issues: [],
+    });
   });
 
   it("rejects the obsolete @atomcraft package scope", () => {
     const composition = sample();
     composition.package = { name: "@atomcraft/react", version: "0.1.0" };
-    expect(validateComposition(composition, registry).issues[0]?.code).toBe("package");
+    expect(validateComposition(composition, registry).issues[0]?.code).toBe(
+      "package",
+    );
   });
 
   it("rejects an unknown component", () => {
     const composition = sample();
-    (composition.root.children as CompositionNode[])[0] = { id: "n2", component: "Buttton", props: {} };
+    (composition.root.children as CompositionNode[])[0] = {
+      id: "n2",
+      component: "Buttton",
+      props: {},
+    };
     expect(validateComposition(composition, registry).issues).toEqual([
-      expect.objectContaining({ code: "unknown-component", path: "root.children[0].component" }),
+      expect.objectContaining({
+        code: "unknown-component",
+        path: "root.children[0].component",
+      }),
     ]);
   });
 
   it("rejects an unknown prop and a value outside the enum", () => {
     const composition = sample();
-    const button = (composition.root.children as CompositionNode[])[0] as CompositionNode;
+    const button = (
+      composition.root.children as CompositionNode[]
+    )[0] as CompositionNode;
     button.props = { colour: "red", variant: "gigantic" };
-    const codes = validateComposition(composition, registry).issues.map((i) => i.code);
-    expect(codes).toEqual(expect.arrayContaining(["unknown-prop", "invalid-value"]));
+    const codes = validateComposition(composition, registry).issues.map(
+      (i) => i.code,
+    );
+    expect(codes).toEqual(
+      expect.arrayContaining(["unknown-prop", "invalid-value"]),
+    );
   });
 
   it("rejects a wrong type", () => {
     const composition = sample();
     composition.root.props = { gap: "wide" };
-    expect(validateComposition(composition, registry).issues[0]?.code).toBe("invalid-value");
+    expect(validateComposition(composition, registry).issues[0]?.code).toBe(
+      "invalid-value",
+    );
     composition.root.props = { wrap: "yes" };
-    expect(validateComposition(composition, registry).issues[0]?.code).toBe("type-mismatch");
+    expect(validateComposition(composition, registry).issues[0]?.code).toBe(
+      "type-mismatch",
+    );
   });
 
   it("rejects children on a component that takes none", () => {
-    const composition = compose({ id: "n1", component: "Input", props: {}, children: ["x"] });
-    expect(validateComposition(composition, registry).issues[0]?.code).toBe("children-not-supported");
+    const composition = compose({
+      id: "n1",
+      component: "Input",
+      props: {},
+      children: ["x"],
+    });
+    expect(validateComposition(composition, registry).issues[0]?.code).toBe(
+      "children-not-supported",
+    );
   });
 
   it("enforces compound structure", () => {
-    const lone = compose({ id: "n1", component: "TabsTrigger", props: { value: "a" }, children: ["A"] });
-    expect(validateComposition(lone, registry).issues.some((i) => i.code === "child-not-allowed")).toBe(true);
+    const lone = compose({
+      id: "n1",
+      component: "TabsTrigger",
+      props: { value: "a" },
+      children: ["A"],
+    });
+    expect(
+      validateComposition(lone, registry).issues.some(
+        (i) => i.code === "child-not-allowed",
+      ),
+    ).toBe(true);
     const wrongChild = compose({
       id: "n1",
       component: "Tabs",
       props: { defaultValue: "a" },
       children: [{ id: "n2", component: "Button", props: {}, children: ["x"] }],
     });
-    expect(validateComposition(wrongChild, registry).issues.some((i) => i.code === "child-not-allowed")).toBe(true);
+    expect(
+      validateComposition(wrongChild, registry).issues.some(
+        (i) => i.code === "child-not-allowed",
+      ),
+    ).toBe(true);
   });
 
   it("rejects duplicate ids and invalid themes", () => {
     const composition = sample();
-    ((composition.root.children as CompositionNode[])[1] as CompositionNode).id = "n2";
-    expect(validateComposition(composition, registry).issues[0]?.code).toBe("duplicate-id");
+    (
+      (composition.root.children as CompositionNode[])[1] as CompositionNode
+    ).id = "n2";
+    expect(validateComposition(composition, registry).issues[0]?.code).toBe(
+      "duplicate-id",
+    );
     const themed = sample();
     (themed.theme as unknown as Record<string, string>).theme = "default";
     expect(validateComposition(themed, registry).issues[0]?.code).toBe("theme");
@@ -100,12 +151,23 @@ describe("validateComposition", () => {
   it("requires required props", () => {
     const composition = compose({ id: "n1", component: "Avatar", props: {} });
     expect(validateComposition(composition, registry).issues[0]).toEqual(
-      expect.objectContaining({ code: "required-prop", path: "root.props.name" }),
+      expect.objectContaining({
+        code: "required-prop",
+        path: "root.props.name",
+      }),
     );
   });
 
   it("never throws on hostile input", () => {
-    for (const input of [null, 42, "x", [], {}, { schema: COMPOSITION_SCHEMA }, { ...sample(), root: null }]) {
+    for (const input of [
+      null,
+      42,
+      "x",
+      [],
+      {},
+      { schema: COMPOSITION_SCHEMA },
+      { ...sample(), root: null },
+    ]) {
       expect(validateComposition(input, registry).ok).toBe(false);
     }
   });
@@ -120,7 +182,11 @@ describe("sanitizeComposition", () => {
           component: "Stack",
           props: { gap: "3", sparkle: true },
           children: [
-            { component: "Button", props: { variant: "neon", tone: "danger" }, children: ["Delete"] },
+            {
+              component: "Button",
+              props: { variant: "neon", tone: "danger" },
+              children: ["Delete"],
+            },
             { component: "MagicWidget", props: {} },
             { component: "Avatar" },
           ],
@@ -131,14 +197,30 @@ describe("sanitizeComposition", () => {
     expect(composition).toBeDefined();
     expect(validateComposition(composition, registry).ok).toBe(true);
     expect(composition?.theme).toMatchObject({ mode: "dark", theme: "indigo" });
-    expect(removed.map((r) => r.code)).toEqual(expect.arrayContaining(["unknown-prop", "invalid-value", "unknown-component", "theme"]));
-    const avatar = (composition?.root.children as CompositionNode[])[1] as CompositionNode;
+    expect(removed.map((r) => r.code)).toEqual(
+      expect.arrayContaining([
+        "unknown-prop",
+        "invalid-value",
+        "unknown-component",
+        "theme",
+      ]),
+    );
+    const avatar = (
+      composition?.root.children as CompositionNode[]
+    )[1] as CompositionNode;
     expect(avatar.props.name).toBeTypeOf("string");
   });
 
   it("drops parts that have no parent and returns undefined when nothing is left", () => {
-    expect(sanitizeComposition({ root: { component: "TabsTrigger", props: { value: "a" } } }, registry).composition).toBeUndefined();
-    expect(sanitizeComposition("garbage", registry).composition).toBeUndefined();
+    expect(
+      sanitizeComposition(
+        { root: { component: "TabsTrigger", props: { value: "a" } } },
+        registry,
+      ).composition,
+    ).toBeUndefined();
+    expect(
+      sanitizeComposition("garbage", registry).composition,
+    ).toBeUndefined();
   });
 });
 

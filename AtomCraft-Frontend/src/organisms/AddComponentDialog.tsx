@@ -1,5 +1,17 @@
 ﻿import { useMemo, useState } from "react";
-import { Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle, EmptyState, Field, SearchField, Text } from "@atomscraft/react";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  EmptyState,
+  Field,
+  SearchField,
+  Text,
+} from "@atomscraft/react";
 import { findNode } from "@atomcraft-studio/shared";
 import { compositionActions } from "@/features/composition/compositionSlice";
 import { useRovingTabindex } from "@/hooks/useRovingTabindex";
@@ -50,12 +62,7 @@ export function AddComponentDialog({ open, onOpenChange }: AddComponentDialogPro
             <ul className="studio-plain-list" aria-label="Matching components" onKeyDown={roving.onKeyDown}>
               {results.map((component, index) => (
                 <li key={component.name}>
-                  <Button
-                    variant="ghost"
-                    block
-                    {...roving.itemProps(index)}
-                    onClick={() => add(component.name)}
-                  >
+                  <Button variant="ghost" block {...roving.itemProps(index)} onClick={() => add(component.name)}>
                     <span>{component.name}</span>
                     <Text size="xs" tone="secondary">
                       {component.category}

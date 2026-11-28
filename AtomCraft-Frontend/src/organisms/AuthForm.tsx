@@ -18,9 +18,13 @@ interface Errors {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(mode: AuthFormProps["mode"], values: { displayName: string; email: string; password: string }): Errors {
+function validate(
+  mode: AuthFormProps["mode"],
+  values: { displayName: string; email: string; password: string },
+): Errors {
   const errors: Errors = {};
-  if (mode === "register" && values.displayName.trim().length < 2) errors.displayName = "Enter a name of at least 2 characters.";
+  if (mode === "register" && values.displayName.trim().length < 2)
+    errors.displayName = "Enter a name of at least 2 characters.";
   if (!EMAIL.test(values.email)) errors.email = "Enter a valid email address, like ada@example.com.";
   if (values.password.length < 8) errors.password = "Use at least 8 characters.";
   return errors;
@@ -48,13 +52,20 @@ export function AuthForm({ mode }: AuthFormProps) {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     const action = isRegister
-      ? await dispatch(register({ email: values.email.trim(), password: values.password, displayName: values.displayName.trim() }))
+      ? await dispatch(
+          register({ email: values.email.trim(), password: values.password, displayName: values.displayName.trim() }),
+        )
       : await dispatch(login({ email: values.email.trim(), password: values.password }));
     if (action.meta.requestStatus === "fulfilled") navigate(from, { replace: true });
   };
 
   return (
-    <form className="studio-auth studio-panel" onSubmit={(event) => void submit(event)} noValidate aria-labelledby="auth-heading">
+    <form
+      className="studio-auth studio-panel"
+      onSubmit={(event) => void submit(event)}
+      noValidate
+      aria-labelledby="auth-heading"
+    >
       <Heading id="auth-heading" level={1} size="4">
         {isRegister ? "Create your free account" : "Sign in"}
       </Heading>
@@ -76,7 +87,12 @@ export function AuthForm({ mode }: AuthFormProps) {
         </Field>
       ) : null}
       <Field label="Email" required {...(errors.email ? { error: errors.email } : {})}>
-        <Input type="email" autoComplete="email" value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} />
+        <Input
+          type="email"
+          autoComplete="email"
+          value={values.email}
+          onChange={(event) => setValues({ ...values, email: event.target.value })}
+        />
       </Field>
       <Field
         label="Password"

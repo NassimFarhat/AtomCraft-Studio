@@ -1,4 +1,15 @@
-import { Badge, Code, Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, Text } from "@atomscraft/react";
+import {
+  Badge,
+  Code,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Text,
+} from "@atomscraft/react";
 import type { RegistryComponent } from "@atomcraft-studio/shared";
 
 export interface PropsTableProps {
@@ -65,7 +76,10 @@ export function PropsTable({ component, includeNative = false }: PropsTableProps
                 </Text>
               </TableCell>
               <TableCell>{prop.required ? "yes" : "no"}</TableCell>
-              <TableCell>{prop.description ?? (prop.kind === "function" ? "Callback. Written in code, not in compositions." : "")}</TableCell>
+              <TableCell>
+                {prop.description ??
+                  (prop.kind === "function" ? "Callback. Written in code, not in compositions." : "")}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

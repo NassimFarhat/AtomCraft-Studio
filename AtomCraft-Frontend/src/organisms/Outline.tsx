@@ -27,7 +27,8 @@ export function Outline() {
   const [drop, setDrop] = useState<{ id: string; position: DropPosition } | null>(null);
   const activeId = selectedId && findNode(root, selectedId) ? selectedId : root.id;
 
-  const focusRow = (id: string) => requestAnimationFrame(() => tree.current?.querySelector<HTMLElement>(`[data-row-id="${id}"]`)?.focus());
+  const focusRow = (id: string) =>
+    requestAnimationFrame(() => tree.current?.querySelector<HTMLElement>(`[data-row-id="${id}"]`)?.focus());
 
   const positionFor = (event: DragEvent<HTMLElement>): DropPosition => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -96,9 +97,7 @@ export function Outline() {
             </Text>
           ) : null}
         </div>
-        {children.length > 0 ? (
-          <ul role="group">{children.map((child) => renderNode(child, level + 1))}</ul>
-        ) : null}
+        {children.length > 0 ? <ul role="group">{children.map((child) => renderNode(child, level + 1))}</ul> : null}
       </li>
     );
   };
@@ -119,7 +118,13 @@ export function Outline() {
           if (["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
             const index = flat.findIndex((item) => item.node.id === activeId);
             const next =
-              event.key === "ArrowDown" ? index + 1 : event.key === "ArrowUp" ? index - 1 : event.key === "Home" ? 0 : flat.length - 1;
+              event.key === "ArrowDown"
+                ? index + 1
+                : event.key === "ArrowUp"
+                  ? index - 1
+                  : event.key === "Home"
+                    ? 0
+                    : flat.length - 1;
             const target = flat[Math.max(0, Math.min(flat.length - 1, next))];
             if (target) focusRow(target.node.id);
           }

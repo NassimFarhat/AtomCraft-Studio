@@ -25,8 +25,18 @@ export function useRovingTabindex({ count, orientation = "vertical", pageSize = 
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
-      const forward = orientation === "horizontal" ? ["ArrowRight"] : orientation === "vertical" ? ["ArrowDown"] : ["ArrowDown", "ArrowRight"];
-      const backward = orientation === "horizontal" ? ["ArrowLeft"] : orientation === "vertical" ? ["ArrowUp"] : ["ArrowUp", "ArrowLeft"];
+      const forward =
+        orientation === "horizontal"
+          ? ["ArrowRight"]
+          : orientation === "vertical"
+            ? ["ArrowDown"]
+            : ["ArrowDown", "ArrowRight"];
+      const backward =
+        orientation === "horizontal"
+          ? ["ArrowLeft"]
+          : orientation === "vertical"
+            ? ["ArrowUp"]
+            : ["ArrowUp", "ArrowLeft"];
       let next = current;
       if (forward.includes(event.key)) next = Math.min(count - 1, current + 1);
       else if (backward.includes(event.key)) next = Math.max(0, current - 1);

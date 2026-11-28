@@ -29,9 +29,11 @@ import { ApiError } from "@/services/http";
 import { useAppDispatch } from "@/store/hooks";
 import type { CompositionSummary } from "@/types";
 
-type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; items: CompositionSummary[] };
+type LoadState =
+  { status: "loading" } | { status: "error"; message: string } | { status: "ready"; items: CompositionSummary[] };
 
-const formatDate = (iso: string): string => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+const formatDate = (iso: string): string =>
+  new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 /** The signed-in user's saved compositions: open, delete, or start a new one. */
 export function ProjectsPage() {
@@ -47,7 +49,10 @@ export function ProjectsPage() {
       .then((items) => !signal?.aborted && setState({ status: "ready", items }))
       .catch((error: unknown) => {
         if (signal?.aborted) return;
-        setState({ status: "error", message: error instanceof ApiError ? error.message : "Could not load your projects." });
+        setState({
+          status: "error",
+          message: error instanceof ApiError ? error.message : "Could not load your projects.",
+        });
       });
   }, []);
 
@@ -60,7 +65,11 @@ export function ProjectsPage() {
   const remove = async (item: CompositionSummary) => {
     try {
       await compositionsApi.remove(item.id);
-      setState((current) => (current.status === "ready" ? { status: "ready", items: current.items.filter((i) => i.id !== item.id) } : current));
+      setState((current) =>
+        current.status === "ready"
+          ? { status: "ready", items: current.items.filter((i) => i.id !== item.id) }
+          : current,
+      );
       dispatch(uiActions.announce(`${item.name} deleted.`));
       toast.success(`Deleted ${item.name}`);
       void dispatch(refreshUsage());
@@ -86,7 +95,16 @@ export function ProjectsPage() {
           </div>
         ) : null}
         {state.status === "error" ? (
-          <Alert tone="danger" title="We could not load your projects" role="alert" actions={<Button size="sm" onClick={() => load()}>Try again</Button>}>
+          <Alert
+            tone="danger"
+            title="We could not load your projects"
+            role="alert"
+            actions={
+              <Button size="sm" onClick={() => load()}>
+                Try again
+              </Button>
+            }
+          >
             {state.message}
           </Alert>
         ) : null}

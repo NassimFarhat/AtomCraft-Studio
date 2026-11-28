@@ -21,7 +21,13 @@ import {
   setChildren,
   setProp,
 } from "@atomcraft-studio/shared";
-import type { Composition, CompositionChild, CompositionNode, CompositionTheme, PropValue } from "@atomcraft-studio/shared";
+import type {
+  Composition,
+  CompositionChild,
+  CompositionNode,
+  CompositionTheme,
+  PropValue,
+} from "@atomcraft-studio/shared";
 
 export const HISTORY_LIMIT = 100;
 const COALESCE_WINDOW_MS = 1500;
@@ -138,10 +144,13 @@ const compositionSlice = createSlice({
       const root = state.present.root;
       const { direction } = action.payload;
       const next =
-        direction === "up" ? moveSibling(root, id, -1)
-        : direction === "down" ? moveSibling(root, id, 1)
-        : direction === "in" ? indent(root, id)
-        : outdent(root, id);
+        direction === "up"
+          ? moveSibling(root, id, -1)
+          : direction === "down"
+            ? moveSibling(root, id, 1)
+            : direction === "in"
+              ? indent(root, id)
+              : outdent(root, id);
       if (next === root) {
         announce(state, `${label(root, id)} cannot move ${direction}.`);
         return;
@@ -171,10 +180,7 @@ const compositionSlice = createSlice({
       commit(state, withRoot(state, next), `${node.component} moved into ${label(root, parentId)}.`);
       state.selectedId = id;
     },
-    updateProp(
-      state,
-      action: PayloadAction<{ id: string; name: string; value: PropValue | undefined; at: number }>,
-    ) {
+    updateProp(state, action: PayloadAction<{ id: string; name: string; value: PropValue | undefined; at: number }>) {
       const { id, name, value, at } = action.payload;
       const root = state.present.root;
       const next = withRoot(state, setProp(root, id, name, value));
@@ -205,7 +211,11 @@ const compositionSlice = createSlice({
     },
     updateChildren(state, action: PayloadAction<{ id: string; children: CompositionChild[] }>) {
       const { id, children } = action.payload;
-      commit(state, withRoot(state, setChildren(state.present.root, id, children)), `Content of ${label(state.present.root, id)} changed.`);
+      commit(
+        state,
+        withRoot(state, setChildren(state.present.root, id, children)),
+        `Content of ${label(state.present.root, id)} changed.`,
+      );
     },
     setTheme(state, action: PayloadAction<Partial<CompositionTheme>>) {
       commit(state, { ...state.present, theme: { ...state.present.theme, ...action.payload } }, "Theme changed.");
@@ -220,7 +230,13 @@ const compositionSlice = createSlice({
     /** Replaces the whole composition (AI result, import, share link, loading a project). */
     replaceComposition(
       state,
-      action: PayloadAction<{ composition: Composition; name?: string; savedId?: string | null; history?: boolean; message?: string }>,
+      action: PayloadAction<{
+        composition: Composition;
+        name?: string;
+        savedId?: string | null;
+        history?: boolean;
+        message?: string;
+      }>,
     ) {
       const { composition, name, savedId, history = true, message } = action.payload;
       if (history) {

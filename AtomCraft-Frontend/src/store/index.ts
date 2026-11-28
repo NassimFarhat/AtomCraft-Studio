@@ -1,6 +1,16 @@
 ﻿import { configureStore } from "@reduxjs/toolkit";
 import type { Reducer } from "@reduxjs/toolkit";
-import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE, createTransform, persistReducer, persistStore } from "redux-persist";
+import {
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+  createTransform,
+  persistReducer,
+  persistStore,
+} from "redux-persist";
 import { authInitialState } from "@/features/auth/authSlice";
 import type { AuthState } from "@/features/auth/authSlice";
 import { rootReducer } from "./rootReducer";

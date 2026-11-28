@@ -25,7 +25,10 @@ export class PreviewBoundary extends Component<PreviewBoundaryProps, PreviewBoun
     return { error };
   }
 
-  static getDerivedStateFromProps(props: PreviewBoundaryProps, state: PreviewBoundaryState): Partial<PreviewBoundaryState> | null {
+  static getDerivedStateFromProps(
+    props: PreviewBoundaryProps,
+    state: PreviewBoundaryState,
+  ): Partial<PreviewBoundaryState> | null {
     return props.resetKey !== state.resetKey ? { error: null, resetKey: props.resetKey } : null;
   }
 

@@ -1,4 +1,15 @@
-﻿import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Heading, Stack, Text } from "@atomscraft/react";
+﻿import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Heading,
+  Stack,
+  Text,
+} from "@atomscraft/react";
 import { NavLink } from "react-router-dom";
 import { COMPOSITION_SCHEMA, DEFAULT_THEME, PLANS } from "@atomcraft-studio/shared";
 import type { Composition } from "@atomcraft-studio/shared";
@@ -8,7 +19,14 @@ import { CompositionRenderer } from "@/molecules/CompositionRenderer";
 import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
 import { INSTALL_COMMAND } from "@/codegen/generate";
-import { LEVEL_BLURBS, LEVEL_LABELS, catalogueComponents, componentSectionId, groupByLevel, registry } from "@/registry";
+import {
+  LEVEL_BLURBS,
+  LEVEL_LABELS,
+  catalogueComponents,
+  componentSectionId,
+  groupByLevel,
+  registry,
+} from "@/registry";
 import { InstallLine } from "@/molecules/InstallLine";
 
 const SKIP = [
@@ -57,10 +75,19 @@ const HERO_DEMO: Composition = {
 };
 
 const FEATURES = [
-  { title: "Tune real props", body: "Controls are generated from the package's own type declarations, so every switch, select and field is a real prop." },
-  { title: "Compose by drag and drop", body: "Build screens on a canvas with undo, redo, nesting and a keyboard path for everything the mouse can do." },
+  {
+    title: "Tune real props",
+    body: "Controls are generated from the package's own type declarations, so every switch, select and field is a real prop.",
+  },
+  {
+    title: "Compose by drag and drop",
+    body: "Build screens on a canvas with undo, redo, nesting and a keyboard path for everything the mouse can do.",
+  },
   { title: "Ask Gemini", body: "Describe a layout and get a validated composition you can edit, preview and export." },
-  { title: "Export code that runs", body: "React with TypeScript or JavaScript, a composition file, a share link or a runnable Vite starter." },
+  {
+    title: "Export code that runs",
+    body: "React with TypeScript or JavaScript, a composition file, a share link or a runnable Vite starter.",
+  },
 ];
 
 export function LandingPage() {
@@ -82,8 +109,8 @@ export function LandingPage() {
               See every AtomCraft component, then build with it.
             </Heading>
             <Text size="lg" tone="secondary">
-              Tune real props live, compose interfaces on a canvas, let Gemini draft a layout, and export code that imports only the
-              published packages.
+              Tune real props live, compose interfaces on a canvas, let Gemini draft a layout, and export code that
+              imports only the published packages.
             </Text>
             <div className="studio-toolbar-row">
               <Button asChild size="lg">
@@ -95,7 +122,7 @@ export function LandingPage() {
             </div>
             <InstallLine />
           </Stack>
-          <div aria-label="A card built with AtomCraft components" role="group">
+          <div aria-hidden="true" inert>
             <CompositionRenderer composition={HERO_DEMO} />
           </div>
         </div>
@@ -152,8 +179,8 @@ export function LandingPage() {
           </div>
           <div>
             <Text tone="secondary">
-              Free forever for exploring and building. Pro (${PLANS.pro.priceMonthly}/month) adds room for more projects and AI requests.{" "}
-              <NavLink to="/pricing">See pricing</NavLink>. Install: <code>{INSTALL_COMMAND}</code>
+              Free forever for exploring and building. Pro (${PLANS.pro.priceMonthly}/month) adds room for more projects
+              and AI requests. <NavLink to="/pricing">See pricing</NavLink>. Install: <code>{INSTALL_COMMAND}</code>
             </Text>
           </div>
         </div>

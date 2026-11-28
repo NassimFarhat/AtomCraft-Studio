@@ -6,12 +6,25 @@
  * evaluates user code. Functions are recognised and skipped. Anything else is a
  * reported error, never an exception.
  */
-import { COMPOSITION_SCHEMA, DEFAULT_THEME, createIdFactory, formatIssues, isNode, validateComposition } from "@atomcraft-studio/shared";
-import type { Composition, CompositionChild, CompositionNode, CompositionTheme, PropValue, Registry } from "@atomcraft-studio/shared";
+import {
+  COMPOSITION_SCHEMA,
+  DEFAULT_THEME,
+  createIdFactory,
+  formatIssues,
+  isNode,
+  validateComposition,
+} from "@atomcraft-studio/shared";
+import type {
+  Composition,
+  CompositionChild,
+  CompositionNode,
+  CompositionTheme,
+  PropValue,
+  Registry,
+} from "@atomcraft-studio/shared";
 
 export type ParseResult =
-  | { ok: true; composition: Composition }
-  | { ok: false; error: string; line?: number; column?: number };
+  { ok: true; composition: Composition } | { ok: false; error: string; line?: number; column?: number };
 
 class ParseError extends Error {
   readonly index: number;
@@ -211,9 +224,9 @@ class Parser {
     if (ch === "`") return this.skipTemplate();
     if (/[-\d.]/.test(ch)) return this.number();
     if (this.startsWith("new Date(")) return this.date();
-    if (this.startsWith("true") && !/[\w$]/.test(this.peek(4))) return (this.i += 4, true);
-    if (this.startsWith("false") && !/[\w$]/.test(this.peek(5))) return (this.i += 5, false);
-    if (this.startsWith("null") && !/[\w$]/.test(this.peek(4))) return (this.i += 4, null);
+    if (this.startsWith("true") && !/[\w$]/.test(this.peek(4))) return ((this.i += 4), true);
+    if (this.startsWith("false") && !/[\w$]/.test(this.peek(5))) return ((this.i += 5), false);
+    if (this.startsWith("null") && !/[\w$]/.test(this.peek(4))) return ((this.i += 4), null);
     if (this.looksLikeFunction()) return this.skipFunction();
     return this.fail("Unsupported expression. Use text, numbers, booleans, arrays, objects or new Date(...)");
   }

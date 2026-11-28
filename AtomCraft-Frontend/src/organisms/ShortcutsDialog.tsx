@@ -1,4 +1,18 @@
-import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle, Kbd, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@atomscraft/react";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Kbd,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@atomscraft/react";
 import { SHORTCUTS } from "@/hooks/useStudioShortcuts";
 
 export interface ShortcutsDialogProps {

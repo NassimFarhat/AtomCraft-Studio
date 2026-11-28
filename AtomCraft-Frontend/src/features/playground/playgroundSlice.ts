@@ -28,7 +28,10 @@ export interface PlaygroundState {
 const registry = getRegistry();
 
 /** The composition that shows a component in its default configuration. */
-export function compositionFor(componentName: string, theme: CompositionTheme = DEFAULT_THEME): Composition | undefined {
+export function compositionFor(
+  componentName: string,
+  theme: CompositionTheme = DEFAULT_THEME,
+): Composition | undefined {
   const def = registry.byName.get(componentName);
   if (!def) return undefined;
   return {
@@ -59,7 +62,10 @@ const playgroundSlice = createSlice({
   reducers: {
     /** Opens a component with its default example, keeping the chosen theme. */
     openComponent(state, action: PayloadAction<{ name: string; mode: CompositionTheme["mode"] }>) {
-      const composition = compositionFor(action.payload.name, { ...state.composition.theme, mode: action.payload.mode });
+      const composition = compositionFor(action.payload.name, {
+        ...state.composition.theme,
+        mode: action.payload.mode,
+      });
       if (!composition) return;
       state.componentName = action.payload.name;
       state.composition = composition;
@@ -91,7 +97,8 @@ const playgroundSlice = createSlice({
     /** Applies a composition that came from editing the code or from the AI. */
     applyComposition(state, action: PayloadAction<Composition>) {
       state.composition = action.payload;
-      if (!state.selectedId || !findNode(action.payload.root, state.selectedId)) state.selectedId = action.payload.root.id;
+      if (!state.selectedId || !findNode(action.payload.root, state.selectedId))
+        state.selectedId = action.payload.root.id;
     },
     setLanguage(state, action: PayloadAction<CodeLanguage>) {
       state.language = action.payload;

@@ -1,5 +1,15 @@
 ﻿import { useEffect } from "react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Alert, Button, Heading, Spinner, Text } from "@atomscraft/react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  Button,
+  Heading,
+  Spinner,
+  Text,
+} from "@atomscraft/react";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { validateComposition } from "@atomcraft-studio/shared";
 import { generateCode } from "@/codegen/generate";
@@ -84,7 +94,14 @@ export function ComponentPage() {
   const tocItems = [{ id: sectionId, label: def.name }, ...SECTIONS];
 
   const openInStudio = () => {
-    dispatch(compositionActions.replaceComposition({ composition, name: `${def.name} example`, savedId: null, history: false }));
+    dispatch(
+      compositionActions.replaceComposition({
+        composition,
+        name: `${def.name} example`,
+        savedId: null,
+        history: false,
+      }),
+    );
     navigate("/studio");
   };
 
@@ -141,11 +158,19 @@ export function ComponentPage() {
                   size="sm"
                   variant="outline"
                   loading={saving}
-                  onClick={() => void save({ name: `${def.name} example`, composition }).then((saved) => saved && navigate("/projects"))}
+                  onClick={() =>
+                    void save({ name: `${def.name} example`, composition }).then(
+                      (saved) => saved && navigate("/projects"),
+                    )
+                  }
                 >
                   {user ? "Save as project" : "Sign in to save"}
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => void copy(generateCode(composition, registry), "Code")}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => void copy(generateCode(composition, registry), "Code")}
+                >
                   Copy code
                 </Button>
               </div>
@@ -153,7 +178,10 @@ export function ComponentPage() {
                 <AccordionItem value="theme">
                   <AccordionTrigger>Theme: mode, theme, density, shape, contrast</AccordionTrigger>
                   <AccordionContent>
-                    <ThemeControls theme={composition.theme} onChange={(change) => dispatch(playgroundActions.setTheme(change))} />
+                    <ThemeControls
+                      theme={composition.theme}
+                      onChange={(change) => dispatch(playgroundActions.setTheme(change))}
+                    />
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -174,7 +202,11 @@ export function ComponentPage() {
               />
             </section>
 
-            <section id="playground-code" className="studio-panel studio-playground__code" aria-labelledby="playground-code-heading">
+            <section
+              id="playground-code"
+              className="studio-panel studio-playground__code"
+              aria-labelledby="playground-code-heading"
+            >
               <SectionHeading sectionId="playground-code" name="the generated code" level={2} size={3}>
                 Code
               </SectionHeading>
@@ -196,7 +228,11 @@ export function ComponentPage() {
             <VariantGallery component={def} theme={composition.theme} />
           </section>
 
-          <section id="component-props-table" className="studio-section" aria-labelledby="component-props-table-heading">
+          <section
+            id="component-props-table"
+            className="studio-section"
+            aria-labelledby="component-props-table-heading"
+          >
             <SectionHeading sectionId="component-props-table" name="the props reference" level={2} size={3}>
               Props reference
             </SectionHeading>

@@ -48,7 +48,12 @@ const sample: Composition = {
     props: { gap: "4", align: "stretch" },
     children: [
       { id: "n2", component: "Heading", props: { level: 2 }, children: ['Say "hello" {world}'] },
-      { id: "n3", component: "Button", props: { variant: "solid", tone: "primary", loading: true }, children: ["Save"] },
+      {
+        id: "n3",
+        component: "Button",
+        props: { variant: "solid", tone: "primary", loading: true },
+        children: ["Save"],
+      },
     ],
   },
 };
@@ -91,7 +96,9 @@ describe("parseCode round trip", () => {
   });
 
   it("keeps the ids of unchanged nodes and reads the theme from the provider", () => {
-    const edited = generateCode(sample, registry).replace('tone="primary"', 'tone="danger"').replace('theme="violet"', 'theme="teal"');
+    const edited = generateCode(sample, registry)
+      .replace('tone="primary"', 'tone="danger"')
+      .replace('theme="violet"', 'theme="teal"');
     const parsed = parseCode(edited, registry, sample);
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
@@ -123,7 +130,12 @@ describe("share links and starter", () => {
   it("builds a runnable starter with the correct dependencies and imports", () => {
     const files = buildStarterFiles(sample, registry, "tsx");
     const pkg = JSON.parse(files["package.json"] as string) as { dependencies: Record<string, string> };
-    expect(Object.keys(pkg.dependencies).sort()).toEqual(["@atomscraft/css", "@atomscraft/react", "react", "react-dom"]);
+    expect(Object.keys(pkg.dependencies).sort()).toEqual([
+      "@atomscraft/css",
+      "@atomscraft/react",
+      "react",
+      "react-dom",
+    ]);
     expect(files["src/main.tsx"]).toContain('import "@atomscraft/css";');
     expect(files["src/Composition.tsx"]).toContain('from "@atomscraft/react"');
     expect(Object.keys(buildStarterFiles(sample, registry, "jsx"))).toContain("src/main.jsx");
@@ -135,7 +147,10 @@ describe("generated TypeScript compiles", () => {
     const dir = join(process.cwd(), ".tmp-codegen");
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
-    const compositions: [string, Composition][] = [["Sample", sample], ...exampleNames.map((n): [string, Composition] => [n, compositionFor(n)])];
+    const compositions: [string, Composition][] = [
+      ["Sample", sample],
+      ...exampleNames.map((n): [string, Composition] => [n, compositionFor(n)]),
+    ];
     for (const [name, composition] of compositions) {
       expect(validateComposition(composition, registry).ok).toBe(true);
       writeFileSync(join(dir, `${name}.tsx`), generateCode(composition, registry, { componentName: `Example${name}` }));
@@ -144,8 +159,16 @@ describe("generated TypeScript compiles", () => {
       join(dir, "tsconfig.json"),
       JSON.stringify({
         compilerOptions: {
-          target: "ES2023", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", strict: true,
-          skipLibCheck: true, noEmit: true, lib: ["ES2023", "DOM"], types: [], allowArbitraryExtensions: true,
+          target: "ES2023",
+          module: "ESNext",
+          moduleResolution: "Bundler",
+          jsx: "react-jsx",
+          strict: true,
+          skipLibCheck: true,
+          noEmit: true,
+          lib: ["ES2023", "DOM"],
+          types: [],
+          allowArbitraryExtensions: true,
         },
         include: ["*.tsx", "*.d.ts"],
       }),

@@ -19,7 +19,9 @@ export function PropertiesPanel() {
         Properties
       </SectionHeading>
       <Text size="sm" tone="secondary">
-        {selected ? `Editing ${selected.component}.` : "Nothing selected: showing the root container. Click a component or pick one in the outline."}
+        {selected
+          ? `Editing ${selected.component}.`
+          : "Nothing selected: showing the root container. Click a component or pick one in the outline."}
       </Text>
       <PropsPanel
         root={present.root}

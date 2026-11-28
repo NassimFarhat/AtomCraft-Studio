@@ -1,7 +1,8 @@
 import type { ApiErrorBody } from "@/types";
 
 /** The API base URL is configurable so the frontend can talk to Nest or to WireMock. */
-export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "http://localhost:3000";
+export const API_URL: string =
+  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "http://localhost:3000";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -78,7 +79,10 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
     response = await send(path, options, bindings.getToken());
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
-    throw new ApiError(0, { code: "NETWORK", message: "The server is unreachable. Check your connection and try again." });
+    throw new ApiError(0, {
+      code: "NETWORK",
+      message: "The server is unreachable. Check your connection and try again.",
+    });
   }
   if (response.status === 401 && !options.anonymous && !path.startsWith("/auth/")) {
     const token = await refreshToken();
@@ -90,7 +94,11 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   const parsed: unknown = text ? safeJson(text) : undefined;
   if (!response.ok) {
     const retry = Number(response.headers.get("Retry-After"));
-    throw new ApiError(response.status, (parsed ?? {}) as Partial<ApiErrorBody>, Number.isFinite(retry) && retry > 0 ? retry : undefined);
+    throw new ApiError(
+      response.status,
+      (parsed ?? {}) as Partial<ApiErrorBody>,
+      Number.isFinite(retry) && retry > 0 ? retry : undefined,
+    );
   }
   return parsed as T;
 }

@@ -4,7 +4,11 @@ import { INSTALL_COMMAND, LIBRARY_PACKAGES, generateCode } from "./generate";
 import type { CodeLanguage } from "./generate";
 
 /** A runnable Vite + React project that renders the composition. Pure: returns file contents. */
-export function buildStarterFiles(composition: Composition, registry: Registry, language: CodeLanguage): Record<string, string> {
+export function buildStarterFiles(
+  composition: Composition,
+  registry: Registry,
+  language: CodeLanguage,
+): Record<string, string> {
   const ts = language === "tsx";
   const ext = ts ? "tsx" : "jsx";
   const version = `^${registry.package.version}`;
@@ -103,7 +107,11 @@ To add the library to an existing project instead: \`${INSTALL_COMMAND}\`.
   return files;
 }
 
-export async function buildStarterZip(composition: Composition, registry: Registry, language: CodeLanguage): Promise<Blob> {
+export async function buildStarterZip(
+  composition: Composition,
+  registry: Registry,
+  language: CodeLanguage,
+): Promise<Blob> {
   const zip = new JSZip();
   for (const [path, content] of Object.entries(buildStarterFiles(composition, registry, language))) {
     zip.file(`atomcraft-starter/${path}`, content);

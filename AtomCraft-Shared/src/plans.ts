@@ -26,7 +26,13 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     priceMonthly: 0,
     tagline: "Everything you need to explore and build.",
     limits: { maxCompositions: 5, aiRequestsPerDay: 5 },
-    features: ["Component Explorer and Playground", "Composition Studio with undo and redo", "Every export format", "5 saved compositions", "5 AI requests per day"],
+    features: [
+      "Component Explorer and Playground",
+      "Composition Studio with undo and redo",
+      "Every export format",
+      "5 saved compositions",
+      "5 AI requests per day",
+    ],
   },
   pro: {
     id: "pro",
@@ -34,10 +40,16 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     priceMonthly: 10,
     tagline: "More room for real projects.",
     limits: { maxCompositions: 100, aiRequestsPerDay: 100 },
-    features: ["Everything in Free", "100 saved compositions", "100 AI requests per day", "Priority for new features"],
+    features: [
+      "Everything in Free",
+      "100 saved compositions",
+      "100 AI requests per day",
+      "Priority for new features",
+    ],
     highlighted: true,
   },
 };
 
 export const PLAN_IDS = Object.keys(PLANS) as PlanId[];
-export const isPlanId = (value: unknown): value is PlanId => typeof value === "string" && value in PLANS;
+export const isPlanId = (value: unknown): value is PlanId =>
+  typeof value === "string" && value in PLANS;

@@ -18,6 +18,8 @@ export const envSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   ACCESS_TOKEN_TTL_SECONDS: positiveInt(900),
   REFRESH_TOKEN_TTL_DAYS: positiveInt(7),
+  /** A just-rotated refresh token reused within this window is a race (two tabs, a retry), not theft. */
+  REFRESH_REUSE_GRACE_SECONDS: z.coerce.number().int().min(0).default(10),
   /** PostgreSQL connection string. When set, PostgreSQL (Prisma) is used instead of SQLite. */
   DATABASE_URL: z.string().optional(),
   /** SQLite file, or `:memory:`. */

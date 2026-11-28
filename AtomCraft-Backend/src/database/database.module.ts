@@ -1,6 +1,6 @@
-import { mkdirSync } from 'node:fs';
+﻿import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync } from 'node:sqlite';
 import { Inject, Injectable, Module, Optional } from '@nestjs/common';
 import type { OnApplicationShutdown, Provider, Type } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -65,10 +65,20 @@ const SCHEMA = `
 
 export function openDatabase(path: string): DatabaseSync {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
-  const db = new DatabaseSync(path);
+  const { DatabaseSync: Sqlite } = process.getBuiltinModule('node:sqlite');
+  const db = new Sqlite(path);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA);
-  return db;
+  // Hand out closures, not the DatabaseSync itself: tracing libraries (NestJS Observe) wrap provider
+  // instances, and a wrapped DatabaseSync fails with "Illegal invocation" because its methods need the real object.
+  return {
+    prepare: (sql: string) => db.prepare(sql),
+    exec: (sql: string) => db.exec(sql),
+    close: () => db.close(),
+    get isOpen() {
+      return db.isOpen;
+    },
+  } as unknown as DatabaseSync;
 }
 
 @Injectable()

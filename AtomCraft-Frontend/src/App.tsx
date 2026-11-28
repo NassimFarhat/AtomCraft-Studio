@@ -11,6 +11,9 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
  * Application root: applies the Studio theme through AtomCraftProvider, connects
  * the HTTP client to the store and silently restores the session once.
  */
+/** Guards against React StrictMode running the startup effect twice: a refresh token can be spent once. */
+let sessionRestoreStarted = false;
+
 export function App({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
   const { mode, theme } = useAppSelector((state) => state.theme);
@@ -21,7 +24,10 @@ export function App({ children }: { children: ReactNode }) {
       onToken: (token) => store.dispatch(authActions.tokenRefreshed(token)),
       onAuthFailure: () => store.dispatch(authActions.sessionExpired()),
     });
-    void dispatch(restoreSession());
+    if (!sessionRestoreStarted) {
+      sessionRestoreStarted = true;
+      void dispatch(restoreSession());
+    }
   }, [dispatch]);
 
   return (

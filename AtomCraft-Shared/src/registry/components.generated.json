@@ -47,10 +47,7 @@
           "required": false,
           "type": "\"single\" | \"multiple\"",
           "kind": "enum",
-          "options": [
-            "single",
-            "multiple"
-          ],
+          "options": ["single", "multiple"],
           "description": "`single` keeps at most one item open."
         },
         {
@@ -69,11 +66,7 @@
           "required": false,
           "type": "\"separated\" | \"contained\" | \"plain\"",
           "kind": "enum",
-          "options": [
-            "separated",
-            "contained",
-            "plain"
-          ]
+          "options": ["separated", "contained", "plain"]
         },
         {
           "name": "aria-describedby",
@@ -273,11 +266,7 @@
           "kind": "string"
         }
       ],
-      "parts": [
-        "AccordionContent",
-        "AccordionItem",
-        "AccordionTrigger"
-      ]
+      "parts": ["AccordionContent", "AccordionItem", "AccordionTrigger"]
     },
     {
       "name": "AccordionContent",
@@ -719,13 +708,7 @@
           "required": false,
           "type": "2 | 3 | 4 | 5 | 6",
           "kind": "enum",
-          "options": [
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
+          "options": [2, 3, 4, 5, 6],
           "description": "Heading level wrapping the button, to fit the page outline."
         },
         {
@@ -945,11 +928,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ],
       "partOf": "Accordion"
@@ -1001,12 +980,7 @@
                 "name": "tone",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "neutral",
-                  "success",
-                  "warning",
-                  "danger"
-                ]
+                "options": ["neutral", "success", "warning", "danger"]
               }
             ]
           }
@@ -1413,13 +1387,7 @@
           "required": false,
           "type": "AlertTone",
           "kind": "enum",
-          "options": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
+          "options": ["neutral", "success", "warning", "danger", "info"]
         },
         {
           "name": "variant",
@@ -1427,11 +1395,7 @@
           "required": false,
           "type": "AlertVariant",
           "kind": "enum",
-          "options": [
-            "soft",
-            "outline",
-            "solid"
-          ]
+          "options": ["soft", "outline", "solid"]
         },
         {
           "name": "aria-describedby",
@@ -1663,10 +1627,7 @@
           "kind": "boolean"
         }
       ],
-      "parts": [
-        "AlertDialogContent",
-        "AlertDialogTrigger"
-      ]
+      "parts": ["AlertDialogContent", "AlertDialogTrigger"]
     },
     {
       "name": "AlertDialogContent",
@@ -2507,10 +2468,7 @@
           "required": false,
           "type": "Contrast",
           "kind": "enum",
-          "options": [
-            "normal",
-            "more"
-          ],
+          "options": ["normal", "more"],
           "description": "Opt into the stronger text and boundary tokens. Omit to follow the OS preference."
         },
         {
@@ -2519,10 +2477,7 @@
           "required": false,
           "type": "Contrast",
           "kind": "enum",
-          "options": [
-            "normal",
-            "more"
-          ]
+          "options": ["normal", "more"]
         },
         {
           "name": "defaultDensity",
@@ -2530,11 +2485,7 @@
           "required": false,
           "type": "Density",
           "kind": "enum",
-          "options": [
-            "compact",
-            "comfortable",
-            "spacious"
-          ]
+          "options": ["compact", "comfortable", "spacious"]
         },
         {
           "name": "defaultLocale",
@@ -2549,11 +2500,7 @@
           "required": false,
           "type": "ColorMode",
           "kind": "enum",
-          "options": [
-            "light",
-            "dark",
-            "system"
-          ],
+          "options": ["light", "dark", "system"],
           "description": "Defaults to `system`."
         },
         {
@@ -2562,11 +2509,7 @@
           "required": false,
           "type": "Shape",
           "kind": "enum",
-          "options": [
-            "rounded",
-            "sharp",
-            "pill"
-          ]
+          "options": ["rounded", "sharp", "pill"]
         },
         {
           "name": "defaultTheme",
@@ -2581,11 +2524,7 @@
           "required": false,
           "type": "Density",
           "kind": "enum",
-          "options": [
-            "compact",
-            "comfortable",
-            "spacious"
-          ]
+          "options": ["compact", "comfortable", "spacious"]
         },
         {
           "name": "dir",
@@ -2593,10 +2532,7 @@
           "required": false,
           "type": "Direction",
           "kind": "enum",
-          "options": [
-            "ltr",
-            "rtl"
-          ],
+          "options": ["ltr", "rtl"],
           "description": "Text direction. Defaults to RTL for Arabic, Hebrew, Persian and Urdu locales."
         },
         {
@@ -2621,11 +2557,7 @@
           "required": false,
           "type": "ColorMode",
           "kind": "enum",
-          "options": [
-            "light",
-            "dark",
-            "system"
-          ],
+          "options": ["light", "dark", "system"],
           "description": "`system` follows the operating system setting. Controlled when set."
         },
         {
@@ -2676,11 +2608,7 @@
           "required": false,
           "type": "Shape",
           "kind": "enum",
-          "options": [
-            "rounded",
-            "sharp",
-            "pill"
-          ]
+          "options": ["rounded", "sharp", "pill"]
         },
         {
           "name": "theme",
@@ -2722,10 +2650,7 @@
           "required": false,
           "type": "AvatarShape",
           "kind": "enum",
-          "options": [
-            "circle",
-            "square"
-          ]
+          "options": ["circle", "square"]
         },
         {
           "name": "size",
@@ -2733,13 +2658,7 @@
           "required": false,
           "type": "AvatarSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "src",
@@ -2754,12 +2673,7 @@
           "required": false,
           "type": "AvatarStatus",
           "kind": "enum",
-          "options": [
-            "online",
-            "away",
-            "busy",
-            "offline"
-          ],
+          "options": ["online", "away", "busy", "offline"],
           "description": "Presence indicator, announced with the name."
         },
         {
@@ -3022,13 +2936,7 @@
           "required": false,
           "type": "AvatarSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -3245,11 +3153,7 @@
           "required": false,
           "type": "BadgeSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -3272,11 +3176,7 @@
           "required": false,
           "type": "BadgeVariant",
           "kind": "enum",
-          "options": [
-            "soft",
-            "outline",
-            "solid"
-          ]
+          "options": ["soft", "outline", "solid"]
         },
         {
           "name": "aria-describedby",
@@ -3527,11 +3427,7 @@
           "required": false,
           "type": "\"alert\" | \"region\" | \"status\"",
           "kind": "enum",
-          "options": [
-            "alert",
-            "region",
-            "status"
-          ]
+          "options": ["alert", "region", "status"]
         },
         {
           "name": "title",
@@ -4119,11 +4015,7 @@
           "kind": "string"
         }
       ],
-      "parts": [
-        "BreadcrumbItem",
-        "BreadcrumbLink",
-        "BreadcrumbPage"
-      ]
+      "parts": ["BreadcrumbItem", "BreadcrumbLink", "BreadcrumbPage"]
     },
     {
       "name": "BreadcrumbItem",
@@ -4553,12 +4445,7 @@
           "required": false,
           "type": "HTMLAttributeAnchorTarget",
           "kind": "string",
-          "suggestions": [
-            "_self",
-            "_blank",
-            "_parent",
-            "_top"
-          ]
+          "suggestions": ["_self", "_blank", "_parent", "_top"]
         },
         {
           "name": "title",
@@ -4833,12 +4720,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -4861,13 +4743,7 @@
           "required": false,
           "type": "ButtonVariant",
           "kind": "enum",
-          "options": [
-            "link",
-            "soft",
-            "outline",
-            "solid",
-            "ghost"
-          ]
+          "options": ["link", "soft", "outline", "solid", "ghost"]
         },
         {
           "name": "aria-describedby",
@@ -5079,11 +4955,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ]
     },
@@ -5103,10 +4975,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "aria-describedby",
@@ -5459,13 +5328,7 @@
           "required": false,
           "type": "AlertTone",
           "kind": "enum",
-          "options": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
+          "options": ["neutral", "success", "warning", "danger", "info"]
         },
         {
           "name": "variant",
@@ -5473,11 +5336,7 @@
           "required": false,
           "type": "AlertVariant",
           "kind": "enum",
-          "options": [
-            "soft",
-            "outline",
-            "solid"
-          ]
+          "options": ["soft", "outline", "solid"]
         },
         {
           "name": "aria-describedby",
@@ -5701,11 +5560,7 @@
           "required": false,
           "type": "\"outline\" | \"elevated\" | \"filled\"",
           "kind": "enum",
-          "options": [
-            "outline",
-            "elevated",
-            "filled"
-          ]
+          "options": ["outline", "elevated", "filled"]
         },
         {
           "name": "aria-describedby",
@@ -7485,10 +7340,7 @@
           "required": false,
           "type": "\"bar\" | \"line\"",
           "kind": "enum",
-          "options": [
-            "bar",
-            "line"
-          ]
+          "options": ["bar", "line"]
         },
         {
           "name": "valueLabel",
@@ -7757,10 +7609,7 @@
                 "name": "direction",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "incoming",
-                  "outgoing"
-                ]
+                "options": ["incoming", "outgoing"]
               }
             ]
           }
@@ -8002,11 +7851,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -8391,10 +8236,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "value",
@@ -8454,11 +8296,7 @@
           "required": false,
           "type": "TagSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -8481,11 +8319,7 @@
           "required": false,
           "type": "TagVariant",
           "kind": "enum",
-          "options": [
-            "soft",
-            "outline",
-            "solid"
-          ]
+          "options": ["soft", "outline", "solid"]
         },
         {
           "name": "aria-describedby",
@@ -9201,11 +9035,7 @@
           "required": false,
           "type": "\"separated\" | \"contained\" | \"plain\"",
           "kind": "enum",
-          "options": [
-            "separated",
-            "contained",
-            "plain"
-          ]
+          "options": ["separated", "contained", "plain"]
         },
         {
           "name": "aria-describedby",
@@ -9398,10 +9228,7 @@
           "kind": "string"
         }
       ],
-      "parts": [
-        "CollapsibleContent",
-        "CollapsibleTrigger"
-      ]
+      "parts": ["CollapsibleContent", "CollapsibleTrigger"]
     },
     {
       "name": "CollapsibleContent",
@@ -9627,13 +9454,7 @@
           "required": false,
           "type": "2 | 3 | 4 | 5 | 6",
           "kind": "enum",
-          "options": [
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "options": [2, 3, 4, 5, 6]
         },
         {
           "name": "aria-describedby",
@@ -9852,11 +9673,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ],
       "partOf": "Collapsible"
@@ -9898,11 +9715,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -10231,11 +10044,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -10578,11 +10387,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "aria-describedby",
@@ -10801,11 +10606,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ]
     },
@@ -10932,11 +10733,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -11421,10 +11218,7 @@
           "kind": "boolean"
         }
       ],
-      "parts": [
-        "ConfirmationDialogContent",
-        "ConfirmationDialogTrigger"
-      ]
+      "parts": ["ConfirmationDialogContent", "ConfirmationDialogTrigger"]
     },
     {
       "name": "ConfirmationDialogContent",
@@ -11547,13 +11341,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "full"
-          ]
+          "options": ["sm", "md", "lg", "xl", "full"]
         },
         {
           "name": "aria-describedby",
@@ -12727,12 +12515,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -12764,13 +12547,7 @@
           "required": false,
           "type": "ButtonVariant",
           "kind": "enum",
-          "options": [
-            "link",
-            "soft",
-            "outline",
-            "solid",
-            "ghost"
-          ]
+          "options": ["link", "soft", "outline", "solid", "ghost"]
         },
         {
           "name": "aria-describedby",
@@ -12982,11 +12759,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ]
     },
@@ -13105,11 +12878,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -13690,11 +13459,7 @@
                 "name": "align",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "start",
-                  "center",
-                  "end"
-                ]
+                "options": ["start", "center", "end"]
               },
               {
                 "name": "width",
@@ -13769,10 +13534,7 @@
               "name": "direction",
               "required": true,
               "kind": "enum",
-              "options": [
-                "ascending",
-                "descending"
-              ]
+              "options": ["ascending", "descending"]
             }
           ]
         },
@@ -13782,10 +13544,7 @@
           "required": false,
           "type": "\"compact\" | \"comfortable\"",
           "kind": "enum",
-          "options": [
-            "compact",
-            "comfortable"
-          ]
+          "options": ["compact", "comfortable"]
         },
         {
           "name": "empty",
@@ -13989,10 +13748,7 @@
               "name": "direction",
               "required": true,
               "kind": "enum",
-              "options": [
-                "ascending",
-                "descending"
-              ]
+              "options": ["ascending", "descending"]
             }
           ]
         },
@@ -14192,11 +13948,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -14410,11 +14162,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -14721,11 +14469,7 @@
           "required": false,
           "type": "2 | 3 | 1",
           "kind": "enum",
-          "options": [
-            2,
-            3,
-            1
-          ]
+          "options": [2, 3, 1]
         },
         {
           "name": "items",
@@ -15244,13 +14988,7 @@
           "required": false,
           "type": "DialogPlacement",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end",
-            "top",
-            "bottom"
-          ],
+          "options": ["start", "center", "end", "top", "bottom"],
           "description": "`center` is a dialog; the other sides make it a sheet (drawer)."
         },
         {
@@ -15266,13 +15004,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "full"
-          ]
+          "options": ["sm", "md", "lg", "xl", "full"]
         },
         {
           "name": "aria-describedby",
@@ -16375,11 +16107,7 @@
           "required": false,
           "type": "\"separated\" | \"contained\" | \"plain\"",
           "kind": "enum",
-          "options": [
-            "separated",
-            "contained",
-            "plain"
-          ]
+          "options": ["separated", "contained", "plain"]
         },
         {
           "name": "aria-describedby",
@@ -16604,10 +16332,7 @@
           "required": false,
           "type": "SeparatorOrientation",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "aria-describedby",
@@ -17107,12 +16832,7 @@
           "required": false,
           "type": "SheetSide",
           "kind": "enum",
-          "options": [
-            "start",
-            "end",
-            "top",
-            "bottom"
-          ]
+          "options": ["start", "end", "top", "bottom"]
         },
         {
           "name": "aria-describedby",
@@ -18179,11 +17899,7 @@
           "required": false,
           "type": "Align",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "anchorRef",
@@ -18227,12 +17943,7 @@
           "required": false,
           "type": "Side",
           "kind": "enum",
-          "options": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ]
+          "options": ["top", "bottom", "left", "right"]
         }
       ],
       "parts": [
@@ -18946,10 +18657,7 @@
           "required": false,
           "type": "\"neutral\" | \"danger\"",
           "kind": "enum",
-          "options": [
-            "neutral",
-            "danger"
-          ]
+          "options": ["neutral", "danger"]
         },
         {
           "name": "aria-describedby",
@@ -20389,12 +20097,7 @@
           "required": false,
           "type": "EventCalendarView",
           "kind": "enum",
-          "options": [
-            "month",
-            "week",
-            "day",
-            "agenda"
-          ]
+          "options": ["month", "week", "day", "agenda"]
         },
         {
           "name": "events",
@@ -20513,12 +20216,7 @@
           "required": false,
           "type": "EventCalendarView",
           "kind": "enum",
-          "options": [
-            "month",
-            "week",
-            "day",
-            "agenda"
-          ]
+          "options": ["month", "week", "day", "agenda"]
         },
         {
           "name": "views",
@@ -20528,12 +20226,7 @@
           "kind": "array",
           "items": {
             "kind": "enum",
-            "options": [
-              "month",
-              "week",
-              "day",
-              "agenda"
-            ]
+            "options": ["month", "week", "day", "agenda"]
           }
         },
         {
@@ -20605,10 +20298,7 @@
           "required": false,
           "type": "\"stack\" | \"inline\"",
           "kind": "enum",
-          "options": [
-            "stack",
-            "inline"
-          ],
+          "options": ["stack", "inline"],
           "description": "`inline` puts the control before the label: checkboxes, radios and switches."
         },
         {
@@ -20673,10 +20363,7 @@
                 "name": "kind",
                 "required": true,
                 "kind": "enum",
-                "options": [
-                  "file",
-                  "folder"
-                ]
+                "options": ["file", "folder"]
               },
               {
                 "name": "size",
@@ -21335,13 +21022,7 @@
           "required": false,
           "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end",
-            "stretch",
-            "baseline"
-          ]
+          "options": ["start", "center", "end", "stretch", "baseline"]
         },
         {
           "name": "asChild",
@@ -21356,10 +21037,7 @@
           "required": false,
           "type": "Responsive<\"row\" | \"column\">",
           "kind": "enum",
-          "options": [
-            "row",
-            "column"
-          ]
+          "options": ["row", "column"]
         },
         {
           "name": "gap",
@@ -21389,12 +21067,7 @@
           "required": false,
           "type": "\"start\" | \"center\" | \"end\" | \"between\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end",
-            "between"
-          ]
+          "options": ["start", "center", "end", "between"]
         },
         {
           "name": "wrap",
@@ -21867,12 +21540,7 @@
           "required": false,
           "type": "\"3\" | \"4\" | \"5\" | \"6\"",
           "kind": "enum",
-          "options": [
-            "3",
-            "4",
-            "5",
-            "6"
-          ],
+          "options": ["3", "4", "5", "6"],
           "description": "Space between fields."
         },
         {
@@ -21881,10 +21549,7 @@
           "required": false,
           "type": "\"grid\" | \"stack\"",
           "kind": "enum",
-          "options": [
-            "grid",
-            "stack"
-          ],
+          "options": ["grid", "stack"],
           "description": "`grid` lays fields out in two columns from the medium breakpoint up."
         },
         {
@@ -22122,11 +21787,7 @@
           "required": false,
           "type": "\"start\" | \"end\" | \"between\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "end",
-            "between"
-          ]
+          "options": ["start", "end", "between"]
         },
         {
           "name": "aria-describedby",
@@ -23284,14 +22945,7 @@
           "required": false,
           "type": "HeadingLevel",
           "kind": "enum",
-          "options": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            1
-          ],
+          "options": [2, 3, 4, 5, 6, 1],
           "description": "Document outline level (h1–h6)."
         },
         {
@@ -23319,10 +22973,7 @@
           "required": false,
           "type": "\"primary\" | \"secondary\"",
           "kind": "enum",
-          "options": [
-            "primary",
-            "secondary"
-          ]
+          "options": ["primary", "secondary"]
         },
         {
           "name": "aria-describedby",
@@ -23538,11 +23189,7 @@
           "required": false,
           "type": "Align",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "children",
@@ -23606,12 +23253,7 @@
           "required": false,
           "type": "Side",
           "kind": "enum",
-          "options": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ]
+          "options": ["top", "bottom", "left", "right"]
         }
       ]
     },
@@ -23695,13 +23337,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -23878,13 +23514,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -24068,13 +23698,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -24258,13 +23882,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -24448,13 +24066,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -24663,12 +24275,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -24691,13 +24298,7 @@
           "required": false,
           "type": "ButtonVariant",
           "kind": "enum",
-          "options": [
-            "link",
-            "soft",
-            "outline",
-            "solid",
-            "ghost"
-          ]
+          "options": ["link", "soft", "outline", "solid", "ghost"]
         },
         {
           "name": "aria-describedby",
@@ -24909,11 +24510,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ]
     },
@@ -24939,13 +24536,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -25129,13 +24720,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -25319,13 +24904,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -25509,13 +25088,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -25699,13 +25272,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -25889,13 +25456,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -26079,13 +25640,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -26269,13 +25824,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -26459,13 +26008,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -26649,13 +26192,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -26839,13 +26376,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27029,13 +26560,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27219,13 +26744,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27409,13 +26928,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27599,13 +27112,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27789,13 +27296,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -27979,13 +27480,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -28169,13 +27664,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -28359,13 +27848,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -28549,13 +28032,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -28739,13 +28216,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -28929,13 +28400,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -29119,13 +28584,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -29309,13 +28768,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -29499,13 +28952,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -29689,13 +29136,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -29879,13 +29320,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -30069,13 +29504,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -30259,13 +29688,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -30449,13 +29872,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -30639,13 +30056,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -30829,13 +30240,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31019,13 +30424,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31209,13 +30608,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31399,13 +30792,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31589,13 +30976,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31779,13 +31160,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -31969,13 +31344,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -32159,13 +31528,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -32349,13 +31712,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -32539,13 +31896,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -32729,13 +32080,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -32919,13 +32264,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -33109,13 +32448,7 @@
           "required": false,
           "type": "IconSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
+          "options": ["xs", "sm", "md", "lg", "xl"]
         },
         {
           "name": "aria-describedby",
@@ -33315,13 +32648,7 @@
           "required": false,
           "type": "\"none\" | \"fill\" | \"contain\" | \"cover\" | \"scale-down\"",
           "kind": "enum",
-          "options": [
-            "none",
-            "fill",
-            "contain",
-            "cover",
-            "scale-down"
-          ]
+          "options": ["none", "fill", "contain", "cover", "scale-down"]
         },
         {
           "name": "rootClassName",
@@ -33559,11 +32886,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "alt",
@@ -33878,9 +33201,7 @@
           ]
         }
       ],
-      "parts": [
-        "InputGroup"
-      ]
+      "parts": ["InputGroup"]
     },
     {
       "name": "InputGroup",
@@ -33913,11 +33234,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "start",
@@ -34634,11 +33951,7 @@
           "required": false,
           "type": "\"up\" | \"down\" | \"flat\"",
           "kind": "enum",
-          "options": [
-            "up",
-            "down",
-            "flat"
-          ],
+          "options": ["up", "down", "flat"],
           "description": "Direction of the change. `up` is shown as positive unless `invertTrend` is set."
         },
         {
@@ -35110,10 +34423,7 @@
           "required": false,
           "type": "\"neutral\" | \"primary\"",
           "kind": "enum",
-          "options": [
-            "neutral",
-            "primary"
-          ]
+          "options": ["neutral", "primary"]
         },
         {
           "name": "underline",
@@ -35121,11 +34431,7 @@
           "required": false,
           "type": "\"none\" | \"hover\" | \"always\"",
           "kind": "enum",
-          "options": [
-            "none",
-            "hover",
-            "always"
-          ]
+          "options": ["none", "hover", "always"]
         },
         {
           "name": "aria-describedby",
@@ -35330,12 +34636,7 @@
           "required": false,
           "type": "HTMLAttributeAnchorTarget",
           "kind": "string",
-          "suggestions": [
-            "_self",
-            "_blank",
-            "_parent",
-            "_top"
-          ]
+          "suggestions": ["_self", "_blank", "_parent", "_top"]
         },
         {
           "name": "title",
@@ -35405,11 +34706,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "width",
@@ -35971,12 +35268,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         }
       ]
     },
@@ -36010,11 +35302,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "aria-describedby",
@@ -36755,11 +36043,7 @@
           "required": false,
           "type": "Align",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "anchorRef",
@@ -36803,12 +36087,7 @@
           "required": false,
           "type": "Side",
           "kind": "enum",
-          "options": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ]
+          "options": ["top", "bottom", "left", "right"]
         }
       ],
       "parts": [
@@ -37522,10 +36801,7 @@
           "required": false,
           "type": "\"neutral\" | \"danger\"",
           "kind": "enum",
-          "options": [
-            "neutral",
-            "danger"
-          ]
+          "options": ["neutral", "danger"]
         },
         {
           "name": "aria-describedby",
@@ -38445,10 +37721,7 @@
           "required": false,
           "type": "\"incoming\" | \"outgoing\"",
           "kind": "enum",
-          "options": [
-            "incoming",
-            "outgoing"
-          ]
+          "options": ["incoming", "outgoing"]
         },
         {
           "name": "timestamp",
@@ -38665,11 +37938,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -39052,11 +38321,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "values",
@@ -40129,12 +39394,7 @@
           "required": false,
           "type": "HTMLAttributeAnchorTarget",
           "kind": "string",
-          "suggestions": [
-            "_self",
-            "_blank",
-            "_parent",
-            "_top"
-          ]
+          "suggestions": ["_self", "_blank", "_parent", "_top"]
         },
         {
           "name": "title",
@@ -40495,11 +39755,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "step",
@@ -41184,10 +40440,7 @@
           "required": false,
           "type": "\"text\" | \"numeric\"",
           "kind": "enum",
-          "options": [
-            "text",
-            "numeric"
-          ],
+          "options": ["text", "numeric"],
           "description": "Hints at the type of data that might be entered by the user while editing the element or its contents"
         },
         {
@@ -41930,11 +41183,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "alt",
@@ -42243,11 +41492,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "alt",
@@ -42562,10 +41807,7 @@
           "required": false,
           "type": "\"text\" | \"numeric\"",
           "kind": "enum",
-          "options": [
-            "text",
-            "numeric"
-          ],
+          "options": ["text", "numeric"],
           "description": "Hints at the type of data that might be entered by the user while editing the element or its contents"
         },
         {
@@ -42813,11 +42055,7 @@
           "required": false,
           "type": "Align",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "anchorRef",
@@ -42861,19 +42099,10 @@
           "required": false,
           "type": "Side",
           "kind": "enum",
-          "options": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ]
+          "options": ["top", "bottom", "left", "right"]
         }
       ],
-      "parts": [
-        "PopoverClose",
-        "PopoverContent",
-        "PopoverTrigger"
-      ]
+      "parts": ["PopoverClose", "PopoverContent", "PopoverTrigger"]
     },
     {
       "name": "PopoverClose",
@@ -43168,12 +42397,7 @@
           "required": false,
           "type": "\"symbol\" | \"name\" | \"narrowSymbol\" | \"code\"",
           "kind": "enum",
-          "options": [
-            "symbol",
-            "name",
-            "narrowSymbol",
-            "code"
-          ]
+          "options": ["symbol", "name", "narrowSymbol", "code"]
         },
         {
           "name": "locale",
@@ -43708,11 +42932,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -43958,11 +43178,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -44217,11 +43433,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -45046,11 +44258,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "step",
@@ -45365,11 +44573,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -45740,10 +44944,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "size",
@@ -45751,11 +44952,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -45785,16 +44982,11 @@
           "required": false,
           "type": "\"list\" | \"cards\"",
           "kind": "enum",
-          "options": [
-            "list",
-            "cards"
-          ],
+          "options": ["list", "cards"],
           "description": "`cards` turns each option into a selectable tile."
         }
       ],
-      "parts": [
-        "RadioGroupItem"
-      ]
+      "parts": ["RadioGroupItem"]
     },
     {
       "name": "RadioGroupItem",
@@ -45911,11 +45103,7 @@
           "required": false,
           "type": "\"block\" | \"inline\" | \"both\"",
           "kind": "enum",
-          "options": [
-            "block",
-            "inline",
-            "both"
-          ]
+          "options": ["block", "inline", "both"]
         },
         {
           "name": "minBlockSize",
@@ -46511,12 +45699,7 @@
           "required": false,
           "type": "EventCalendarView",
           "kind": "enum",
-          "options": [
-            "month",
-            "week",
-            "day",
-            "agenda"
-          ]
+          "options": ["month", "week", "day", "agenda"]
         },
         {
           "name": "events",
@@ -46635,12 +45818,7 @@
           "required": false,
           "type": "EventCalendarView",
           "kind": "enum",
-          "options": [
-            "month",
-            "week",
-            "day",
-            "agenda"
-          ]
+          "options": ["month", "week", "day", "agenda"]
         },
         {
           "name": "views",
@@ -46650,12 +45828,7 @@
           "kind": "array",
           "items": {
             "kind": "enum",
-            "options": [
-              "month",
-              "week",
-              "day",
-              "agenda"
-            ]
+            "options": ["month", "week", "day", "agenda"]
           }
         },
         {
@@ -46683,11 +45856,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\" | \"both\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical",
-            "both"
-          ]
+          "options": ["horizontal", "vertical", "both"]
         },
         {
           "name": "scrollbar",
@@ -46695,11 +45864,7 @@
           "required": false,
           "type": "\"hidden\" | \"always\" | \"auto\"",
           "kind": "enum",
-          "options": [
-            "hidden",
-            "always",
-            "auto"
-          ]
+          "options": ["hidden", "always", "auto"]
         },
         {
           "name": "aria-describedby",
@@ -46953,11 +46118,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -47326,10 +46487,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "value",
@@ -47371,11 +46529,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "aria-describedby",
@@ -47726,11 +46880,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -47803,10 +46953,7 @@
           "required": false,
           "type": "SeparatorOrientation",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "aria-describedby",
@@ -48306,12 +47453,7 @@
           "required": false,
           "type": "SheetSide",
           "kind": "enum",
-          "options": [
-            "start",
-            "end",
-            "top",
-            "bottom"
-          ]
+          "options": ["start", "end", "top", "bottom"]
         },
         {
           "name": "aria-describedby",
@@ -49378,10 +48520,7 @@
           "required": false,
           "type": "\"none\" | \"icon\"",
           "kind": "enum",
-          "options": [
-            "none",
-            "icon"
-          ],
+          "options": ["none", "icon"],
           "description": "`icon` keeps the icons visible when collapsed; `none` disables collapsing."
         },
         {
@@ -49398,10 +48537,7 @@
           "required": false,
           "type": "\"start\" | \"end\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "end"
-          ]
+          "options": ["start", "end"]
         },
         {
           "name": "aria-describedby",
@@ -50698,12 +49834,7 @@
           "required": false,
           "type": "HTMLAttributeAnchorTarget",
           "kind": "string",
-          "suggestions": [
-            "_self",
-            "_blank",
-            "_parent",
-            "_top"
-          ]
+          "suggestions": ["_self", "_blank", "_parent", "_top"]
         },
         {
           "name": "title",
@@ -50803,11 +49934,7 @@
           "required": false,
           "type": "SkeletonShape",
           "kind": "enum",
-          "options": [
-            "text",
-            "circle",
-            "rect"
-          ]
+          "options": ["text", "circle", "rect"]
         },
         {
           "name": "width",
@@ -51228,12 +50355,7 @@
           "required": false,
           "type": "HTMLAttributeAnchorTarget",
           "kind": "string",
-          "suggestions": [
-            "_self",
-            "_blank",
-            "_parent",
-            "_top"
-          ]
+          "suggestions": ["_self", "_blank", "_parent", "_top"]
         },
         {
           "name": "title",
@@ -51371,10 +50493,7 @@
           "required": false,
           "type": "SliderOrientation",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "size",
@@ -51382,11 +50501,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "step",
@@ -51418,9 +50533,7 @@
           "kind": "number"
         }
       ],
-      "parts": [
-        "SliderRange"
-      ]
+      "parts": ["SliderRange"]
     },
     {
       "name": "SliderRange",
@@ -51541,10 +50654,7 @@
           "required": false,
           "type": "SliderOrientation",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "size",
@@ -51552,11 +50662,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "startName",
@@ -51621,10 +50727,7 @@
           "required": false,
           "type": "EventOrder",
           "kind": "enum",
-          "options": [
-            "child-first",
-            "slot-first"
-          ],
+          "options": ["child-first", "slot-first"],
           "description": "Internal composition escape hatch for controls that must guard child events first."
         },
         {
@@ -51842,12 +50945,7 @@
           "required": false,
           "type": "SpinnerSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "aria-describedby",
@@ -52090,10 +51188,7 @@
                 "name": "tone",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "neutral",
-                  "danger"
-                ]
+                "options": ["neutral", "danger"]
               }
             ]
           }
@@ -52139,12 +51234,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -52167,13 +51257,7 @@
           "required": false,
           "type": "ButtonVariant",
           "kind": "enum",
-          "options": [
-            "link",
-            "soft",
-            "outline",
-            "solid",
-            "ghost"
-          ]
+          "options": ["link", "soft", "outline", "solid", "ghost"]
         }
       ]
     },
@@ -52193,13 +51277,7 @@
           "required": false,
           "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end",
-            "stretch",
-            "baseline"
-          ]
+          "options": ["start", "center", "end", "stretch", "baseline"]
         },
         {
           "name": "asChild",
@@ -52214,10 +51292,7 @@
           "required": false,
           "type": "Responsive<\"row\" | \"column\">",
           "kind": "enum",
-          "options": [
-            "row",
-            "column"
-          ]
+          "options": ["row", "column"]
         },
         {
           "name": "gap",
@@ -52247,12 +51322,7 @@
           "required": false,
           "type": "\"start\" | \"center\" | \"end\" | \"between\"",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end",
-            "between"
-          ]
+          "options": ["start", "center", "end", "between"]
         },
         {
           "name": "wrap",
@@ -52514,11 +51584,7 @@
           "required": false,
           "type": "\"up\" | \"down\" | \"flat\"",
           "kind": "enum",
-          "options": [
-            "up",
-            "down",
-            "flat"
-          ],
+          "options": ["up", "down", "flat"],
           "description": "Direction of the change. `up` is shown as positive unless `invertTrend` is set."
         },
         {
@@ -52782,11 +51848,7 @@
           "required": false,
           "type": "\"up\" | \"down\" | \"flat\"",
           "kind": "enum",
-          "options": [
-            "up",
-            "down",
-            "flat"
-          ],
+          "options": ["up", "down", "flat"],
           "description": "Direction of the change. `up` is shown as positive unless `invertTrend` is set."
         },
         {
@@ -53018,11 +52080,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "status",
@@ -53030,13 +52088,7 @@
           "required": true,
           "type": "Status",
           "kind": "enum",
-          "options": [
-            "online",
-            "away",
-            "busy",
-            "offline",
-            "unknown"
-          ]
+          "options": ["online", "away", "busy", "offline", "unknown"]
         },
         {
           "name": "tone",
@@ -53282,10 +52334,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "steps",
@@ -53547,11 +52596,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -53712,10 +52757,7 @@
           "required": false,
           "type": "\"compact\" | \"comfortable\"",
           "kind": "enum",
-          "options": [
-            "compact",
-            "comfortable"
-          ]
+          "options": ["compact", "comfortable"]
         },
         {
           "name": "stickyHeader",
@@ -54376,11 +53418,7 @@
           "required": false,
           "type": "CellAlign",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "aria-describedby",
@@ -55081,11 +54119,7 @@
           "required": false,
           "type": "CellAlign",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "aria-describedby",
@@ -55711,9 +54745,7 @@
         }
       ],
       "partOf": "Table",
-      "parts": [
-        "TableRowActions"
-      ]
+      "parts": ["TableRowActions"]
     },
     {
       "name": "TableRowActions",
@@ -55756,10 +54788,7 @@
                 "name": "tone",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "neutral",
-                  "danger"
-                ]
+                "options": ["neutral", "danger"]
               }
             ]
           }
@@ -55894,10 +54923,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "value",
@@ -55912,11 +54938,7 @@
           "required": false,
           "type": "TabsVariant",
           "kind": "enum",
-          "options": [
-            "line",
-            "pills",
-            "segmented"
-          ]
+          "options": ["line", "pills", "segmented"]
         },
         {
           "name": "aria-describedby",
@@ -56116,11 +55138,7 @@
           "kind": "string"
         }
       ],
-      "parts": [
-        "TabsContent",
-        "TabsList",
-        "TabsTrigger"
-      ]
+      "parts": ["TabsContent", "TabsList", "TabsTrigger"]
     },
     {
       "name": "TabsContent",
@@ -56781,11 +55799,7 @@
           "required": false,
           "type": "\"button\" | \"submit\" | \"reset\"",
           "kind": "enum",
-          "options": [
-            "button",
-            "submit",
-            "reset"
-          ]
+          "options": ["button", "submit", "reset"]
         }
       ],
       "partOf": "Tabs"
@@ -56836,11 +55850,7 @@
           "required": false,
           "type": "TagSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -56863,11 +55873,7 @@
           "required": false,
           "type": "TagVariant",
           "kind": "enum",
-          "options": [
-            "soft",
-            "outline",
-            "solid"
-          ]
+          "options": ["soft", "outline", "solid"]
         },
         {
           "name": "aria-describedby",
@@ -57115,11 +56121,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -57460,13 +56462,7 @@
           "required": false,
           "type": "\"p\" | \"span\" | \"div\" | \"small\" | \"strong\"",
           "kind": "enum",
-          "options": [
-            "p",
-            "span",
-            "div",
-            "small",
-            "strong"
-          ]
+          "options": ["p", "span", "div", "small", "strong"]
         },
         {
           "name": "asChild",
@@ -57481,12 +56477,7 @@
           "required": false,
           "type": "TextSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -57518,12 +56509,7 @@
           "required": false,
           "type": "TextWeight",
           "kind": "enum",
-          "options": [
-            "regular",
-            "medium",
-            "semibold",
-            "bold"
-          ]
+          "options": ["regular", "medium", "semibold", "bold"]
         },
         {
           "name": "aria-describedby",
@@ -57746,11 +56732,7 @@
           "required": false,
           "type": "TextareaResize",
           "kind": "enum",
-          "options": [
-            "none",
-            "vertical",
-            "auto"
-          ],
+          "options": ["none", "vertical", "auto"],
           "description": "`auto` grows with the content (CSS field-sizing), without JavaScript."
         },
         {
@@ -58054,11 +57036,7 @@
           "kind": "array",
           "items": {
             "kind": "enum",
-            "options": [
-              "light",
-              "dark",
-              "system"
-            ]
+            "options": ["light", "dark", "system"]
           },
           "description": "Modes to offer, in order."
         },
@@ -58068,12 +57046,7 @@
           "required": false,
           "type": "ButtonSize",
           "kind": "enum",
-          "options": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["xs", "sm", "md", "lg"]
         }
       ]
     },
@@ -58124,12 +57097,7 @@
                 "name": "tone",
                 "required": false,
                 "kind": "enum",
-                "options": [
-                  "neutral",
-                  "success",
-                  "warning",
-                  "danger"
-                ]
+                "options": ["neutral", "success", "warning", "danger"]
               }
             ]
           }
@@ -58363,11 +57331,7 @@
           "required": false,
           "type": "\"sm\" | \"md\" | \"lg\"",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "value",
@@ -59072,11 +58036,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -59308,10 +58268,7 @@
           "required": false,
           "type": "\"horizontal\" | \"vertical\"",
           "kind": "enum",
-          "options": [
-            "horizontal",
-            "vertical"
-          ]
+          "options": ["horizontal", "vertical"]
         },
         {
           "name": "size",
@@ -59319,11 +58276,7 @@
           "required": false,
           "type": "ControlSize",
           "kind": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg"
-          ]
+          "options": ["sm", "md", "lg"]
         },
         {
           "name": "tone",
@@ -59346,10 +58299,7 @@
           "required": false,
           "type": "\"single\" | \"multiple\"",
           "kind": "enum",
-          "options": [
-            "single",
-            "multiple"
-          ]
+          "options": ["single", "multiple"]
         },
         {
           "name": "value",
@@ -59378,11 +58328,7 @@
           "required": false,
           "type": "Align",
           "kind": "enum",
-          "options": [
-            "start",
-            "center",
-            "end"
-          ]
+          "options": ["start", "center", "end"]
         },
         {
           "name": "children",
@@ -59414,12 +58360,7 @@
           "required": false,
           "type": "Side",
           "kind": "enum",
-          "options": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ]
+          "options": ["top", "bottom", "left", "right"]
         }
       ]
     },
@@ -59730,10 +58671,7 @@
           "required": false,
           "type": "\"warning\" | \"error\"",
           "kind": "enum",
-          "options": [
-            "warning",
-            "error"
-          ]
+          "options": ["warning", "error"]
         },
         {
           "name": "aria-describedby",

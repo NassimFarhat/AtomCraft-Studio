@@ -72,7 +72,13 @@ export class AuthController {
     try {
       return this.respond(res, await this.auth.refresh(this.cookie(req)));
     } catch (error) {
-      res.clearCookie(REFRESH_COOKIE, this.cookieOptions());
+      // After a race the winning request has set a fresh cookie; clearing it here would sign the user out.
+      if (
+        (error as { getResponse?: () => { code?: string } }).getResponse?.()
+          .code !== 'SESSION_RACE'
+      ) {
+        res.clearCookie(REFRESH_COOKIE, this.cookieOptions());
+      }
       throw error;
     }
   }

@@ -25,7 +25,10 @@ export function ThemeControls({ theme, onChange }: ThemeControlsProps) {
         />
       </Field>
       <Field label="Theme">
-        <Select value={theme.theme} onChange={(event) => onChange({ theme: event.target.value as CompositionTheme["theme"] })}>
+        <Select
+          value={theme.theme}
+          onChange={(event) => onChange({ theme: event.target.value as CompositionTheme["theme"] })}
+        >
           {THEME_NAMES.map((name) => (
             <option key={name} value={name}>
               {name}

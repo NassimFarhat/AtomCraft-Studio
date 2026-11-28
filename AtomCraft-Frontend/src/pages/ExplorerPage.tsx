@@ -8,7 +8,14 @@ import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
 import { CatalogueFilters } from "@/organisms/CatalogueFilters";
 import { ComponentCatalogue } from "@/organisms/ComponentCatalogue";
-import { LEVEL_LABELS, catalogueComponents, filterComponents, groupByLevel, iconComponents, registry } from "@/registry";
+import {
+  LEVEL_LABELS,
+  catalogueComponents,
+  filterComponents,
+  groupByLevel,
+  iconComponents,
+  registry,
+} from "@/registry";
 import type { CatalogueFilter } from "@/registry";
 import { useAppDispatch } from "@/store/hooks";
 import { uiActions } from "@/features/ui/uiSlice";
@@ -48,8 +55,8 @@ export function ExplorerPage() {
           Component Explorer
         </Heading>
         <Text className="studio-prose" tone="secondary">
-          Every component of {registry.package.name} {registry.package.version}: {all.length} entries, found by reading the package type
-          declarations. Open one to tune its real props and copy the code.
+          Every component of {registry.package.name} {registry.package.version}: {all.length} entries, found by reading
+          the package type declarations. Open one to tune its real props and copy the code.
         </Text>
       </div>
       <div className="studio-with-toc">

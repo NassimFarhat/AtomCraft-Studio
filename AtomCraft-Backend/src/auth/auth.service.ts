@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+﻿import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import { SignJWT, jwtVerify } from 'jose';
@@ -95,6 +95,14 @@ export class AuthService {
         message: 'No session.',
       });
     if (record.revokedAt) {
+      const age = now.getTime() - new Date(record.revokedAt).getTime();
+      if (age < this.config.REFRESH_REUSE_GRACE_SECONDS * 1000) {
+        // Two requests raced with the same cookie. The winner already rotated it: do not punish either.
+        throw new UnauthorizedException({
+          code: 'SESSION_RACE',
+          message: 'Session was just refreshed.',
+        });
+      }
       await this.refreshTokens.revokeAllForUser(
         record.userId,
         now.toISOString(),

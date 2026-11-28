@@ -3,16 +3,11 @@ import {
   AiUsageRepository,
   SqliteAiUsageRepository,
 } from './ai-usage.repository.js';
-import { Inject, Injectable, Module } from '@nestjs/common';
-import type { DatabaseSync } from 'node:sqlite';
+import { Injectable, Module } from '@nestjs/common';
 import type { AuthUser } from '../common/public.decorator.js';
 import { CompositionsModule } from '../compositions/compositions.controller.js';
 import { CompositionsRepository } from '../compositions/compositions.repository.js';
-import {
-  DATABASE,
-  DatabaseModule,
-  repository,
-} from '../database/database.module.js';
+import { DatabaseModule, repository } from '../database/database.module.js';
 import { PlansModule, PlansService } from '../plans/plans.service.js';
 
 export interface Usage {

@@ -21,6 +21,10 @@ export const CALLBACK_SOURCES: Record<string, { ts: string; js: string }> = {
 export const NOOP_SOURCE = "() => undefined";
 
 /** Source text for the placeholder passed to a required callback prop. */
-export function callbackSource(component: string, prop: string, language: "ts" | "js"): string {
+export function callbackSource(
+  component: string,
+  prop: string,
+  language: "ts" | "js",
+): string {
   return CALLBACK_SOURCES[`${component}.${prop}`]?.[language] ?? NOOP_SOURCE;
 }

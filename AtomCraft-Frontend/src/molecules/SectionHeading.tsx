@@ -19,7 +19,13 @@ export interface SectionHeadingProps {
 export function SectionHeading({ sectionId, name, level = 2, size = 3, children }: SectionHeadingProps) {
   return (
     <div className="studio-section-heading">
-      <Heading id={`${sectionId}-heading`} level={level} size={String(size) as "1" | "2" | "3" | "4" | "5" | "6"} data-section-heading="" tabIndex={-1}>
+      <Heading
+        id={`${sectionId}-heading`}
+        level={level}
+        size={String(size) as "1" | "2" | "3" | "4" | "5" | "6"}
+        data-section-heading=""
+        tabIndex={-1}
+      >
         {children ?? name}
       </Heading>
       <CopyLinkButton sectionId={sectionId} sectionName={name} />

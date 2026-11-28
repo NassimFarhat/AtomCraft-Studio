@@ -42,7 +42,9 @@ export function ExportMenu({ composition, name, onImport, savedLink }: ExportMen
       const parsed: unknown = JSON.parse(await file.text());
       const result = validateComposition(parsed, registry);
       if (!result.ok) {
-        toast.error("That file is not a valid AtomCraft composition", { description: formatIssues(result.issues.slice(0, 3)) });
+        toast.error("That file is not a valid AtomCraft composition", {
+          description: formatIssues(result.issues.slice(0, 3)),
+        });
         return;
       }
       onImport?.(parsed as Composition);
@@ -56,7 +58,9 @@ export function ExportMenu({ composition, name, onImport, savedLink }: ExportMen
     if (savedLink) return void copy(savedLink, "Project link");
     const link = createShareLink(composition, window.location.origin);
     if (link.tooLong) {
-      toast.warning("This composition is too large for a link", { description: "Sign in and save it, or download the JSON." });
+      toast.warning("This composition is too large for a link", {
+        description: "Sign in and save it, or download the JSON.",
+      });
       return;
     }
     void copy(link.url, "Share link");
@@ -72,30 +76,52 @@ export function ExportMenu({ composition, name, onImport, savedLink }: ExportMen
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuLabel>Code</DropdownMenuLabel>
-          <DropdownMenuItem onSelect={() => void copy(code("tsx"), "TypeScript code")}>Copy code (React + TypeScript)</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => void copy(code("jsx"), "JavaScript code")}>Copy code (React + JavaScript)</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => downloadText(`${base}.tsx`, code("tsx"), "text/plain")}>Download .tsx file</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => downloadText(`${base}.jsx`, code("jsx"), "text/plain")}>Download .jsx file</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copy(code("tsx"), "TypeScript code")}>
+            Copy code (React + TypeScript)
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copy(code("jsx"), "JavaScript code")}>
+            Copy code (React + JavaScript)
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => downloadText(`${base}.tsx`, code("tsx"), "text/plain")}>
+            Download .tsx file
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => downloadText(`${base}.jsx`, code("jsx"), "text/plain")}>
+            Download .jsx file
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>Composition</DropdownMenuLabel>
-          <DropdownMenuItem onSelect={() => downloadText(`${base}.atomcraft.json`, toJson(composition), "application/json")}>
+          <DropdownMenuItem
+            onSelect={() => downloadText(`${base}.atomcraft.json`, toJson(composition), "application/json")}
+          >
             Download composition (.json)
           </DropdownMenuItem>
-          {onImport ? <DropdownMenuItem onSelect={() => fileInput.current?.click()}>Import composition (.json)</DropdownMenuItem> : null}
+          {onImport ? (
+            <DropdownMenuItem onSelect={() => fileInput.current?.click()}>Import composition (.json)</DropdownMenuItem>
+          ) : null}
           <DropdownMenuItem onSelect={share}>{savedLink ? "Copy project link" : "Copy share link"}</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>Runnable project</DropdownMenuLabel>
           <DropdownMenuItem
-            onSelect={() => void buildStarterZip(composition, registry, "tsx").then((blob) => downloadBlob(`${base}-starter-ts.zip`, blob))}
+            onSelect={() =>
+              void buildStarterZip(composition, registry, "tsx").then((blob) =>
+                downloadBlob(`${base}-starter-ts.zip`, blob),
+              )
+            }
           >
             Download starter (Vite + TypeScript)
           </DropdownMenuItem>
           <DropdownMenuItem
-            onSelect={() => void buildStarterZip(composition, registry, "jsx").then((blob) => downloadBlob(`${base}-starter-js.zip`, blob))}
+            onSelect={() =>
+              void buildStarterZip(composition, registry, "jsx").then((blob) =>
+                downloadBlob(`${base}-starter-js.zip`, blob),
+              )
+            }
           >
             Download starter (Vite + JavaScript)
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => void copy(INSTALL_COMMAND, "Install command")}>Copy install command</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copy(INSTALL_COMMAND, "Install command")}>
+            Copy install command
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <input

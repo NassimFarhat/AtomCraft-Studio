@@ -71,7 +71,8 @@ export interface GeneratedRegistry {
   components: GeneratedComponent[];
 }
 
-export type AtomicLevel = "atom" | "molecule" | "organism" | "layout" | "template" | "other";
+export type AtomicLevel =
+  "atom" | "molecule" | "organism" | "layout" | "template" | "other";
 
 /** A component example: the same shape as a composition node, without ids. */
 export interface ExampleNode {
@@ -103,7 +104,8 @@ export interface Registry {
 
 /* -------------------------------------------------------------- composition */
 
-export type PropValue = string | number | boolean | null | PropValue[] | { [key: string]: PropValue };
+export type PropValue =
+  string | number | boolean | null | PropValue[] | { [key: string]: PropValue };
 
 export interface CompositionNode {
   id: string;

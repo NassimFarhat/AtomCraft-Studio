@@ -88,15 +88,12 @@ function printText(text: string): string {
   return trimmedSafe ? text : `{${JSON.stringify(text)}}`;
 }
 
-function printNode(
-  node: CompositionNode,
-  registry: Registry,
-  depth: number,
-  language: CodeLanguage,
-): string[] {
+function printNode(node: CompositionNode, registry: Registry, depth: number, language: CodeLanguage): string[] {
   const component = registry.byName.get(node.component);
   const pad = INDENT.repeat(depth);
-  const attributes = Object.entries(node.props).map(([name, value]) => printAttribute(component, name, value, language));
+  const attributes = Object.entries(node.props).map(([name, value]) =>
+    printAttribute(component, name, value, language),
+  );
   for (const prop of component?.props ?? []) {
     if (prop.required && prop.kind === "function") {
       attributes.push(`${prop.name}={${callbackSource(node.component, prop.name, sourceKind(language))}}`);
@@ -138,7 +135,12 @@ export function importedNames(composition: Composition, registry: Registry, incl
 }
 
 export function generateCode(composition: Composition, registry: Registry, options: GenerateOptions = {}): string {
-  const { language = "tsx", componentName = "GeneratedComposition", includeCssImport = true, includeProvider = true } = options;
+  const {
+    language = "tsx",
+    componentName = "GeneratedComposition",
+    includeCssImport = true,
+    includeProvider = true,
+  } = options;
   const names = importedNames(composition, registry, includeProvider);
   const lines: string[] = [];
   if (includeCssImport) lines.push(`import "${LIBRARY_PACKAGES.css}";`);

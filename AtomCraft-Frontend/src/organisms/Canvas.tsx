@@ -30,7 +30,8 @@ export function Canvas() {
     const host = surface.current;
     if (!host) return;
     host.querySelectorAll("[data-studio-selected]").forEach((el) => el.removeAttribute("data-studio-selected"));
-    if (selectedId && !interact) host.querySelector(`[data-node-id="${selectedId}"]`)?.setAttribute("data-studio-selected", "true");
+    if (selectedId && !interact)
+      host.querySelector(`[data-node-id="${selectedId}"]`)?.setAttribute("data-studio-selected", "true");
   }, [composition, selectedId, interact]);
 
   const nodeIdAt = (target: EventTarget | null): string | null =>
@@ -88,7 +89,8 @@ export function Canvas() {
       </div>
       {empty ? (
         <Alert tone="info" title="The canvas is empty">
-          Drag a component from the palette, or use “Add component” in the toolbar. The root is a Stack that holds everything.
+          Drag a component from the palette, or use “Add component” in the toolbar. The root is a Stack that holds
+          everything.
         </Alert>
       ) : null}
       {renderError ? (

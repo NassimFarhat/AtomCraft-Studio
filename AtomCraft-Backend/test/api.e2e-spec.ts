@@ -62,6 +62,7 @@ beforeAll(async () => {
   process.env.FREE_AI_REQUESTS_PER_DAY = '3';
   process.env.AI_THROTTLE_LIMIT = '100';
   process.env.AUTH_THROTTLE_LIMIT = '1000';
+  process.env.REFRESH_REUSE_GRACE_SECONDS = '0';
   delete process.env.OBSERVE_APP_KEY;
   gemini = new FakeGemini();
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })

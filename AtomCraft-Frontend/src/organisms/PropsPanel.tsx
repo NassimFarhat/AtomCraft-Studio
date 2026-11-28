@@ -1,4 +1,14 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Alert, Field, Input, Select, Text } from "@atomscraft/react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  Field,
+  Input,
+  Select,
+  Text,
+} from "@atomscraft/react";
 import { HIDDEN_PROPS, childNodes, findNode, isSerializableProp, walk } from "@atomcraft-studio/shared";
 import type { CompositionChild, CompositionNode, PropValue } from "@atomcraft-studio/shared";
 import { ControlField } from "@/molecules/ControlField";
@@ -15,7 +25,8 @@ export interface PropsPanelProps {
   idPrefix?: string;
 }
 
-const isTextOnly = (node: CompositionNode): boolean => (node.children ?? []).every((child) => typeof child === "string");
+const isTextOnly = (node: CompositionNode): boolean =>
+  (node.children ?? []).every((child) => typeof child === "string");
 
 /** Controls for the props of the selected node, generated from its registry entry. */
 export function PropsPanel({
@@ -39,10 +50,16 @@ export function PropsPanel({
   });
 
   if (!def) {
-    return <Alert tone="warning" title="Unknown component">{node.component} is not part of the installed package.</Alert>;
+    return (
+      <Alert tone="warning" title="Unknown component">
+        {node.component} is not part of the installed package.
+      </Alert>
+    );
   }
 
-  const library = def.props.filter((p) => p.origin === "library" && !HIDDEN_PROPS.includes(p.name) && isSerializableProp(p));
+  const library = def.props.filter(
+    (p) => p.origin === "library" && !HIDDEN_PROPS.includes(p.name) && isSerializableProp(p),
+  );
   const native = def.props.filter((p) => p.origin === "native" && isSerializableProp(p));
   const elementChildren = childNodes(node).length;
 
@@ -71,7 +88,8 @@ export function PropsPanel({
           </Field>
         ) : (
           <Text size="sm" tone="secondary">
-            Contains {elementChildren} child component{elementChildren === 1 ? "" : "s"}. Edit them from the outline or the component picker.
+            Contains {elementChildren} child component{elementChildren === 1 ? "" : "s"}. Edit them from the outline or
+            the component picker.
           </Text>
         )
       ) : null}

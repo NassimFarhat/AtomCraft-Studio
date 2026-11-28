@@ -13,7 +13,12 @@ export interface CatalogueFiltersProps {
 /** Search plus level and category filters. Filtering never needs the mouse. */
 export function CatalogueFilters({ filter, onChange, resultsId }: CatalogueFiltersProps) {
   return (
-    <form className="studio-toolbar" role="search" aria-label="Filter components" onSubmit={(event) => event.preventDefault()}>
+    <form
+      className="studio-toolbar"
+      role="search"
+      aria-label="Filter components"
+      onSubmit={(event) => event.preventDefault()}
+    >
       <Field label="Search components" description="Name, description or category">
         <SearchField
           id="explorer-search"
@@ -23,7 +28,10 @@ export function CatalogueFilters({ filter, onChange, resultsId }: CatalogueFilte
         />
       </Field>
       <Field label="Atomic level">
-        <Select value={filter.level} onChange={(event) => onChange({ ...filter, level: event.target.value as AtomicLevel | "all" })}>
+        <Select
+          value={filter.level}
+          onChange={(event) => onChange({ ...filter, level: event.target.value as AtomicLevel | "all" })}
+        >
           <option value="all">All levels</option>
           {LEVEL_ORDER.filter((level) => level !== "other").map((level) => (
             <option key={level} value={level}>

@@ -56,12 +56,14 @@ const HINT: Record<AiMode, string> = {
 /** Maps an API failure to something a person can act on. */
 function describeError(error: unknown): { message: string; upsell: boolean } {
   if (error instanceof ApiError) {
-    if (error.code === "PLAN_LIMIT") return { message: "You have used today's AI requests on your plan.", upsell: true };
+    if (error.code === "PLAN_LIMIT")
+      return { message: "You have used today's AI requests on your plan.", upsell: true };
     if (error.status === 429) {
       const wait = error.retryAfter ? ` Try again in ${error.retryAfter} seconds.` : " Wait a moment and try again.";
       return { message: `Too many requests.${wait}`, upsell: false };
     }
-    if (error.status === 401) return { message: "Your session expired. Sign in again to keep using the assistant.", upsell: false };
+    if (error.status === 401)
+      return { message: "Your session expired. Sign in again to keep using the assistant.", upsell: false };
     return { message: error.message, upsell: false };
   }
   return { message: "The assistant could not answer. Try again.", upsell: false };
@@ -105,8 +107,7 @@ export function AiAssistant() {
     dispatch(uiActions.setAiOpen(false));
   };
 
-  const push = (entry: Omit<ChatEntry, "id">) =>
-    setEntries((list) => [...list, { ...entry, id: ++idCounter.current }]);
+  const push = (entry: Omit<ChatEntry, "id">) => setEntries((list) => [...list, { ...entry, id: ++idCounter.current }]);
 
   const submit = async (prompt: string) => {
     const text = prompt.trim();
@@ -127,7 +128,9 @@ export function AiAssistant() {
         ...(response.composition ? { composition: response.composition } : {}),
         ...(response.removed?.length ? { removed: response.removed } : {}),
       });
-      dispatch(uiActions.announce(`Assistant replied. ${response.composition ? "A composition is ready to apply." : ""}`));
+      dispatch(
+        uiActions.announce(`Assistant replied. ${response.composition ? "A composition is ready to apply." : ""}`),
+      );
       void dispatch(refreshUsage());
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {
@@ -149,7 +152,12 @@ export function AiAssistant() {
     <>
       {!open ? (
         <div className="studio-launcher">
-          <Button ref={launcherRef} onClick={() => dispatch(uiActions.setAiOpen(true))} aria-haspopup="dialog" aria-expanded={false}>
+          <Button
+            ref={launcherRef}
+            onClick={() => dispatch(uiActions.setAiOpen(true))}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+          >
             <IconSparkles /> AI assistant
           </Button>
         </div>
@@ -198,28 +206,49 @@ export function AiAssistant() {
           ) : (
             <>
               <div className="studio-ai-panel__log" role="log" aria-live="polite" aria-label="Assistant conversation">
-                {entries.length === 0 ? <Text size="sm" tone="secondary">{HINT[mode]}</Text> : null}
+                {entries.length === 0 ? (
+                  <Text size="sm" tone="secondary">
+                    {HINT[mode]}
+                  </Text>
+                ) : null}
                 {entries.map((entry) => (
                   <Message
                     key={entry.id}
                     author={entry.role === "user" ? "You" : "Assistant"}
                     direction={entry.role === "user" ? "outgoing" : "incoming"}
                   >
-                    {entry.role === "error" ? <Alert tone="danger" role="alert">{entry.text}</Alert> : entry.text}
+                    {entry.role === "error" ? (
+                      <Alert tone="danger" role="alert">
+                        {entry.text}
+                      </Alert>
+                    ) : (
+                      entry.text
+                    )}
                     {entry.removed?.length ? (
                       <Text size="xs" tone="secondary">
-                        Removed {entry.removed.length} unsupported item{entry.removed.length === 1 ? "" : "s"} from the answer.
+                        Removed {entry.removed.length} unsupported item{entry.removed.length === 1 ? "" : "s"} from the
+                        answer.
                       </Text>
                     ) : null}
                     {entry.composition ? (
                       <span className="studio-toolbar-row">
-                        <Button size="sm" onClick={() => { apply(entry.composition as Composition); dispatch(uiActions.announce("Composition applied.")); }}>
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            apply(entry.composition as Composition);
+                            dispatch(uiActions.announce("Composition applied."));
+                          }}
+                        >
                           Apply to {surface === "studio" ? "canvas" : "playground"}
                         </Button>
                         <Button size="sm" variant="outline" onClick={() => setPreview(entry.composition ?? null)}>
                           Preview
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={() => void copy(generateCode(entry.composition as Composition, registry), "Code")}>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => void copy(generateCode(entry.composition as Composition, registry), "Code")}
+                        >
                           Copy code
                         </Button>
                       </span>
@@ -246,13 +275,21 @@ export function AiAssistant() {
                 <PromptInput
                   inputLabel="Message to the assistant"
                   submitLabel="Send"
-                  placeholder={mode === "generate" ? "Describe an interface…" : mode === "modify" ? "Describe a change…" : "Ask a question…"}
+                  placeholder={
+                    mode === "generate"
+                      ? "Describe an interface…"
+                      : mode === "modify"
+                        ? "Describe a change…"
+                        : "Ask a question…"
+                  }
                   loading={pending}
                   rows={2}
                   onSubmit={(value) => void submit(value)}
                 />
                 <Badge variant="soft" tone="neutral" size="sm">
-                  {mode === "modify" && selectedId ? "Editing the selected component" : "AI may make mistakes. Review before applying."}
+                  {mode === "modify" && selectedId
+                    ? "Editing the selected component"
+                    : "AI may make mistakes. Review before applying."}
                 </Badge>
               </div>
             </>

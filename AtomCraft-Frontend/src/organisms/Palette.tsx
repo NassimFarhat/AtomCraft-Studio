@@ -1,5 +1,16 @@
 ﻿import { useMemo, useState } from "react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, EmptyState, Field, IconButton, IconPlus, SearchField, Text } from "@atomscraft/react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  EmptyState,
+  Field,
+  IconButton,
+  IconPlus,
+  SearchField,
+  Text,
+} from "@atomscraft/react";
 import { SectionHeading } from "@/molecules/SectionHeading";
 import { LEVEL_LABELS, LEVEL_ORDER, paletteComponents } from "@/registry";
 import { compositionActions } from "@/features/composition/compositionSlice";
@@ -21,7 +32,9 @@ export function Palette() {
     return q ? all.filter((c) => `${c.name} ${c.category}`.toLowerCase().includes(q)) : all;
   }, [all, query]);
   const roving = useRovingTabindex({ count: filtered.length });
-  const groups = LEVEL_ORDER.map((level) => ({ level, items: filtered.filter((c) => c.level === level) })).filter((g) => g.items.length > 0);
+  const groups = LEVEL_ORDER.map((level) => ({ level, items: filtered.filter((c) => c.level === level) })).filter(
+    (g) => g.items.length > 0,
+  );
   let index = 0;
 
   return (
@@ -39,7 +52,11 @@ export function Palette() {
         {filtered.length === 0 ? (
           <EmptyState title="No match" description="Try another name." />
         ) : (
-          <Accordion type="multiple" defaultValue={query ? groups.map((g) => g.level) : ["atom", "layout"]} key={query ? "searching" : "browsing"}>
+          <Accordion
+            type="multiple"
+            defaultValue={query ? groups.map((g) => g.level) : ["atom", "layout"]}
+            key={query ? "searching" : "browsing"}
+          >
             {groups.map(({ level, items }) => (
               <AccordionItem key={level} value={level}>
                 <AccordionTrigger>
@@ -68,7 +85,11 @@ export function Palette() {
                           >
                             {component.name}
                           </button>
-                          {component.partOf ? <Text size="xs" tone="secondary">in {component.partOf}</Text> : null}
+                          {component.partOf ? (
+                            <Text size="xs" tone="secondary">
+                              in {component.partOf}
+                            </Text>
+                          ) : null}
                           <IconButton
                             label={`Add ${component.name}`}
                             size="xs"

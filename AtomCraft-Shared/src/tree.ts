@@ -2,11 +2,18 @@
  * Pure helpers for composition trees. Every function returns a new tree and
  * never mutates its input, so they are safe inside Redux reducers.
  */
-import type { CompositionChild, CompositionNode, ExampleNode, PropValue } from "./types.js";
+import type {
+  CompositionChild,
+  CompositionNode,
+  ExampleNode,
+  PropValue,
+} from "./types.js";
 
-export const isNode = (child: CompositionChild): child is CompositionNode => typeof child !== "string";
+export const isNode = (child: CompositionChild): child is CompositionNode =>
+  typeof child !== "string";
 
-export const childNodes = (node: CompositionNode): CompositionNode[] => (node.children ?? []).filter(isNode);
+export const childNodes = (node: CompositionNode): CompositionNode[] =>
+  (node.children ?? []).filter(isNode);
 
 /** Creates ids of the form `n1`, `n2`, ... that are unique within one tree. */
 export function createIdFactory(tree?: CompositionNode): () => string {
@@ -22,7 +29,11 @@ export function createIdFactory(tree?: CompositionNode): () => string {
 
 export function walk(
   node: CompositionNode,
-  visit: (node: CompositionNode, parent: CompositionNode | undefined, index: number) => void,
+  visit: (
+    node: CompositionNode,
+    parent: CompositionNode | undefined,
+    index: number,
+  ) => void,
   parent?: CompositionNode,
   index = 0,
 ): void {
@@ -32,7 +43,10 @@ export function walk(
   });
 }
 
-export function findNode(root: CompositionNode, id: string): CompositionNode | undefined {
+export function findNode(
+  root: CompositionNode,
+  id: string,
+): CompositionNode | undefined {
   let found: CompositionNode | undefined;
   walk(root, (node) => {
     if (node.id === id) found = node;
@@ -40,7 +54,10 @@ export function findNode(root: CompositionNode, id: string): CompositionNode | u
   return found;
 }
 
-export function findParent(root: CompositionNode, id: string): { parent: CompositionNode; index: number } | undefined {
+export function findParent(
+  root: CompositionNode,
+  id: string,
+): { parent: CompositionNode; index: number } | undefined {
   let result: { parent: CompositionNode; index: number } | undefined;
   walk(root, (node, parent, index) => {
     if (node.id === id && parent) result = { parent, index };
@@ -87,7 +104,12 @@ export function updateNode(
   return changed ? { ...root, children } : root;
 }
 
-export function setProp(root: CompositionNode, id: string, name: string, value: PropValue | undefined): CompositionNode {
+export function setProp(
+  root: CompositionNode,
+  id: string,
+  name: string,
+  value: PropValue | undefined,
+): CompositionNode {
   return updateNode(root, id, (node) => {
     const props = { ...node.props };
     if (value === undefined) delete props[name];
@@ -96,7 +118,11 @@ export function setProp(root: CompositionNode, id: string, name: string, value: 
   });
 }
 
-export function setChildren(root: CompositionNode, id: string, children: CompositionChild[]): CompositionNode {
+export function setChildren(
+  root: CompositionNode,
+  id: string,
+  children: CompositionChild[],
+): CompositionNode {
   return updateNode(root, id, (node) => {
     const { children: _previous, ...rest } = node;
     return children.length ? { ...rest, children } : rest;
@@ -121,35 +147,54 @@ export function removeNode(root: CompositionNode, id: string): CompositionNode {
   const location = findParent(root, id);
   if (!location) return root;
   return updateNode(root, location.parent.id, (parent) => {
-    const children = (parent.children ?? []).filter((child) => !(isNode(child) && child.id === id));
+    const children = (parent.children ?? []).filter(
+      (child) => !(isNode(child) && child.id === id),
+    );
     const { children: _previous, ...rest } = parent;
     return children.length ? { ...rest, children } : rest;
   });
 }
 
 /** Deep-clones a node, assigning fresh ids from the factory. */
-export function cloneWithNewIds(node: CompositionNode, nextId: () => string): CompositionNode {
+export function cloneWithNewIds(
+  node: CompositionNode,
+  nextId: () => string,
+): CompositionNode {
   return {
     ...node,
     id: nextId(),
     props: structuredCloneJson(node.props),
     ...(node.children
-      ? { children: node.children.map((c) => (isNode(c) ? cloneWithNewIds(c, nextId) : c)) }
+      ? {
+          children: node.children.map((c) =>
+            isNode(c) ? cloneWithNewIds(c, nextId) : c,
+          ),
+        }
       : {}),
   };
 }
 
-export function duplicateNode(root: CompositionNode, id: string): { tree: CompositionNode; newId: string } | undefined {
+export function duplicateNode(
+  root: CompositionNode,
+  id: string,
+): { tree: CompositionNode; newId: string } | undefined {
   const location = findParent(root, id);
   const original = findNode(root, id);
   if (!location || !original) return undefined;
   const nextId = createIdFactory(root);
   const copy = cloneWithNewIds(original, nextId);
-  return { tree: insertChild(root, location.parent.id, copy, location.index + 1), newId: copy.id };
+  return {
+    tree: insertChild(root, location.parent.id, copy, location.index + 1),
+    newId: copy.id,
+  };
 }
 
 /** Moves a sibling up or down. */
-export function moveSibling(root: CompositionNode, id: string, direction: -1 | 1): CompositionNode {
+export function moveSibling(
+  root: CompositionNode,
+  id: string,
+  direction: -1 | 1,
+): CompositionNode {
   const location = findParent(root, id);
   if (!location) return root;
   const target = location.index + direction;
@@ -163,19 +208,37 @@ export function moveSibling(root: CompositionNode, id: string, direction: -1 | 1
   });
 }
 
-export const isDescendant = (root: CompositionNode, ancestorId: string, id: string): boolean => {
+export const isDescendant = (
+  root: CompositionNode,
+  ancestorId: string,
+  id: string,
+): boolean => {
   const ancestor = findNode(root, ancestorId);
   return ancestor ? findNode(ancestor, id) !== undefined : false;
 };
 
 /** Moves a node to a new parent and index. Refuses to move a node into itself. */
-export function moveNode(root: CompositionNode, id: string, newParentId: string, index?: number): CompositionNode {
+export function moveNode(
+  root: CompositionNode,
+  id: string,
+  newParentId: string,
+  index?: number,
+): CompositionNode {
   const node = findNode(root, id);
   const location = findParent(root, id);
-  if (!node || !location || id === newParentId || isDescendant(root, id, newParentId)) return root;
+  if (
+    !node ||
+    !location ||
+    id === newParentId ||
+    isDescendant(root, id, newParentId)
+  )
+    return root;
   const without = removeNode(root, id);
   const sameParent = location.parent.id === newParentId;
-  const adjusted = index !== undefined && sameParent && location.index < index ? index - 1 : index;
+  const adjusted =
+    index !== undefined && sameParent && location.index < index
+      ? index - 1
+      : index;
   return insertChild(without, newParentId, node, adjusted);
 }
 
@@ -197,13 +260,20 @@ export function indent(root: CompositionNode, id: string): CompositionNode {
 }
 
 /** Instantiates an example tree into composition nodes with fresh ids. */
-export function instantiate(example: ExampleNode, nextId: () => string): CompositionNode {
+export function instantiate(
+  example: ExampleNode,
+  nextId: () => string,
+): CompositionNode {
   return {
     id: nextId(),
     component: example.component,
     props: structuredCloneJson(example.props ?? {}),
     ...(example.children?.length
-      ? { children: example.children.map((c) => (typeof c === "string" ? c : instantiate(c, nextId))) }
+      ? {
+          children: example.children.map((c) =>
+            typeof c === "string" ? c : instantiate(c, nextId),
+          ),
+        }
       : {}),
   };
 }

@@ -1,5 +1,16 @@
 ﻿import { useEffect, useState } from "react";
-import { Alert, Button, CodeBlock, Heading, Spinner, Tabs, TabsContent, TabsList, TabsTrigger, Text } from "@atomscraft/react";
+import {
+  Alert,
+  Button,
+  CodeBlock,
+  Heading,
+  Spinner,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Text,
+} from "@atomscraft/react";
 import { NavLink, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { formatIssues, validateComposition } from "@atomcraft-studio/shared";
 import { toJson } from "@/codegen/generate";
@@ -59,15 +70,32 @@ export function StudioPage() {
         if (controller.signal.aborted) return;
         const result = validateComposition(saved.composition, registry);
         if (!result.ok) {
-          setLoad({ status: "error", message: `This project is not a valid composition. ${formatIssues(result.issues.slice(0, 2))}` });
+          setLoad({
+            status: "error",
+            message: `This project is not a valid composition. ${formatIssues(result.issues.slice(0, 2))}`,
+          });
           return;
         }
-        dispatch(compositionActions.replaceComposition({ composition: saved.composition, name: saved.name, savedId: saved.id, history: false, message: `Opened ${saved.name}.` }));
+        dispatch(
+          compositionActions.replaceComposition({
+            composition: saved.composition,
+            name: saved.name,
+            savedId: saved.id,
+            history: false,
+            message: `Opened ${saved.name}.`,
+          }),
+        );
         setLoad({ status: "idle" });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
-        setLoad({ status: "error", message: error instanceof ApiError && error.status === 404 ? "That project does not exist, or it belongs to another account." : "The project could not be loaded." });
+        setLoad({
+          status: "error",
+          message:
+            error instanceof ApiError && error.status === 404
+              ? "That project does not exist, or it belongs to another account."
+              : "The project could not be loaded.",
+        });
       });
     return () => controller.abort();
   }, [dispatch, id, savedId]);
@@ -78,7 +106,14 @@ export function StudioPage() {
     const decoded = decodeComposition(shared);
     const result = validateComposition(decoded, registry);
     if (decoded !== undefined && result.ok) {
-      dispatch(compositionActions.replaceComposition({ composition: decoded as never, name: "Shared composition", savedId: null, message: "Shared composition opened. Undo brings the previous canvas back." }));
+      dispatch(
+        compositionActions.replaceComposition({
+          composition: decoded as never,
+          name: "Shared composition",
+          savedId: null,
+          message: "Shared composition opened. Undo brings the previous canvas back.",
+        }),
+      );
     } else {
       dispatch(uiActions.announce("The share link could not be read."));
       setLoad({ status: "error", message: "That share link is damaged or was made with an incompatible version." });
@@ -102,7 +137,8 @@ export function StudioPage() {
           Composition Studio
         </Heading>
         <Text tone="secondary" className="studio-prose">
-          Build with the real components: drag from the palette or use Add component, edit properties, reorder, undo, then export.
+          Build with the real components: drag from the palette or use Add component, edit properties, reorder, undo,
+          then export.
         </Text>
       </div>
       {load.status === "error" ? (
@@ -153,7 +189,8 @@ export function StudioPage() {
           </TabsContent>
         </Tabs>
         <p className="studio-muted">
-          Starter files, share links and every download format are in the Export menu. See <NavLink to="/pricing">pricing</NavLink> for the save limit.
+          Starter files, share links and every download format are in the Export menu. See{" "}
+          <NavLink to="/pricing">pricing</NavLink> for the save limit.
         </p>
       </section>
     </div>
