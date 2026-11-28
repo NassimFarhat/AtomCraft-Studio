@@ -1,40 +1,71 @@
-import { useMemo } from "react";
-import { NavLink } from "react-router-dom";
+import { useMemo, useState } from "react";
+import {
+  Badge,
+  SearchField,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  Text,
+} from "@atomscraft/react";
+import { NavLink, useLocation } from "react-router-dom";
 import { catalogueComponents } from "@/registry";
 
-/** Docs-style sidebar: every component of the package, grouped by category, alphabetical. */
+/** The library's Sidebar listing every component by category, with a quick filter. */
 export function ComponentNav() {
+  const { pathname } = useLocation();
+  const [query, setQuery] = useState("");
+  const all = useMemo(() => catalogueComponents(), []);
   const groups = useMemo(() => {
+    const q = query.trim().toLowerCase();
     const byCategory = new Map<string, string[]>();
-    for (const component of catalogueComponents()) {
-      const list = byCategory.get(component.category) ?? [];
-      list.push(component.name);
-      byCategory.set(component.category, list);
+    for (const c of all) {
+      if (q && !c.name.toLowerCase().includes(q)) continue;
+      byCategory.set(c.category, [...(byCategory.get(c.category) ?? []), c.name]);
     }
     return [...byCategory.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([category, names]) => ({ category, names: names.sort((a, b) => a.localeCompare(b)) }));
-  }, []);
+  }, [all, query]);
 
   return (
-    <nav aria-label="Components" className="studio-docs-nav" id="component-nav">
-      <NavLink to="/explorer" end className="studio-docs-nav__link">
-        Overview
-      </NavLink>
-      {groups.map(({ category, names }) => (
-        <div key={category} className="studio-docs-nav__group">
-          <h2 className="studio-docs-nav__title">{category}</h2>
-          <ul>
+    <Sidebar label="Components" collapsible="none" className="studio-docs__sidebar">
+      <SidebarHeader>
+        <SearchField
+          aria-label="Filter components"
+          placeholder="Filter components"
+          size="sm"
+          value={query}
+          onValueChange={setQuery}
+        />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarItem asChild active={pathname === "/explorer"}>
+            <NavLink to="/explorer" end>
+              Overview{" "}
+              <Badge size="sm" variant="soft">
+                {all.length}
+              </Badge>
+            </NavLink>
+          </SidebarItem>
+        </SidebarGroup>
+        {groups.length === 0 ? (
+          <Text size="sm" tone="secondary">
+            No component matches “{query}”.
+          </Text>
+        ) : null}
+        {groups.map(({ category, names }) => (
+          <SidebarGroup key={category} label={category}>
             {names.map((name) => (
-              <li key={name}>
-                <NavLink to={`/components/${name}`} className="studio-docs-nav__link">
-                  {name}
-                </NavLink>
-              </li>
+              <SidebarItem key={name} asChild active={pathname === `/components/${name}`}>
+                <NavLink to={`/components/${name}`}>{name}</NavLink>
+              </SidebarItem>
             ))}
-          </ul>
-        </div>
-      ))}
-    </nav>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+    </Sidebar>
   );
 }

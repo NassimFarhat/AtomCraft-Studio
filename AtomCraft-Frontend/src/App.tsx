@@ -14,8 +14,8 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 /** Guards against React StrictMode running the startup effect twice: a refresh token can be spent once. */
 let sessionRestoreStarted = false;
 
-/** The Studio's own chrome is neutral so the library components it shows stand out. */
-const STUDIO_THEME = "mono";
+/** The Studio's own accent. Surfaces stay neutral, so the components it shows stand out. */
+const STUDIO_THEME = "violet";
 
 export function App({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();

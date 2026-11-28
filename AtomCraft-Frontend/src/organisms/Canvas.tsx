@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import type { DragEvent, MouseEvent } from "react";
 import {
   Alert,
+  Button,
   ButtonGroup,
   EmptyState,
   IconArrowDown,
@@ -11,18 +12,27 @@ import {
   IconChevronRight,
   IconCopy,
   IconTrash,
+  SegmentedControl,
   Switch,
   Text,
   VisuallyHidden,
 } from "@atomscraft/react";
 import { findNode } from "@atomcraft-studio/shared";
 import { compositionActions } from "@/features/composition/compositionSlice";
+import { TEMPLATES, templateComposition } from "@/features/templates/templates";
 import { useStudioShortcuts } from "@/hooks/useStudioShortcuts";
 import { CompositionRenderer } from "@/molecules/CompositionRenderer";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { DRAG_TYPE } from "./Palette";
 
 type Move = "up" | "down" | "in" | "out";
+type Device = "desktop" | "tablet" | "mobile";
+
+const DEVICES = [
+  { value: "desktop", label: "Desktop" },
+  { value: "tablet", label: "Tablet" },
+  { value: "mobile", label: "Mobile" },
+];
 
 /**
  * Renders the composition with the real library components. In edit mode a click selects
@@ -36,6 +46,7 @@ export function Canvas() {
   const onShortcut = useStudioShortcuts();
   const surface = useRef<HTMLDivElement>(null);
   const [interact, setInteract] = useState(false);
+  const [device, setDevice] = useState<Device>("desktop");
   const [dropping, setDropping] = useState(false);
   const [renderError, setRenderError] = useState<string | null>(null);
   const empty = !composition.root.children?.length;
@@ -122,7 +133,15 @@ export function Canvas() {
             Click a component to select it.
           </Text>
         )}
-        <label className="studio-toolbar-row studio-toolbar-row__spacer">
+        <span className="studio-toolbar-row__spacer">
+          <SegmentedControl
+            label="Preview width"
+            options={DEVICES}
+            value={device}
+            onValueChange={(value) => setDevice(value as Device)}
+          />
+        </span>
+        <label className="studio-toolbar-row">
           <Switch checked={interact} onCheckedChange={setInteract} size="sm" />
           <Text size="sm">Interact</Text>
         </label>
@@ -143,12 +162,34 @@ export function Canvas() {
         onDrop={onDrop}
       >
         {empty ? (
-          <EmptyState
-            title="Start composing"
-            description="Pick a component on the left, drag it here, or describe a layout to the AI assistant."
-          />
+          <div className="studio-canvas__empty">
+            <EmptyState
+              title="Start composing"
+              description="Add a component from the library, drag one here, ask the AI assistant, or start from a template."
+            />
+            <div className="studio-toolbar-row">
+              {TEMPLATES.map((template) => (
+                <Button
+                  key={template.id}
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    dispatch(
+                      compositionActions.replaceComposition({
+                        composition: templateComposition(template, { mode: composition.theme.mode }),
+                        name: template.name,
+                        message: `${template.name} added. Undo removes it.`,
+                      }),
+                    )
+                  }
+                >
+                  {template.name}
+                </Button>
+              ))}
+            </div>
+          </div>
         ) : null}
-        <div ref={surface} onClickCapture={onClickCapture}>
+        <div ref={surface} onClickCapture={onClickCapture} className="studio-canvas__frame" data-device={device}>
           <CompositionRenderer composition={composition} markNodes onError={(error) => setRenderError(error.message)} />
         </div>
       </div>

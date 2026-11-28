@@ -1,19 +1,20 @@
+import { SidebarProvider, SidebarTrigger } from "@atomscraft/react";
 import { Outlet } from "react-router-dom";
 import { ComponentNav } from "@/organisms/ComponentNav";
 
-/** Component documentation frame: a sticky component list beside the page. */
+/** Component documentation frame: the library Sidebar beside the page (a drawer on small screens). */
 export function DocsLayout() {
   return (
-    <div className="studio-container studio-container--wide studio-docs">
-      <aside className="studio-docs__aside">
-        <details className="studio-docs__toggle" open>
-          <summary>Browse components</summary>
-          <ComponentNav />
-        </details>
-      </aside>
-      <div className="studio-docs__main">
-        <Outlet />
+    <SidebarProvider>
+      <div className="studio-docs">
+        <ComponentNav />
+        <div className="studio-docs__main">
+          <div className="studio-docs__mobilebar">
+            <SidebarTrigger aria-label="Browse components" />
+          </div>
+          <Outlet />
+        </div>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }
