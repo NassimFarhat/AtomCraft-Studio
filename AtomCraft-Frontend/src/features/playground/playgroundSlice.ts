@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+﻿import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import {
   COMPOSITION_SCHEMA,
@@ -58,10 +58,10 @@ const playgroundSlice = createSlice({
   initialState,
   reducers: {
     /** Opens a component with its default example, keeping the chosen theme. */
-    openComponent(state, action: PayloadAction<string>) {
-      const composition = compositionFor(action.payload, state.composition.theme);
+    openComponent(state, action: PayloadAction<{ name: string; mode: CompositionTheme["mode"] }>) {
+      const composition = compositionFor(action.payload.name, { ...state.composition.theme, mode: action.payload.mode });
       if (!composition) return;
-      state.componentName = action.payload;
+      state.componentName = action.payload.name;
       state.composition = composition;
       state.selectedId = composition.root.id;
     },

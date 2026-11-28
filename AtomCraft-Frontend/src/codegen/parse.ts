@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Code -> composition: the reverse of `generateCode`, for the editable code view.
  *
  * It understands the JSX subset the generator writes (elements, string, number,
@@ -14,11 +14,10 @@ export type ParseResult =
   | { ok: false; error: string; line?: number; column?: number };
 
 class ParseError extends Error {
-  constructor(
-    message: string,
-    readonly index: number,
-  ) {
+  readonly index: number;
+  constructor(message: string, index: number) {
     super(message);
+    this.index = index;
   }
 }
 
@@ -35,7 +34,10 @@ interface ElementAst {
 
 class Parser {
   private i = 0;
-  constructor(private readonly src: string) {}
+  private readonly src: string;
+  constructor(src: string) {
+    this.src = src;
+  }
 
   fail(message: string, at = this.i): never {
     throw new ParseError(message, at);

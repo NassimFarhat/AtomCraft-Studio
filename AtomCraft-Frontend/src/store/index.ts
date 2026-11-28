@@ -1,9 +1,11 @@
-import { configureStore } from "@reduxjs/toolkit";
+﻿import { configureStore } from "@reduxjs/toolkit";
+import type { Reducer } from "@reduxjs/toolkit";
 import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE, createTransform, persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/lib/storage";
 import { authInitialState } from "@/features/auth/authSlice";
 import type { AuthState } from "@/features/auth/authSlice";
 import { rootReducer } from "./rootReducer";
+import type { RootState } from "./rootReducer";
+import { localStorageEngine } from "./storage";
 
 /**
  * What survives a reload: the Studio theme and the signed-in profile.
@@ -16,15 +18,15 @@ const authTransform = createTransform<AuthState, Pick<AuthState, "user">>(
   { whitelist: ["auth"] },
 );
 
-const persistedReducer = persistReducer(
+const persistedReducer = persistReducer<RootState>(
   {
     key: "atomcraft-studio",
     version: 1,
-    storage,
+    storage: localStorageEngine,
     whitelist: ["auth", "theme"],
     transforms: [authTransform],
   },
-  rootReducer,
+  rootReducer as unknown as Reducer<RootState>,
 );
 
 export const store = configureStore({
@@ -35,5 +37,5 @@ export const store = configureStore({
 
 export const persistor = persistStore(store);
 
-export type { RootState } from "./rootReducer";
+export type { RootState };
 export type AppDispatch = typeof store.dispatch;

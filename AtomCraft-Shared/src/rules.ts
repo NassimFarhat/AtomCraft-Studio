@@ -1,4 +1,4 @@
-/** Structural rules: where a component may be inserted in a composition tree. */
+﻿/** Structural rules: where a component may be inserted in a composition tree. */
 import { autoExample } from "./registry/index.js";
 import { findNode, isNode, pathTo } from "./tree.js";
 import type { CompositionNode, ExampleNode, Registry, RegistryComponent } from "./types.js";
@@ -30,17 +30,51 @@ export function canInsert(root: CompositionNode, parentId: string, child: string
   return { ok: true };
 }
 
-/** The nearest node, starting at `startId` and walking up, that accepts `child`. */
-export function findInsertionTarget(
+/** Components that hold other components even though the generator cannot tell from their types. */
+const CONTAINERS = new Set([
+  "Form", "FormSection", "FormActions", "Field", "InputGroup", "ButtonGroup", "AvatarGroup", "RadioGroup", "Table",
+  "Sidebar", "SidebarProvider", "AppBar", "Header", "Collapsible", "Disclosure", "Alert", "Callout", "Banner",
+]);
+
+/**
+ * A container is somewhere you put other components. A leaf (Button, Text, Badge) accepts
+ * text children, but "add" next to it should create a sibling, not nest inside it.
+ */
+export const isContainer = (component: RegistryComponent): boolean =>
+  component.level === "layout" ||
+  component.level === "template" ||
+  Boolean(component.parts?.length) ||
+  Boolean(component.partOf && component.acceptsChildren) ||
+  CONTAINERS.has(component.name);
+
+export interface InsertionPoint {
+  parentId: string;
+  /** Position among the parent's children. Undefined means append. */
+  index?: number;
+}
+
+/**
+ * Where "add `child`" should go when `startId` is selected: inside it when it is a container
+ * that accepts the child, otherwise right after it in the nearest ancestor that does.
+ */
+export function findInsertionPoint(
   root: CompositionNode,
   startId: string,
   child: string,
   registry: Registry,
-): string | undefined {
+): InsertionPoint | undefined {
   const trail = pathTo(root, startId);
-  for (let i = trail.length - 1; i >= 0; i--) {
-    const node = trail[i];
-    if (node && canInsert(root, node.id, child, registry).ok) return node.id;
+  const start = trail[trail.length - 1];
+  const startDef = start ? registry.byName.get(start.component) : undefined;
+  if (start && startDef && isContainer(startDef) && canInsert(root, start.id, child, registry).ok) {
+    return { parentId: start.id };
+  }
+  for (let i = trail.length - 2; i >= 0; i--) {
+    const ancestor = trail[i];
+    const within = trail[i + 1];
+    if (!ancestor || !within || !canInsert(root, ancestor.id, child, registry).ok) continue;
+    const index = (ancestor.children ?? []).findIndex((c) => isNode(c) && c.id === within.id);
+    return { parentId: ancestor.id, index: index + 1 };
   }
   return undefined;
 }

@@ -7,7 +7,7 @@ import {
   createIdFactory,
   defaultExample,
   duplicateNode,
-  findInsertionTarget,
+  findInsertionPoint,
   findNode,
   findParent,
   getRegistry,
@@ -102,14 +102,14 @@ const compositionSlice = createSlice({
       if (!def) return;
       const root = state.present.root;
       const start = action.payload.parentId ?? state.selectedId ?? root.id;
-      const target = findInsertionTarget(root, start, def.name, registry);
-      if (!target) {
+      const point = findInsertionPoint(root, start, def.name, registry);
+      if (!point) {
         announce(state, `${def.name} cannot be added here. Select a container first.`);
         return;
       }
       const node = instantiate(defaultExample(def), createIdFactory(root));
-      const next = insertChild(root, target, node, action.payload.index);
-      commit(state, withRoot(state, next), `${def.name} added to ${label(root, target)}.`);
+      const next = insertChild(root, point.parentId, node, action.payload.index ?? point.index);
+      commit(state, withRoot(state, next), `${def.name} added to ${label(root, point.parentId)}.`);
       state.selectedId = node.id;
     },
     removeSelected(state, action: PayloadAction<{ id?: string } | undefined>) {
@@ -188,6 +188,20 @@ const compositionSlice = createSlice({
       }
       commit(state, next, `${name} changed on ${label(root, id)}.`);
       state.lastEdit = { key, at };
+    },
+    /** An edit made in the code view. Rapid typing is merged into one undo step. */
+    applyCode(state, action: PayloadAction<{ composition: Composition; at: number }>) {
+      const { composition, at } = action.payload;
+      const coalesce = state.lastEdit?.key === "code" && at - state.lastEdit.at < COALESCE_WINDOW_MS;
+      if (coalesce) {
+        state.present = composition;
+        state.dirty = true;
+        state.lastEdit = { key: "code", at };
+      } else {
+        commit(state, composition, "Composition updated from code.");
+        state.lastEdit = { key: "code", at };
+      }
+      if (state.selectedId && !findNode(composition.root, state.selectedId)) state.selectedId = null;
     },
     updateChildren(state, action: PayloadAction<{ id: string; children: CompositionChild[] }>) {
       const { id, children } = action.payload;
