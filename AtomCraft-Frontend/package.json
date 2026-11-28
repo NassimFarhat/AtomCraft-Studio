@@ -1,18 +1,47 @@
-{
-  "name": "atomcraft-frontend",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "@atomscraft/core": "^0.1.1"
-  }
+﻿{
+    "name":  "atomcraft-frontend",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc --noEmit \u0026\u0026 vite build",
+                    "preview":  "vite preview",
+                    "typecheck":  "tsc --noEmit",
+                    "lint":  "oxlint src tests",
+                    "format":  "prettier --check src tests",
+                    "test":  "vitest run --maxWorkers=2",
+                    "generate:registry":  "npm --prefix ../AtomCraft-Shared run generate:registry \u0026\u0026 npm --prefix ../AtomCraft-Shared run build"
+                },
+    "devDependencies":  {
+                            "@testing-library/jest-dom":  "^8.0.0",
+                            "@testing-library/react":  "^16.3.3",
+                            "@testing-library/user-event":  "^14.6.13",
+                            "@types/node":  "^26.6.11",
+                            "@types/react":  "^19.3.3",
+                            "@types/react-dom":  "^19.3.0",
+                            "@vitejs/plugin-react":  "^6.3.0",
+                            "axe-core":  "^4.14.1",
+                            "jsdom":  "^31.0.1",
+                            "oxlint":  "^1.95.0",
+                            "prettier":  "^3.10.1",
+                            "typescript":  "~7.0.2",
+                            "vite":  "^8.4.0",
+                            "vitest":  "^5.1.2"
+                        },
+    "dependencies":  {
+                         "@atomcraft-studio/shared":  "file:../AtomCraft-Shared",
+                         "@atomscraft/core":  "^0.3.0",
+                         "@atomscraft/css":  "^0.3.0",
+                         "@atomscraft/react":  "^0.3.0",
+                         "@atomscraft/tokens":  "^0.3.0",
+                         "@reduxjs/toolkit":  "^2.15.0",
+                         "jszip":  "^3.10.2",
+                         "lz-string":  "^1.5.0",
+                         "react":  "^19.3.1",
+                         "react-dom":  "^19.3.1",
+                         "react-redux":  "^9.3.1",
+                         "react-router-dom":  "^7.18.7",
+                         "redux-persist":  "^6.0.0"
+                     }
 }

@@ -138,6 +138,7 @@ export function buildRegistry(source: GeneratedRegistry = generated): Registry {
       category,
       summary: SUMMARIES[component.name] ?? (component.description?.trim() || `${component.name} from ${source.package.name}.`),
       example: component.partOf && root ? (EXAMPLES[root.name] ?? autoExample(root)) : exampleBase,
+      codeOnly: component.props.some((p) => p.required && p.origin === "library" && p.kind === "unsupported"),
       ...(allowedChildren ? { allowedChildren: [...allowedChildren] } : {}),
       ...(requiredParent ? { requiredParent } : {}),
     };
@@ -154,6 +155,7 @@ export function buildRegistry(source: GeneratedRegistry = generated): Registry {
       childrenRequired: false,
       acceptsAsChild: false,
       acceptsRef: false,
+      codeOnly: false,
       props: intrinsic.props.map((p) => ({
         name: p.name,
         origin: "library",

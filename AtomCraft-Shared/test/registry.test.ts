@@ -71,7 +71,7 @@ describe("examples", () => {
     for (const component of registry.components) {
       if (/^Icon[A-Z]/.test(component.name) && component.name !== "IconButton") continue;
       // Compound parts and intrinsic elements are exercised through their root's example.
-      if (component.partOf) continue;
+      if (component.partOf || component.codeOnly) continue;
       const composition: Composition = {
         schema: COMPOSITION_SCHEMA,
         package: registry.package,

@@ -160,6 +160,10 @@ function validateNode(
     return;
   }
 
+  if (component.codeOnly) {
+    add("unknown-component", `${component.name} needs a hook or function value and can only be used in code.`, `${path}.component`);
+    return;
+  }
   validateProps(node.props, component, path, issues);
   validateChildren(node.children, component, path, registry, ancestors, seen, issues, counter);
 
@@ -351,6 +355,10 @@ function sanitizeNode(
   }
   if (ancestors.length >= LIMITS.maxDepth || counter.nodes >= LIMITS.maxNodes) {
     removed.push({ path, code: "depth", message: `Dropped ${component.name}: composition too large.` });
+    return undefined;
+  }
+  if (component.codeOnly) {
+    removed.push({ path, code: "unknown-component", message: `Dropped ${component.name}: it can only be used in code.` });
     return undefined;
   }
   if (component.requiredParent && !component.requiredParent.some((parent) => ancestors.includes(parent))) {

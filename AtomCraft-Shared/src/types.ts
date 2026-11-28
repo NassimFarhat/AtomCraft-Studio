@@ -88,6 +88,8 @@ export interface RegistryComponent extends GeneratedComponent {
   example: ExampleNode;
   /** When set, only these components can be children (structural rules for compound parts). */
   allowedChildren?: string[];
+  /** True when a required prop cannot be written as JSON (it needs a hook or a function), so the component is code-only. */
+  codeOnly: boolean;
   /** Components that must be used inside this one, for example `TabsTrigger` in `TabsList`. */
   requiredParent?: string[];
 }

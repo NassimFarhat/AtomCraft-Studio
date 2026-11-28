@@ -21072,7 +21072,7 @@
                 "required": true,
                 "kind": "array",
                 "items": {
-                  "kind": "unsupported"
+                  "kind": "json"
                 }
               }
             ]
@@ -34153,7 +34153,7 @@
                 "required": true,
                 "kind": "array",
                 "items": {
-                  "kind": "unsupported"
+                  "kind": "json"
                 }
               }
             ]
@@ -59496,7 +59496,7 @@
                 "required": false,
                 "kind": "array",
                 "items": {
-                  "kind": "unsupported"
+                  "kind": "json"
                 }
               }
             ]

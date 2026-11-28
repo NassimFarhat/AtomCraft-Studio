@@ -126,6 +126,8 @@ function objectOrArray(t, depth) {
     });
     return { kind: "object", fields };
   }
+  // Recursive or very deep types stop here: accept any JSON rather than reject real data.
+  if (t.flags & ts.TypeFlags.Object && depth >= 3) return { kind: "json" };
   return { kind: "unsupported" };
 }
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Compact text catalog of the registry, used in the AI prompt so the model only
  * knows real components, real props and real enum values.
  */
@@ -49,7 +49,7 @@ export interface CatalogOptions {
 export function buildCatalog(registry: Registry, options: CatalogOptions = {}): string {
   const icons = registry.components.filter((c) => /^Icon[A-Z]/.test(c.name) && c.name !== "IconButton").map((c) => c.name);
   const lines = registry.components
-    .filter((c) => !icons.includes(c.name) && !NOT_IN_PALETTE.includes(c.name))
+    .filter((c) => !icons.includes(c.name) && !NOT_IN_PALETTE.includes(c.name) && !c.codeOnly)
     .filter((c) => !options.only || options.only.includes(c.name))
     .map(describeComponent);
   if (icons.length) {
