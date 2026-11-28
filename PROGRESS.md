@@ -1,4 +1,4 @@
-# AtomCraft Studio: progress
+﻿# AtomCraft Studio: progress
 
 Branch `feat/studio`. Local commits only; nothing is pushed.
 
@@ -26,13 +26,17 @@ Branch `feat/studio`. Local commits only; nothing is pushed.
 - Phase 0: repo clean, branch `feat/studio` created, `origin` has no newer commits, packages installed.
 - `AtomCraft-Shared`: registry generator (TypeScript compiler API over `dist/index.d.ts`), 298 components discovered, overrides, validator, sanitizer, tree helpers, catalog, plans. 23 tests passing.
 
+- Frontend: Redux store (persist whitelist auth.user + theme, PersistGate), API client with silent refresh, codegen (TSX/JSX, JSON, starter ZIP, share link) with a code-to-composition parser. 9 codegen tests pass, including a real tsc compile of every component example and a round trip of all examples.
+- Frontend UI: landing, explorer (roving-tabindex catalogue, deep links, TOC, skip bars), component playground, composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts), pricing, auth, projects, AI assistant popup, upsell dialog, 404. Typechecks and renders in the browser; not yet axe-tested or walked through with a keyboard.
+- Backend (partial, NOT compiled or tested yet): config, SQLite database module, plans, users repository/service, compositions repository/service/controller.
+
 ## Doing
 
-- Frontend scaffold.
+- Backend: auth (argon2, jose JWT, refresh cookie), users controller, usage/quota, AI module, exception filter, configureApp, AppModule wiring.
 
 ## Next
 
-Explorer, playground, composition studio, codegen and exports, auth, compositions API, AI, plans, tests, accessibility pass.
+Finish and test the backend (e2e: auth, ownership, AI with a mocked Gemini client, 429, free quota, guest blocked), frontend reducer/guard/axe/deep-link tests, WireMock mappings in wiremock/, lint and format, production builds, keyboard walk-through, remaining component summaries.
 
 ## Library gaps
 
@@ -45,7 +49,9 @@ Explorer, playground, composition studio, codegen and exports, auth, composition
 
 ## Persistence choice
 
-Pending (decided when the backend is built).
+SQLite through Node's built-in node:sqlite (Node 22.13+), behind abstract repository classes. No server and no native build.
+
+Gemini note: the installed @google/genai 3.6.1 exposes ai.models.generateContent with config.responseJsonSchema. A docs read reported a newer interactions API and model names that I could not verify; the plan is to call generateContent behind a GeminiClient interface, ask for {explanation, compositionJson} as the structured output, and take the model from GEMINI_MODEL.
 
 ## Feature log
 
