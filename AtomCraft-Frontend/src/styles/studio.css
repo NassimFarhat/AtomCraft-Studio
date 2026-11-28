@@ -570,3 +570,49 @@ body {
   cursor: pointer;
   border-radius: var(--ac-radius-sm);
 }
+
+/* Polish: surfaces, canvas grid, tighter palette ------------------------- */
+
+.studio-workbench .studio-panel,
+.studio-playground .studio-panel,
+.studio-workbench .studio-canvas-wrap {
+  padding: var(--ac-space-4);
+  background: var(--ac-color-bg-surface);
+  border: var(--ac-border-width-1) solid var(--ac-color-border-subtle);
+  border-radius: var(--ac-radius-card);
+  box-shadow: var(--ac-shadow-xs);
+}
+
+.studio-workbench > .studio-panel[role='toolbar'] {
+  grid-column: 1 / -1;
+}
+
+.studio-stage--canvas {
+  background-color: var(--ac-color-bg-canvas);
+  background-image: radial-gradient(var(--ac-color-border-subtle) 1px, transparent 1px);
+  background-size: 18px 18px;
+  min-block-size: 30rem;
+}
+
+.studio-stage--canvas > .ac-root {
+  background: transparent;
+  padding: var(--ac-space-6);
+}
+
+.studio-palette-item {
+  padding-block: var(--ac-space-1);
+}
+
+.studio-palette-item:hover,
+.studio-palette-item:focus-within {
+  background: var(--ac-color-primary-soft);
+  border-color: var(--ac-color-primary-border);
+}
+
+.studio-hero-strip {
+  padding-block: var(--ac-space-8) var(--ac-space-6);
+  margin-block-end: var(--ac-space-4);
+  background: var(--ac-gradient-brand-soft);
+  border-radius: var(--ac-radius-card);
+  padding-inline: var(--ac-space-6);
+}

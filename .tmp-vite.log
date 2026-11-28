@@ -1,0 +1,24 @@
+
+  VITE v8.4.0  ready in 152 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+14:44:26 [vite] (client) [console.error] Error: React.Children.only expected to receive a single React element child.
+    at Object.only (http://localhost:5173/node_modules/.vite/deps/react-Dwr4-gPm.js?v=379baf67:499:42)
+    at Slot2 (http://localhost:5173/node_modules/.vite/deps/@atomscraft_react.js?v=379baf67:949:38)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:14133:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:4398:19)
+    at updateForwardRef (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:5591:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:6449:21)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:942:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9142:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9038:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9022:6)
+
+The above error occurred in the <ForwardRef(Slot2)> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, PreviewBoundary.
+
+14:45:05 [vite] (client) hmr update /src/styles/studio.css
+14:45:05 [vite] (client) hmr update /src/pages/StudioPage.tsx

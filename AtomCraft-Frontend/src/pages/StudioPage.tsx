@@ -19,6 +19,7 @@ import { decodeComposition } from "@/codegen/share";
 import { compositionActions } from "@/features/composition/compositionSlice";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useStudioMode } from "@/hooks/useStudioMode";
 import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
 import { UsageMeter } from "@/molecules/UsageMeter";
@@ -58,6 +59,13 @@ export function StudioPage() {
   const [load, setLoad] = useState<LoadState>({ status: "idle" });
   const [language, setLanguage] = useState<CodeLanguage>("tsx");
   const shared = search.get("c");
+  const studioMode = useStudioMode();
+  const pristine = useAppSelector((state) => state.composition.past.length === 0 && !state.composition.savedId);
+
+  // A fresh canvas follows the Studio colour mode, so components are not white boxes on a dark page.
+  useEffect(() => {
+    if (pristine) dispatch(compositionActions.setTheme({ mode: studioMode }));
+  }, [dispatch, pristine, studioMode]);
 
   // Open a saved project from /studio/p/:id. Skipped when it is already on the canvas.
   useEffect(() => {
@@ -132,7 +140,7 @@ export function StudioPage() {
   return (
     <div className="studio-container studio-container--wide">
       <SkipBar targets={SKIP} />
-      <div className="studio-section">
+      <div className="studio-hero-strip">
         <Heading level={1} size="2">
           Composition Studio
         </Heading>
