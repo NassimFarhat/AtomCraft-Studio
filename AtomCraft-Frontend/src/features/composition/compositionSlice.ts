@@ -29,7 +29,7 @@ import type {
   PropValue,
 } from "@atomcraft-studio/shared";
 
-export const HISTORY_LIMIT = 100;
+const HISTORY_LIMIT = 100;
 const COALESCE_WINDOW_MS = 1500;
 
 export interface Announcement {
@@ -260,16 +260,6 @@ const compositionSlice = createSlice({
       }
       state.selectedId = null;
     },
-    newComposition(state) {
-      state.name = "Untitled composition";
-      state.present = emptyComposition();
-      state.past = [];
-      state.future = [];
-      state.selectedId = null;
-      state.savedId = null;
-      state.dirty = false;
-      announce(state, "New empty composition.");
-    },
     markSaved(state, action: PayloadAction<{ id: string; name: string }>) {
       state.savedId = action.payload.id;
       state.name = action.payload.name;
@@ -301,9 +291,6 @@ const compositionSlice = createSlice({
       state.lastEdit = null;
       if (state.selectedId && !findNode(next.root, state.selectedId)) state.selectedId = null;
       announce(state, "Redone.");
-    },
-    announceMessage(state, action: PayloadAction<string>) {
-      announce(state, action.payload);
     },
   },
 });

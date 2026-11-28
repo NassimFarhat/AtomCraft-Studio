@@ -1,13 +1,12 @@
 ﻿/**
  * The one composition validator.
  *
- * The canvas, imports, saved projects, the shareable link and the Gemini output
- * all go through these functions, and everything they check comes from the
- * registry: the component exists, the prop exists, the value is in the enum,
- * the type matches and the child is allowed.
+ * Code edits, imported files, saved projects and the Gemini output all go through
+ * these functions, and everything they check comes from the registry: the
+ * component exists, the prop exists, the value is in the enum, the type matches
+ * and the child is allowed.
  */
 import { defaultValueFor, requiredProps } from "./registry/index.js";
-import { childNodes, isNode } from "./tree.js";
 import {
   COMPOSITION_SCHEMA,
   CONTRASTS,
@@ -471,11 +470,6 @@ function validateTheme(theme: unknown, issues: ValidationIssue[]): void {
   }
 }
 
-export const isComposition = (
-  input: unknown,
-  registry: Registry,
-): input is Composition => validateComposition(input, registry).ok;
-
 export const formatIssues = (issues: ValidationIssue[]): string =>
   issues
     .map((issue) => `${issue.path || "(root)"}: ${issue.message}`)
@@ -727,16 +721,3 @@ function sanitizeChildren(
   });
   return result;
 }
-
-/** Distinct component names used by a composition, in tree order. */
-export function usedComponents(root: CompositionNode): string[] {
-  const names: string[] = [];
-  const visit = (node: CompositionNode) => {
-    if (!names.includes(node.component)) names.push(node.component);
-    childNodes(node).forEach(visit);
-  };
-  visit(root);
-  return names;
-}
-
-export { isNode };

@@ -105,9 +105,6 @@ const authSlice = createSlice({
     clearError(state) {
       state.error = null;
     },
-    usageChanged(state, action: PayloadAction<Partial<Usage>>) {
-      if (state.usage) state.usage = { ...state.usage, ...action.payload };
-    },
   },
   extraReducers: (builder) => {
     builder

@@ -96,12 +96,6 @@ export const requiredProps = (component: GeneratedComponent): RegistryProp[] =>
     (p) => p.required && p.name !== "children" && isRenderableProp(p),
   );
 
-/** Required callbacks cannot be stored in JSON; codegen and the preview supply no-ops. */
-export const requiredCallbacks = (
-  component: GeneratedComponent,
-): RegistryProp[] =>
-  component.props.filter((p) => p.required && p.kind === "function");
-
 export function autoExample(component: GeneratedComponent): ExampleNode {
   const props: Record<string, PropValue> = {};
   for (const prop of requiredProps(component)) {
@@ -240,5 +234,4 @@ export function getRegistry(): Registry {
   return cached;
 }
 
-export const isIntrinsic = (name: string): boolean => /^[a-z]/.test(name);
 export const generatedRegistry = generated;

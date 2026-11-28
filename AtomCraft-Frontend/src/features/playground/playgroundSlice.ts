@@ -61,13 +61,10 @@ const playgroundSlice = createSlice({
   initialState,
   reducers: {
     /** Opens a component with its default example, keeping the chosen theme. */
-    openComponent(state, action: PayloadAction<{ name: string; mode: CompositionTheme["mode"] }>) {
-      const composition = compositionFor(action.payload.name, {
-        ...state.composition.theme,
-        mode: action.payload.mode,
-      });
+    openComponent(state, action: PayloadAction<string>) {
+      const composition = compositionFor(action.payload, state.composition.theme);
       if (!composition) return;
-      state.componentName = action.payload.name;
+      state.componentName = action.payload;
       state.composition = composition;
       state.selectedId = composition.root.id;
     },

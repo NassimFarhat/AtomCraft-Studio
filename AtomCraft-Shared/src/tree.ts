@@ -80,12 +80,6 @@ export function pathTo(root: CompositionNode, id: string): CompositionNode[] {
   return visit(root) ? trail : [];
 }
 
-export const countNodes = (root: CompositionNode): number => {
-  let count = 0;
-  walk(root, () => count++);
-  return count;
-};
-
 /** Returns a copy of the tree where one node is replaced by `update(node)`. */
 export function updateNode(
   root: CompositionNode,

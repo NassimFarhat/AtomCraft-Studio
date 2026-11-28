@@ -61,9 +61,13 @@ export function ComponentPage() {
   useHashFocus(ready);
 
   useEffect(() => {
-    if (def) dispatch(playgroundActions.openComponent({ name, mode: studioMode }));
-    // Re-open only when the component changes, not when the colour mode flips.
-  }, [def, dispatch, name]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (def) dispatch(playgroundActions.openComponent(name));
+  }, [def, dispatch, name]);
+
+  // The preview follows the Studio colour mode, also when it changes while the page is open.
+  useEffect(() => {
+    dispatch(playgroundActions.setTheme({ mode: studioMode }));
+  }, [dispatch, name, studioMode]);
 
   if (!def) {
     return (

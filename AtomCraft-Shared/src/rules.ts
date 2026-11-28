@@ -137,16 +137,3 @@ export function findInsertionPoint(
 export function defaultExample(component: RegistryComponent): ExampleNode {
   return component.partOf ? autoExample(component) : component.example;
 }
-
-/** True when the node can hold at least one more child. */
-export function hasRoomForChildren(
-  node: CompositionNode,
-  registry: Registry,
-): boolean {
-  const def = registry.byName.get(node.component);
-  if (!def?.acceptsChildren) return false;
-  return (
-    def.childrenMode !== "single" ||
-    (node.children ?? []).filter(isNode).length === 0
-  );
-}

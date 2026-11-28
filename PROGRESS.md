@@ -1,6 +1,6 @@
 # AtomCraft Studio: progress
 
-Branch `feat/studio`. See `CLAUDE.md` for permanent rules and `.claude/skills/` for the workflow and verify skills.
+Branch `feat/studio`.
 
 ## Architecture
 - `AtomCraft-Shared`: registry generator (TypeScript compiler API over the published `@atomscraft/react` types, 298 components), merged registry, the single validator and sanitizer, tree helpers, insertion rules, AI catalog, plans.
@@ -41,7 +41,7 @@ Branch `feat/studio`. See `CLAUDE.md` for permanent rules and `.claude/skills/` 
 - Default values in the props table ("not declared": the library has no `@default` JSDoc).
 - Copy of the development SQLite data to PostgreSQL is not provided (development data is disposable).
 
-## Exact next action
+## Next step
 Provide a `GEMINI_API_KEY`, run the backend with it, and test `POST /ai/compose` from the AI popup; then deploy following `docs/DEPLOYMENT.md`.
 
 ## Library gaps
