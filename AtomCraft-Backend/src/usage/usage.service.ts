@@ -1,0 +1,75 @@
+﻿import { PrismaAiUsageRepository } from '../database/prisma-repositories.js';
+import {
+  AiUsageRepository,
+  SqliteAiUsageRepository,
+} from './ai-usage.repository.js';
+import { Injectable, Module } from '@nestjs/common';
+import type { AuthUser } from '../common/public.decorator.js';
+import { CompositionsModule } from '../compositions/compositions.controller.js';
+import { CompositionsRepository } from '../compositions/compositions.repository.js';
+import { DatabaseModule, repository } from '../database/database.module.js';
+import { PlansModule, PlansService } from '../plans/plans.service.js';
+
+export interface Usage {
+  compositions: { used: number; limit: number };
+  ai: { used: number; limit: number; resetsAt: string };
+}
+
+export const utcDay = (date = new Date()): string =>
+  date.toISOString().slice(0, 10);
+
+const nextUtcMidnight = (date = new Date()): string =>
+  new Date(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1),
+  ).toISOString();
+
+@Injectable()
+export class UsageService {
+  constructor(
+    private readonly plans: PlansService,
+    private readonly compositions: CompositionsRepository,
+    private readonly ai: AiUsageRepository,
+  ) {}
+
+  async forUser(user: AuthUser): Promise<Usage> {
+    const limits = this.plans.limitsFor(user.plan);
+    return {
+      compositions: {
+        used: await this.compositions.countByUser(user.id),
+        limit: limits.maxCompositions,
+      },
+      ai: {
+        used: await this.ai.get(user.id, utcDay()),
+        limit: limits.aiRequestsPerDay,
+        resetsAt: nextUtcMidnight(),
+      },
+    };
+  }
+
+  /** Reserves one AI request for today, or returns false when the plan's daily quota is used. */
+  consumeAi(user: AuthUser): Promise<boolean> {
+    return this.ai.tryConsume(
+      user.id,
+      utcDay(),
+      this.plans.limitsFor(user.plan).aiRequestsPerDay,
+    );
+  }
+
+  refundAi(user: AuthUser): Promise<void> {
+    return this.ai.refund(user.id, utcDay());
+  }
+}
+
+@Module({
+  imports: [DatabaseModule, PlansModule, CompositionsModule],
+  providers: [
+    UsageService,
+    repository(
+      AiUsageRepository,
+      SqliteAiUsageRepository,
+      PrismaAiUsageRepository,
+    ),
+  ],
+  exports: [UsageService],
+})
+export class UsageModule {}
