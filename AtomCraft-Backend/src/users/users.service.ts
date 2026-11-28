@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+﻿import { randomUUID } from 'node:crypto';
 import { ConflictException, Injectable } from '@nestjs/common';
 import type { PlanId } from '@atomcraft-studio/shared';
 import type { AuthUser } from '../common/public.decorator.js';
@@ -18,9 +18,17 @@ export const toAuthUser = (user: UserRecord): AuthUser => ({
 export class UsersService {
   constructor(private readonly repository: UsersRepository) {}
 
-  create(input: { email: string; displayName: string; passwordHash: string }): UserRecord {
+  async create(input: {
+    email: string;
+    displayName: string;
+    passwordHash: string;
+  }): Promise<UserRecord> {
     const email = input.email.trim().toLowerCase();
-    if (this.repository.findByEmail(email)) throw new ConflictException({ code: 'EMAIL_TAKEN', message: 'An account with this email already exists.' });
+    if (await this.repository.findByEmail(email))
+      throw new ConflictException({
+        code: 'EMAIL_TAKEN',
+        message: 'An account with this email already exists.',
+      });
     return this.repository.create({
       id: randomUUID(),
       email,
@@ -31,15 +39,15 @@ export class UsersService {
     });
   }
 
-  findById(id: string): UserRecord | undefined {
+  findById(id: string): Promise<UserRecord | undefined> {
     return this.repository.findById(id);
   }
 
-  findByEmail(email: string): UserRecord | undefined {
+  findByEmail(email: string): Promise<UserRecord | undefined> {
     return this.repository.findByEmail(email.trim().toLowerCase());
   }
 
-  changePlan(id: string, plan: PlanId): UserRecord | undefined {
+  changePlan(id: string, plan: PlanId): Promise<UserRecord | undefined> {
     return this.repository.setPlan(id, plan);
   }
 }

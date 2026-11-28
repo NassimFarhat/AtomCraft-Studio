@@ -68,7 +68,11 @@ export function openDatabase(path: string): DatabaseSync {
 @Module({
   imports: [ConfigModule],
   providers: [
-    { provide: DATABASE, inject: [APP_CONFIG], useFactory: (config: AppConfig) => openDatabase(config.DATABASE_PATH) },
+    {
+      provide: DATABASE,
+      inject: [APP_CONFIG],
+      useFactory: (config: AppConfig) => openDatabase(config.DATABASE_PATH),
+    },
     DatabaseLifecycle,
   ],
   exports: [DATABASE],

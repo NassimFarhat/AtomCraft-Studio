@@ -1,6 +1,10 @@
 import { Inject, Injectable, Module } from '@nestjs/common';
 import { PLANS } from '@atomcraft-studio/shared';
-import type { PlanDefinition, PlanId, PlanLimits } from '@atomcraft-studio/shared';
+import type {
+  PlanDefinition,
+  PlanId,
+  PlanLimits,
+} from '@atomcraft-studio/shared';
 import { APP_CONFIG, ConfigModule } from '../config/config.module.js';
 import type { AppConfig } from '../config/app-config.js';
 
@@ -11,8 +15,14 @@ export class PlansService {
 
   constructor(@Inject(APP_CONFIG) config: AppConfig) {
     const limits: Record<PlanId, PlanLimits> = {
-      free: { maxCompositions: config.FREE_MAX_COMPOSITIONS, aiRequestsPerDay: config.FREE_AI_REQUESTS_PER_DAY },
-      pro: { maxCompositions: config.PRO_MAX_COMPOSITIONS, aiRequestsPerDay: config.PRO_AI_REQUESTS_PER_DAY },
+      free: {
+        maxCompositions: config.FREE_MAX_COMPOSITIONS,
+        aiRequestsPerDay: config.FREE_AI_REQUESTS_PER_DAY,
+      },
+      pro: {
+        maxCompositions: config.PRO_MAX_COMPOSITIONS,
+        aiRequestsPerDay: config.PRO_AI_REQUESTS_PER_DAY,
+      },
     };
     this.plans = {
       free: withLimits(PLANS.free, limits.free),
@@ -33,11 +43,21 @@ export class PlansService {
 function withLimits(plan: PlanDefinition, limits: PlanLimits): PlanDefinition {
   const features = plan.features.map((line) =>
     line
-      .replace(/\d+ saved compositions/, `${limits.maxCompositions} saved compositions`)
-      .replace(/\d+ AI requests per day/, `${limits.aiRequestsPerDay} AI requests per day`),
+      .replace(
+        /\d+ saved compositions/,
+        `${limits.maxCompositions} saved compositions`,
+      )
+      .replace(
+        /\d+ AI requests per day/,
+        `${limits.aiRequestsPerDay} AI requests per day`,
+      ),
   );
   return { ...plan, limits, features };
 }
 
-@Module({ imports: [ConfigModule], providers: [PlansService], exports: [PlansService] })
+@Module({
+  imports: [ConfigModule],
+  providers: [PlansService],
+  exports: [PlansService],
+})
 export class PlansModule {}

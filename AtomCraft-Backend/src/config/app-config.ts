@@ -4,10 +4,13 @@ import { z } from 'zod';
  * All configuration comes from environment variables, validated once at startup.
  * A missing or invalid value stops the app with a readable message instead of failing later.
  */
-const positiveInt = (fallback: number) => z.coerce.number().int().positive().default(fallback);
+const positiveInt = (fallback: number) =>
+  z.coerce.number().int().positive().default(fallback);
 
 export const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
   PORT: positiveInt(3000),
   /** The only browser origin allowed by CORS. */
   FRONTEND_ORIGIN: z.string().url().default('http://localhost:5173'),
@@ -41,7 +44,9 @@ export type AppConfig = z.infer<typeof envSchema>;
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const result = envSchema.safeParse(env);
   if (!result.success) {
-    const problems = result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n  ');
+    const problems = result.error.issues
+      .map((i) => `${i.path.join('.')}: ${i.message}`)
+      .join('\n  ');
     throw new Error(`Invalid environment configuration:\n  ${problems}`);
   }
   return result.data;
