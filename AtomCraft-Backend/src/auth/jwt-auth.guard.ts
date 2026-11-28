@@ -23,12 +23,10 @@ export class JwtAuthGuard implements CanActivate {
       ])
     )
       return true;
-    const request = context
-      .switchToHttp()
-      .getRequest<{
-        headers: Record<string, string | undefined>;
-        user?: AuthUser;
-      }>();
+    const request = context.switchToHttp().getRequest<{
+      headers: Record<string, string | undefined>;
+      user?: AuthUser;
+    }>();
     const [scheme, token] = (request.headers.authorization ?? '').split(' ');
     const unauthorized = () =>
       new UnauthorizedException({

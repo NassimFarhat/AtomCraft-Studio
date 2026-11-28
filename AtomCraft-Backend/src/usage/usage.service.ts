@@ -1,66 +1,23 @@
+﻿import { PrismaAiUsageRepository } from '../database/prisma-repositories.js';
+import {
+  AiUsageRepository,
+  SqliteAiUsageRepository,
+} from './ai-usage.repository.js';
 import { Inject, Injectable, Module } from '@nestjs/common';
 import type { DatabaseSync } from 'node:sqlite';
 import type { AuthUser } from '../common/public.decorator.js';
 import { CompositionsModule } from '../compositions/compositions.controller.js';
 import { CompositionsRepository } from '../compositions/compositions.repository.js';
-import { DATABASE, DatabaseModule } from '../database/database.module.js';
+import {
+  DATABASE,
+  DatabaseModule,
+  repository,
+} from '../database/database.module.js';
 import { PlansModule, PlansService } from '../plans/plans.service.js';
 
 export interface Usage {
   compositions: { used: number; limit: number };
   ai: { used: number; limit: number; resetsAt: string };
-}
-
-/** AI usage counters, one row per user and UTC day. */
-export abstract class AiUsageRepository {
-  abstract get(userId: string, day: string): Promise<number>;
-  /** Adds one request if the count is below `limit`. Returns false when the limit is reached. */
-  abstract tryConsume(
-    userId: string,
-    day: string,
-    limit: number,
-  ): Promise<boolean>;
-  abstract refund(userId: string, day: string): Promise<void>;
-}
-
-@Injectable()
-export class SqliteAiUsageRepository extends AiUsageRepository {
-  constructor(@Inject(DATABASE) private readonly db: DatabaseSync) {
-    super();
-  }
-
-  async get(userId: string, day: string): Promise<number> {
-    const row = this.db
-      .prepare('SELECT count FROM ai_usage WHERE user_id = ? AND day = ?')
-      .get(userId, day) as { count: number } | undefined;
-    return row?.count ?? 0;
-  }
-
-  async tryConsume(
-    userId: string,
-    day: string,
-    limit: number,
-  ): Promise<boolean> {
-    this.db
-      .prepare(
-        'INSERT OR IGNORE INTO ai_usage (user_id, day, count) VALUES (?, ?, 0)',
-      )
-      .run(userId, day);
-    const result = this.db
-      .prepare(
-        'UPDATE ai_usage SET count = count + 1 WHERE user_id = ? AND day = ? AND count < ?',
-      )
-      .run(userId, day, limit);
-    return Number(result.changes) > 0;
-  }
-
-  async refund(userId: string, day: string): Promise<void> {
-    this.db
-      .prepare(
-        'UPDATE ai_usage SET count = count - 1 WHERE user_id = ? AND day = ? AND count > 0',
-      )
-      .run(userId, day);
-  }
 }
 
 export const utcDay = (date = new Date()): string =>
@@ -112,7 +69,11 @@ export class UsageService {
   imports: [DatabaseModule, PlansModule, CompositionsModule],
   providers: [
     UsageService,
-    { provide: AiUsageRepository, useClass: SqliteAiUsageRepository },
+    repository(
+      AiUsageRepository,
+      SqliteAiUsageRepository,
+      PrismaAiUsageRepository,
+    ),
   ],
   exports: [UsageService],
 })

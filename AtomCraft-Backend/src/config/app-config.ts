@@ -1,4 +1,4 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 
 /**
  * All configuration comes from environment variables, validated once at startup.
@@ -18,6 +18,8 @@ export const envSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   ACCESS_TOKEN_TTL_SECONDS: positiveInt(900),
   REFRESH_TOKEN_TTL_DAYS: positiveInt(7),
+  /** PostgreSQL connection string. When set, PostgreSQL (Prisma) is used instead of SQLite. */
+  DATABASE_URL: z.string().optional(),
   /** SQLite file, or `:memory:`. */
   DATABASE_PATH: z.string().default('./data/atomcraft.db'),
 

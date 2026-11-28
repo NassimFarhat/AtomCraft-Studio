@@ -1,7 +1,8 @@
+﻿import { PrismaRefreshTokensRepository } from '../database/prisma-repositories.js';
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule } from '../config/config.module.js';
-import { DatabaseModule } from '../database/database.module.js';
+import { DatabaseModule, repository } from '../database/database.module.js';
 import { UsageModule } from '../usage/usage.service.js';
 import { UsersModule } from '../users/users.module.js';
 import { AuthController } from './auth.controller.js';
@@ -17,10 +18,11 @@ import {
   controllers: [AuthController],
   providers: [
     AuthService,
-    {
-      provide: RefreshTokensRepository,
-      useClass: SqliteRefreshTokensRepository,
-    },
+    repository(
+      RefreshTokensRepository,
+      SqliteRefreshTokensRepository,
+      PrismaRefreshTokensRepository,
+    ),
     { provide: APP_GUARD, useClass: JwtAuthGuard },
   ],
 })

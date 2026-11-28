@@ -35,13 +35,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
         ? (exception.stack ?? exception.message)
         : String(exception),
     );
-    response
-      .status(500)
-      .json({
-        statusCode: 500,
-        code: 'INTERNAL',
-        message: 'Something went wrong on our side.',
-      });
+    response.status(500).json({
+      statusCode: 500,
+      code: 'INTERNAL',
+      message: 'Something went wrong on our side.',
+    });
   }
 }
 

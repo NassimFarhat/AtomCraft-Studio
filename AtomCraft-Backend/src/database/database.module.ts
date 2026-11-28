@@ -1,18 +1,33 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { Inject, Injectable, Module } from '@nestjs/common';
-import type { OnApplicationShutdown } from '@nestjs/common';
+import { Inject, Injectable, Module, Optional } from '@nestjs/common';
+import type { OnApplicationShutdown, Provider, Type } from '@nestjs/common';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../generated/prisma/client.js';
 import { APP_CONFIG, ConfigModule } from '../config/config.module.js';
 import type { AppConfig } from '../config/app-config.js';
 
 /**
- * Persistence: SQLite through Node's built-in `node:sqlite` (Node 22.13 or newer).
- * Chosen because it needs no server and no native build, which keeps the project easy to
- * run for a course. Everything above this file talks to repository classes, so swapping in
- * Postgres later means rewriting only the `Sqlite*Repository` classes.
+ * Persistence has two drivers behind the same repository classes:
+ *  - PostgreSQL through Prisma, when DATABASE_URL is set (production);
+ *  - SQLite through Node's built-in `node:sqlite` otherwise (development and tests, no server needed).
+ * Feature modules pick their repository class with `repository(...)`.
  */
 export const DATABASE = Symbol('DATABASE');
+export const PRISMA = Symbol('PRISMA');
+
+/** True when the app should use PostgreSQL. Read when the modules are defined. */
+export const usePostgres = (): boolean => Boolean(process.env.DATABASE_URL);
+
+export const repository = <T>(
+  token: abstract new (...args: never[]) => T,
+  sqlite: Type<T>,
+  postgres: Type<T>,
+): Provider => ({
+  provide: token,
+  useClass: usePostgres() ? postgres : sqlite,
+});
 
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS users (
@@ -48,15 +63,6 @@ const SCHEMA = `
   );
 `;
 
-@Injectable()
-export class DatabaseLifecycle implements OnApplicationShutdown {
-  constructor(@Inject(DATABASE) private readonly db: DatabaseSync) {}
-
-  onApplicationShutdown(): void {
-    if (this.db.isOpen) this.db.close();
-  }
-}
-
 export function openDatabase(path: string): DatabaseSync {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -65,16 +71,43 @@ export function openDatabase(path: string): DatabaseSync {
   return db;
 }
 
+@Injectable()
+export class DatabaseLifecycle implements OnApplicationShutdown {
+  constructor(
+    @Optional() @Inject(DATABASE) private readonly sqlite?: DatabaseSync,
+    @Optional() @Inject(PRISMA) private readonly prisma?: PrismaClient,
+  ) {}
+
+  async onApplicationShutdown(): Promise<void> {
+    if (this.sqlite?.isOpen) this.sqlite.close();
+    await this.prisma?.$disconnect();
+  }
+}
+
+const driverProviders: Provider[] = usePostgres()
+  ? [
+      {
+        provide: PRISMA,
+        inject: [APP_CONFIG],
+        useFactory: (config: AppConfig) =>
+          new PrismaClient({
+            adapter: new PrismaPg({
+              connectionString: config.DATABASE_URL as string,
+            }),
+          }),
+      },
+    ]
+  : [
+      {
+        provide: DATABASE,
+        inject: [APP_CONFIG],
+        useFactory: (config: AppConfig) => openDatabase(config.DATABASE_PATH),
+      },
+    ];
+
 @Module({
   imports: [ConfigModule],
-  providers: [
-    {
-      provide: DATABASE,
-      inject: [APP_CONFIG],
-      useFactory: (config: AppConfig) => openDatabase(config.DATABASE_PATH),
-    },
-    DatabaseLifecycle,
-  ],
-  exports: [DATABASE],
+  providers: [...driverProviders, DatabaseLifecycle],
+  exports: usePostgres() ? [PRISMA] : [DATABASE],
 })
 export class DatabaseModule {}

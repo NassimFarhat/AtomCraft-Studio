@@ -1,3 +1,4 @@
+﻿import { PrismaUsersRepository } from '../database/prisma-repositories.js';
 import {
   Body,
   Controller,
@@ -11,7 +12,7 @@ import { PLAN_IDS } from '@atomcraft-studio/shared';
 import type { PlanId } from '@atomcraft-studio/shared';
 import { CurrentUser } from '../common/public.decorator.js';
 import type { AuthUser } from '../common/public.decorator.js';
-import { DatabaseModule } from '../database/database.module.js';
+import { DatabaseModule, repository } from '../database/database.module.js';
 import { UsageModule, UsageService } from '../usage/usage.service.js';
 import { SqliteUsersRepository, UsersRepository } from './users.repository.js';
 import { UsersService, toAuthUser } from './users.service.js';
@@ -57,7 +58,7 @@ export class UsersController {
   controllers: [UsersController],
   providers: [
     UsersService,
-    { provide: UsersRepository, useClass: SqliteUsersRepository },
+    repository(UsersRepository, SqliteUsersRepository, PrismaUsersRepository),
   ],
   exports: [UsersService],
 })

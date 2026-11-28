@@ -1,4 +1,5 @@
-﻿import {
+﻿import { PrismaCompositionsRepository } from '../database/prisma-repositories.js';
+import {
   Body,
   Controller,
   Delete,
@@ -12,7 +13,7 @@
 import { z } from 'zod';
 import { CurrentUser } from '../common/public.decorator.js';
 import type { AuthUser } from '../common/public.decorator.js';
-import { DatabaseModule } from '../database/database.module.js';
+import { DatabaseModule, repository } from '../database/database.module.js';
 import { PlansModule } from '../plans/plans.service.js';
 import {
   CompositionsRepository,
@@ -81,7 +82,11 @@ export class CompositionsController {
   controllers: [CompositionsController],
   providers: [
     CompositionsService,
-    { provide: CompositionsRepository, useClass: SqliteCompositionsRepository },
+    repository(
+      CompositionsRepository,
+      SqliteCompositionsRepository,
+      PrismaCompositionsRepository,
+    ),
   ],
   exports: [CompositionsRepository],
 })
