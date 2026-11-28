@@ -10,7 +10,7 @@ import {
   Text,
 } from "@atomscraft/react";
 import { HIDDEN_PROPS, childNodes, findNode, isSerializableProp, walk } from "@atomcraft-studio/shared";
-import type { CompositionChild, CompositionNode, PropValue } from "@atomcraft-studio/shared";
+import type { CompositionChild, CompositionNode, PropValue, RegistryComponent } from "@atomcraft-studio/shared";
 import { ControlField } from "@/molecules/ControlField";
 import { registry } from "@/registry";
 
@@ -25,10 +25,53 @@ export interface PropsPanelProps {
   idPrefix?: string;
 }
 
+/** DOM attributes worth offering. Everything else a component forwards is noise in a builder. */
+const USEFUL_NATIVE = new Set([
+  "disabled",
+  "placeholder",
+  "type",
+  "href",
+  "target",
+  "name",
+  "value",
+  "defaultValue",
+  "checked",
+  "defaultChecked",
+  "required",
+  "readOnly",
+  "min",
+  "max",
+  "step",
+  "rows",
+  "alt",
+  "src",
+  "aria-label",
+  "title",
+]);
+
 const isTextOnly = (node: CompositionNode): boolean =>
   (node.children ?? []).every((child) => typeof child === "string");
 
-/** Controls for the props of the selected node, generated from its registry entry. */
+/** Text content makes sense when the component declares children itself or its example uses text. */
+function takesText(def: RegistryComponent, node: CompositionNode): boolean {
+  if (!def.acceptsChildren || def.childrenMode === "single" || def.allowedChildren || !isTextOnly(node)) return false;
+  const declared = def.props.some((p) => p.name === "children" && p.origin === "library");
+  const exampleHasText = (def.partOf ? [] : (def.example.children ?? [])).some((c) => typeof c === "string");
+  return declared || exampleHasText || (node.children ?? []).length > 0;
+}
+
+function treeOptions(root: CompositionNode): { node: CompositionNode; depth: number }[] {
+  const result: { node: CompositionNode; depth: number }[] = [];
+  const depths = new Map<string, number>();
+  walk(root, (current, parent) => {
+    const depth = parent ? (depths.get(parent.id) ?? 0) + 1 : 0;
+    depths.set(current.id, depth);
+    result.push({ node: current, depth });
+  });
+  return result;
+}
+
+/** Controls for the real props of the selected node, generated from its registry entry. */
 export function PropsPanel({
   root,
   selectedId,
@@ -40,15 +83,6 @@ export function PropsPanel({
 }: PropsPanelProps) {
   const node = (selectedId ? findNode(root, selectedId) : undefined) ?? root;
   const def = registry.byName.get(node.component);
-
-  const nodes: { node: CompositionNode; depth: number }[] = [];
-  const depths = new Map<string, number>();
-  walk(root, (current, parent) => {
-    const depth = parent ? (depths.get(parent.id) ?? 0) + 1 : 0;
-    depths.set(current.id, depth);
-    nodes.push({ node: current, depth });
-  });
-
   if (!def) {
     return (
       <Alert tone="warning" title="Unknown component">
@@ -57,16 +91,27 @@ export function PropsPanel({
     );
   }
 
-  const library = def.props.filter(
-    (p) => p.origin === "library" && !HIDDEN_PROPS.includes(p.name) && isSerializableProp(p),
+  const library = def.props
+    .filter((p) => p.origin === "library" && !HIDDEN_PROPS.includes(p.name) && isSerializableProp(p))
+    .sort((a, b) => Number(b.required) - Number(a.required));
+  const native = def.props.filter((p) => p.origin === "native" && USEFUL_NATIVE.has(p.name) && isSerializableProp(p));
+  const nested = childNodes(node).length;
+  const nodes = showNodePicker ? treeOptions(root) : [];
+
+  const control = (prop: (typeof library)[number]) => (
+    <ControlField
+      key={`${node.id}-${prop.name}`}
+      prop={prop}
+      value={node.props[prop.name]}
+      idPrefix={`${idPrefix}-${node.id}`}
+      onChange={(value) => onPropChange(node.id, prop.name, value)}
+    />
   );
-  const native = def.props.filter((p) => p.origin === "native" && isSerializableProp(p));
-  const elementChildren = childNodes(node).length;
 
   return (
     <div className="studio-controls" role="group" aria-label={`Props of ${node.component}`}>
-      {showNodePicker && nodes.length > 1 ? (
-        <Field label="Component to edit" description="Compound components have several parts.">
+      {nodes.length > 1 ? (
+        <Field label="Part to edit">
           <Select value={node.id} onChange={(event) => onSelect?.(event.target.value)}>
             {nodes.map(({ node: item, depth }) => (
               <option key={item.id} value={item.id}>
@@ -78,54 +123,33 @@ export function PropsPanel({
         </Field>
       ) : null}
 
-      {def.acceptsChildren && def.childrenMode === "many" ? (
-        isTextOnly(node) ? (
-          <Field label="Text content" description="The children of the component.">
-            <Input
-              value={(node.children as string[] | undefined)?.join(" ") ?? ""}
-              onChange={(event) => onChildrenChange(node.id, event.target.value ? [event.target.value] : [])}
-            />
-          </Field>
-        ) : (
-          <Text size="sm" tone="secondary">
-            Contains {elementChildren} child component{elementChildren === 1 ? "" : "s"}. Edit them from the outline or
-            the component picker.
-          </Text>
-        )
+      {takesText(def, node) ? (
+        <Field label="Text">
+          <Input
+            value={(node.children as string[] | undefined)?.join(" ") ?? ""}
+            onChange={(event) => onChildrenChange(node.id, event.target.value ? [event.target.value] : [])}
+          />
+        </Field>
       ) : null}
-
-      {library.length === 0 && native.length === 0 ? (
+      {nested > 0 ? (
         <Text size="sm" tone="secondary">
-          {def.name} has no props you can set here.
+          Contains {nested} component{nested === 1 ? "" : "s"}.
         </Text>
       ) : null}
 
-      {library.map((prop) => (
-        <ControlField
-          key={`${node.id}-${prop.name}`}
-          prop={prop}
-          value={node.props[prop.name]}
-          idPrefix={`${idPrefix}-${node.id}`}
-          onChange={(value) => onPropChange(node.id, prop.name, value)}
-        />
-      ))}
+      {library.map(control)}
+      {library.length === 0 && native.length === 0 ? (
+        <Text size="sm" tone="secondary">
+          {def.name} has no settings.
+        </Text>
+      ) : null}
 
       {native.length > 0 ? (
         <Accordion type="single" collapsible>
           <AccordionItem value="native">
-            <AccordionTrigger>Native attributes ({native.length})</AccordionTrigger>
+            <AccordionTrigger>More attributes ({native.length})</AccordionTrigger>
             <AccordionContent>
-              <div className="studio-controls">
-                {native.map((prop) => (
-                  <ControlField
-                    key={`${node.id}-${prop.name}`}
-                    prop={prop}
-                    value={node.props[prop.name]}
-                    idPrefix={`${idPrefix}-${node.id}`}
-                    onChange={(value) => onPropChange(node.id, prop.name, value)}
-                  />
-                ))}
-              </div>
+              <div className="studio-controls">{native.map(control)}</div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

@@ -22,3 +22,65 @@ React will try to recreate this component tree from scratch using the error boun
 
 14:45:05 [vite] (client) hmr update /src/styles/studio.css
 14:45:05 [vite] (client) hmr update /src/pages/StudioPage.tsx
+15:03:21 [vite] (client) hmr update /src/organisms/ExportMenu.tsx
+15:03:21 [vite] (client) hmr update /src/pages/StudioPage.tsx, /src/organisms/ExportMenu.tsx
+15:03:21 [vite] (client) Pre-transform error: Failed to load url /src/codegen/share.ts (resolved id: D:/AtomCraft-Studio/AtomCraft-Frontend/src/codegen/share.ts) in D:/AtomCraft-Studio/AtomCraft-Frontend/src/pages/StudioPage.tsx. Does the file exist?
+15:03:21 [vite] (client) Pre-transform error: Failed to load url /src/codegen/starter.ts (resolved id: D:/AtomCraft-Studio/AtomCraft-Frontend/src/codegen/starter.ts) in D:/AtomCraft-Studio/AtomCraft-Frontend/src/organisms/ExportMenu.tsx. Does the file exist?
+15:03:21 [vite] (client) [console.error] [vite] Failed to reload /src/organisms/ExportMenu.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+15:03:21 [vite] (client) Pre-transform error: Failed to load url /src/codegen/share.ts (resolved id: D:/AtomCraft-Studio/AtomCraft-Frontend/src/codegen/share.ts) in D:/AtomCraft-Studio/AtomCraft-Frontend/src/pages/StudioPage.tsx. Does the file exist?
+15:03:21 [vite] (client) [console.error] [vite] Failed to reload /src/organisms/ExportMenu.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+15:03:21 [vite] (client) [console.error] [vite] Failed to reload /src/pages/StudioPage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+15:03:36 [vite] (client) hmr update /src/organisms/ExportMenu.tsx
+15:03:48 [vite] (client) hmr update /src/pages/LandingPage.tsx, /src/pages/ComponentPage.tsx, /src/pages/StudioPage.tsx, /src/organisms/SiteFooter.tsx, /src/organisms/AiAssistant.tsx, /src/molecules/InstallLine.tsx, /src/organisms/CodePanel.tsx, /src/organisms/ExportMenu.tsx
+15:03:48 [vite] (client) page reload src/features/theme/themeSlice.ts
+15:03:48 [vite] (client) hmr update /src/App.tsx
+15:03:48 [vite] (client) Pre-transform error: Failed to load url /src/codegen/share.ts (resolved id: D:/AtomCraft-Studio/AtomCraft-Frontend/src/codegen/share.ts) in D:/AtomCraft-Studio/AtomCraft-Frontend/src/pages/StudioPage.tsx. Does the file exist?
+15:03:48 [vite] (client) [console.error] [vite] Failed to reload /src/pages/StudioPage.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+15:03:58 [vite] (client) hmr update /src/organisms/SiteHeader.tsx
+15:04:19 [vite] (client) hmr update /src/organisms/PropsPanel.tsx
+15:04:56 [vite] (client) hmr update /src/pages/ComponentPage.tsx
+15:05:11 [vite] (client) hmr update /src/pages/ExplorerPage.tsx
+15:05:11 [vite] (client) page reload src/router/index.tsx
+15:05:11 [vite] (client) hmr update /src/molecules/PageToc.tsx
+15:05:12 [vite] (client) Pre-transform error: Failed to load url /src/codegen/share.ts (resolved id: D:/AtomCraft-Studio/AtomCraft-Frontend/src/codegen/share.ts) in D:/AtomCraft-Studio/AtomCraft-Frontend/src/pages/StudioPage.tsx. Does the file exist?
+15:05:31 [vite] (client) hmr update /src/organisms/StudioToolbar.tsx
+15:05:49 [vite] (client) hmr update /src/organisms/Canvas.tsx
+15:06:10 [vite] (client) hmr update /src/organisms/PropertiesPanel.tsx
+15:06:31 [vite] (client) hmr update /src/pages/StudioPage.tsx
+15:06:45 [vite] (client) hmr update /src/organisms/Palette.tsx
+15:06:45 [vite] (client) page reload src/features/composition/compositionSlice.ts
+15:07:18 [vite] (client) [console.error] Error: React.Children.only expected to receive a single React element child.
+    at Object.only (http://localhost:5173/node_modules/.vite/deps/react-Dwr4-gPm.js?v=379baf67:499:42)
+    at Slot2 (http://localhost:5173/node_modules/.vite/deps/@atomscraft_react.js?v=379baf67:949:38)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:14133:12)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:4398:19)
+    at updateForwardRef (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:5591:16)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:6449:21)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:942:66)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9142:92)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9038:37)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=379baf67:9022:6)
+
+The above error occurred in the <ForwardRef(Slot2)> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, PreviewBoundary.
+
+15:08:30 [vite] (client) hmr update /src/styles/studio.css
+15:08:48 [vite] (client) hmr update /src/molecules/ControlField.tsx
+15:08:48 [vite] (client) hmr update /src/molecules/ThemeControls.tsx
+15:09:09 [vite] changed tsconfig file detected: D:/AtomCraft-Studio/AtomCraft-Frontend/.tmp-codegen/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+15:09:10 [vite] changed tsconfig file detected: D:/AtomCraft-Studio/AtomCraft-Frontend/.tmp-codegen/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+15:09:44 [vite] (client) hmr update /src/pages/LandingPage.tsx
+15:10:00 [vite] (client) hmr update /src/organisms/CodePanel.tsx
+15:10:06 [vite] (client) hmr update /src/App.tsx
+15:10:06 [vite] (client) page reload src/features/theme/themeSlice.ts
+15:10:07 [vite] (client) hmr update /src/organisms/Canvas.tsx
+15:10:07 [vite] (client) hmr update /src/organisms/ExportMenu.tsx
+15:10:07 [vite] (client) hmr update /src/organisms/Palette.tsx
+15:10:07 [vite] (client) hmr update /src/organisms/PropsPanel.tsx
+15:10:07 [vite] (client) hmr update /src/organisms/StudioToolbar.tsx
+15:10:07 [vite] (client) hmr update /src/pages/ComponentPage.tsx
+15:10:07 [vite] (client) hmr update /src/pages/LandingPage.tsx
+15:10:07 [vite] (client) hmr update /src/pages/StudioPage.tsx
+15:10:10 [vite] changed tsconfig file detected: D:/AtomCraft-Studio/AtomCraft-Frontend/.tmp-codegen/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+15:10:11 [vite] changed tsconfig file detected: D:/AtomCraft-Studio/AtomCraft-Frontend/.tmp-codegen/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.

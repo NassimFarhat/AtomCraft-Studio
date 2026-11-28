@@ -13,7 +13,8 @@ export interface ControlFieldProps {
 }
 
 const DEFAULT_OPTION = "__default__";
-const SEGMENTED_MAX = 5;
+/** More options than this read better as a select in a narrow inspector. */
+const SEGMENTED_MAX = 3;
 
 const JSON_KINDS = new Set(["array", "object", "json"]);
 

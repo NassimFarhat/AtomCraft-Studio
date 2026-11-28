@@ -220,6 +220,11 @@ const compositionSlice = createSlice({
     setTheme(state, action: PayloadAction<Partial<CompositionTheme>>) {
       commit(state, { ...state.present, theme: { ...state.present.theme, ...action.payload } }, "Theme changed.");
     },
+    /** Lets an untouched composition follow the Studio colour mode without an undo step. */
+    adoptMode(state, action: PayloadAction<CompositionTheme["mode"]>) {
+      if (state.present.theme.mode === action.payload) return;
+      state.present = { ...state.present, theme: { ...state.present.theme, mode: action.payload } };
+    },
     rename(state, action: PayloadAction<string>) {
       state.name = action.payload.trim().slice(0, 80) || "Untitled composition";
       state.dirty = true;

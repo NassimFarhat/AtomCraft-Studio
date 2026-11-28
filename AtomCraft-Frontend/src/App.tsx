@@ -14,9 +14,12 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 /** Guards against React StrictMode running the startup effect twice: a refresh token can be spent once. */
 let sessionRestoreStarted = false;
 
+/** The Studio's own chrome is neutral so the library components it shows stand out. */
+const STUDIO_THEME = "mono";
+
 export function App({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
-  const { mode, theme } = useAppSelector((state) => state.theme);
+  const mode = useAppSelector((state) => state.theme.mode);
 
   useEffect(() => {
     bindHttp({
@@ -31,12 +34,7 @@ export function App({ children }: { children: ReactNode }) {
   }, [dispatch]);
 
   return (
-    <AtomCraftProvider
-      mode={mode}
-      theme={theme}
-      onModeChange={(next) => dispatch(themeActions.setMode(next))}
-      onThemeChange={(next) => next && dispatch(themeActions.setTheme(next as never))}
-    >
+    <AtomCraftProvider mode={mode} theme={STUDIO_THEME} onModeChange={(next) => dispatch(themeActions.setMode(next))}>
       {children}
       <Toaster position="bottom-start" />
     </AtomCraftProvider>

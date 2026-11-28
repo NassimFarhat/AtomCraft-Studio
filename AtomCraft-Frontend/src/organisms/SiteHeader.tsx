@@ -8,83 +8,61 @@
   DropdownMenuTrigger,
   IconButton,
   IconUser,
-  Logo,
-  Select,
   ThemeSwitcher,
 } from "@atomscraft/react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { THEME_NAMES } from "@atomcraft-studio/shared";
-import { PlanBadge } from "@/atoms/PlanBadge";
+import { PLANS } from "@atomcraft-studio/shared";
 import { logout } from "@/features/auth/authSlice";
-import { themeActions } from "@/features/theme/themeSlice";
-import type { StudioThemeName } from "@/features/theme/themeSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const NAV = [
-  { to: "/explorer", label: "Explorer" },
+  { to: "/explorer", label: "Components" },
   { to: "/studio", label: "Studio" },
   { to: "/pricing", label: "Pricing" },
 ] as const;
 
-/** Site navigation, Studio theme controls and the account menu. */
+/** Site navigation, colour mode and the account menu. */
 export function SiteHeader() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector((state) => state.auth.user);
-  const studioTheme = useAppSelector((state) => state.theme.theme);
 
   return (
     <header className="studio-header">
       <div className="studio-container studio-container--wide studio-header__row">
         <NavLink to="/" className="studio-brand" aria-label="AtomCraft Studio home">
-          <Logo>AtomCraft Studio</Logo>
+          <span className="studio-brand__mark" aria-hidden="true" />
+          AtomCraft <span className="studio-muted">Studio</span>
         </NavLink>
         <nav className="studio-header__nav" id="site-navigation" aria-label="Main">
           {NAV.map((item) => (
-            <Button key={item.to} asChild variant="ghost" size="sm">
-              <NavLink to={item.to}>{item.label}</NavLink>
-            </Button>
+            <NavLink key={item.to} to={item.to} className="studio-nav-link">
+              {item.label}
+            </NavLink>
           ))}
           {user ? (
-            <Button asChild variant="ghost" size="sm">
-              <NavLink to="/projects">My projects</NavLink>
-            </Button>
+            <NavLink to="/projects" className="studio-nav-link">
+              Projects
+            </NavLink>
           ) : null}
         </nav>
         <div className="studio-header__actions">
-          <Select
-            aria-label="Studio colour theme"
-            size="sm"
-            value={studioTheme}
-            onChange={(event) => dispatch(themeActions.setTheme(event.target.value as StudioThemeName))}
-          >
-            {THEME_NAMES.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </Select>
           <ThemeSwitcher compact size="sm" />
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger>
-                <IconButton label={`Account menu for ${user.displayName}`} variant="soft" size="sm">
+                <IconButton label={`Account menu for ${user.displayName}`} variant="ghost" size="sm">
                   <IconUser />
                 </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
+                <DropdownMenuLabel>
+                  {user.displayName} · {PLANS[user.plan].name}
+                </DropdownMenuLabel>
                 <DropdownMenuItem onSelect={() => navigate("/projects")}>My projects</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => navigate("/pricing")}>
-                  Plan: {user.plan === "pro" ? "Pro" : "Free"}
-                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate("/pricing")}>Plan and usage</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  tone="danger"
-                  onSelect={() => {
-                    void dispatch(logout()).then(() => navigate("/"));
-                  }}
-                >
+                <DropdownMenuItem tone="danger" onSelect={() => void dispatch(logout()).then(() => navigate("/"))}>
                   Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -95,11 +73,10 @@ export function SiteHeader() {
                 <NavLink to="/login">Sign in</NavLink>
               </Button>
               <Button asChild size="sm">
-                <NavLink to="/register">Create account</NavLink>
+                <NavLink to="/register">Get started</NavLink>
               </Button>
             </>
           )}
-          {user ? <PlanBadge plan={user.plan} /> : null}
         </div>
       </div>
     </header>

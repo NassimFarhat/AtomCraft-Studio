@@ -321,14 +321,14 @@ class Parser {
 
 /* ------------------------------------------------------------ AST -> tree */
 
-function toNode(element: ElementAst, nextId: () => string, registry: Registry): CompositionNode {
+function toNode(element: ElementAst, nextId: () => string): CompositionNode {
   const props: Record<string, PropValue> = {};
   for (const { name, value } of element.attributes) {
     if (value === FUNCTION) continue;
     props[name] = value;
   }
   const children: CompositionChild[] = element.children.map((child) =>
-    typeof child === "string" ? child : toNode(child, nextId, registry),
+    typeof child === "string" ? child : toNode(child, nextId),
   );
   const node: CompositionNode = { id: nextId(), component: element.tag, props };
   if (children.length) node.children = children;
@@ -371,7 +371,7 @@ export function parseCode(source: string, registry: Registry, previous?: Composi
       rootElement = elements[0] as ElementAst;
     }
     const nextId = createIdFactory();
-    const root = reuseIds(previous?.root, toNode(rootElement, nextId, registry));
+    const root = reuseIds(previous?.root, toNode(rootElement, nextId));
     const composition: Composition = {
       schema: COMPOSITION_SCHEMA,
       package: registry.package,

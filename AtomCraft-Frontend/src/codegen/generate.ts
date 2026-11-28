@@ -21,7 +21,7 @@ export interface GenerateOptions {
   language?: CodeLanguage;
   /** Name of the exported component. */
   componentName?: string;
-  /** Include the `import "@atomscraft/css"` line. Starter projects import it in `main` instead. */
+  /** Include the `import "@atomscraft/css"` line. Leave it out when the app already imports the stylesheet once. */
   includeCssImport?: boolean;
   /** Include the AtomCraftProvider that carries the theme attributes. Default true. */
   includeProvider?: boolean;

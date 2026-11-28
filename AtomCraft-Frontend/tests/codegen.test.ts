@@ -13,8 +13,6 @@ import {
 import type { Composition, CompositionChild, CompositionNode } from "@atomcraft-studio/shared";
 import { generateCode, INSTALL_COMMAND } from "@/codegen/generate";
 import { parseCode } from "@/codegen/parse";
-import { decodeComposition, encodeComposition } from "@/codegen/share";
-import { buildStarterFiles } from "@/codegen/starter";
 
 const registry = getRegistry();
 
@@ -118,27 +116,6 @@ describe("parseCode round trip", () => {
     expect(unknown.ok).toBe(false);
     expect(parseCode("", registry).ok).toBe(false);
     expect(parseCode("const x = <div onClick={window.alert('x')} />", registry).ok).toBe(false);
-  });
-});
-
-describe("share links and starter", () => {
-  it("round-trips a composition through the encoded link", () => {
-    expect(decodeComposition(encodeComposition(sample))).toEqual(sample);
-    expect(decodeComposition("not-a-composition")).toBeUndefined();
-  });
-
-  it("builds a runnable starter with the correct dependencies and imports", () => {
-    const files = buildStarterFiles(sample, registry, "tsx");
-    const pkg = JSON.parse(files["package.json"] as string) as { dependencies: Record<string, string> };
-    expect(Object.keys(pkg.dependencies).sort()).toEqual([
-      "@atomscraft/css",
-      "@atomscraft/react",
-      "react",
-      "react-dom",
-    ]);
-    expect(files["src/main.tsx"]).toContain('import "@atomscraft/css";');
-    expect(files["src/Composition.tsx"]).toContain('from "@atomscraft/react"');
-    expect(Object.keys(buildStarterFiles(sample, registry, "jsx"))).toContain("src/main.jsx");
   });
 });
 

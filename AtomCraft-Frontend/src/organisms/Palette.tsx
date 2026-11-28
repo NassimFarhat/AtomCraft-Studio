@@ -1,114 +1,95 @@
 ﻿import { useMemo, useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  EmptyState,
-  Field,
-  IconButton,
-  IconPlus,
-  SearchField,
-  Text,
-} from "@atomscraft/react";
-import { SectionHeading } from "@/molecules/SectionHeading";
-import { LEVEL_LABELS, LEVEL_ORDER, paletteComponents } from "@/registry";
+import { EmptyState, Field, SearchField, Text } from "@atomscraft/react";
+import { pathTo } from "@atomcraft-studio/shared";
+import type { RegistryComponent } from "@atomcraft-studio/shared";
 import { compositionActions } from "@/features/composition/compositionSlice";
 import { useRovingTabindex } from "@/hooks/useRovingTabindex";
-import { useAppDispatch } from "@/store/hooks";
+import { paletteComponents, registry } from "@/registry";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 export const DRAG_TYPE = "application/x-atomcraft-component";
 
+/** Compound parts that fit the current selection, e.g. TabsTrigger when a Tabs is selected. */
+function useContextParts(): RegistryComponent[] {
+  const root = useAppSelector((state) => state.composition.present.root);
+  const selectedId = useAppSelector((state) => state.composition.selectedId);
+  return useMemo(() => {
+    if (!selectedId) return [];
+    const names = new Set<string>();
+    for (const node of pathTo(root, selectedId)) {
+      const def = registry.byName.get(node.component);
+      const family = def?.partOf ? registry.byName.get(def.partOf) : def;
+      family?.parts?.forEach((part) => names.add(part));
+    }
+    return [...names].map((name) => registry.byName.get(name)).filter((def): def is RegistryComponent => Boolean(def));
+  }, [root, selectedId]);
+}
+
 /**
- * Components from the registry, grouped by Atomic level. Each can be dragged onto
- * the canvas or added with its button (or Enter), so dragging is never required.
+ * The component library, by category. Click (or Enter) adds a component next to or into
+ * the selection; dragging onto the canvas is the pointer alternative.
  */
 export function Palette() {
   const dispatch = useAppDispatch();
   const [query, setQuery] = useState("");
-  const all = useMemo(() => paletteComponents(), []);
-  const filtered = useMemo(() => {
+  const parts = useContextParts();
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? all.filter((c) => `${c.name} ${c.category}`.toLowerCase().includes(q)) : all;
-  }, [all, query]);
-  const roving = useRovingTabindex({ count: filtered.length });
-  const groups = LEVEL_ORDER.map((level) => ({ level, items: filtered.filter((c) => c.level === level) })).filter(
-    (g) => g.items.length > 0,
-  );
+    const byCategory = new Map<string, RegistryComponent[]>();
+    for (const c of paletteComponents()) {
+      if (c.partOf || (q && !`${c.name} ${c.category}`.toLowerCase().includes(q))) continue;
+      byCategory.set(c.category, [...(byCategory.get(c.category) ?? []), c]);
+    }
+    return [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b));
+  }, [query]);
+  const sections: [string, RegistryComponent[]][] = parts.length
+    ? [["Parts for the selection", parts], ...groups]
+    : groups;
+  const count = sections.reduce((total, [, list]) => total + list.length, 0);
+  const roving = useRovingTabindex({ count });
   let index = 0;
 
   return (
-    <section id="studio-palette" className="studio-panel" aria-labelledby="studio-palette-heading">
-      <SectionHeading sectionId="studio-palette" name="the component palette" level={2} size={5}>
-        Components
-      </SectionHeading>
+    <div className="studio-panel">
       <Field label="Search components">
-        <SearchField value={query} onValueChange={setQuery} />
+        <SearchField value={query} onValueChange={setQuery} size="sm" />
       </Field>
-      <Text size="xs" tone="secondary">
-        Drag onto the canvas, or press Enter or the add button.
-      </Text>
       <div className="studio-palette" onKeyDown={roving.onKeyDown}>
-        {filtered.length === 0 ? (
-          <EmptyState title="No match" description="Try another name." />
-        ) : (
-          <Accordion
-            type="multiple"
-            defaultValue={query ? groups.map((g) => g.level) : ["atom", "layout"]}
-            key={query ? "searching" : "browsing"}
-          >
-            {groups.map(({ level, items }) => (
-              <AccordionItem key={level} value={level}>
-                <AccordionTrigger>
-                  {LEVEL_LABELS[level]} ({items.length})
-                </AccordionTrigger>
-                <AccordionContent>
-                  <ul className="studio-palette-list" aria-label={`${LEVEL_LABELS[level]} components`}>
-                    {items.map((component) => {
-                      const props = roving.itemProps(index++);
-                      return (
-                        <li
-                          key={component.name}
-                          className="studio-palette-item"
-                          draggable
-                          onDragStart={(event) => {
-                            event.dataTransfer.setData(DRAG_TYPE, component.name);
-                            event.dataTransfer.effectAllowed = "copy";
-                          }}
-                        >
-                          <button
-                            type="button"
-                            {...props}
-                            className="studio-palette-item__name"
-                            aria-label={`Add ${component.name}`}
-                            onClick={() => dispatch(compositionActions.addComponent({ component: component.name }))}
-                          >
-                            {component.name}
-                          </button>
-                          {component.partOf ? (
-                            <Text size="xs" tone="secondary">
-                              in {component.partOf}
-                            </Text>
-                          ) : null}
-                          <IconButton
-                            label={`Add ${component.name}`}
-                            size="xs"
-                            variant="ghost"
-                            tabIndex={-1}
-                            onClick={() => dispatch(compositionActions.addComponent({ component: component.name }))}
-                          >
-                            <IconPlus />
-                          </IconButton>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        )}
+        {count === 0 ? <EmptyState title="No match" description="Try another name." /> : null}
+        {sections.map(([title, list]) => (
+          <div key={title}>
+            <Text size="xs" weight="semibold" tone="secondary" className="studio-palette__title">
+              {title}
+            </Text>
+            <ul className="studio-palette-list" aria-label={`${title} components`}>
+              {list.map((component) => (
+                <li
+                  key={component.name}
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData(DRAG_TYPE, component.name);
+                    event.dataTransfer.effectAllowed = "copy";
+                  }}
+                >
+                  <button
+                    type="button"
+                    {...roving.itemProps(index++)}
+                    className="studio-palette-item"
+                    title={component.summary}
+                    aria-label={`Add ${component.name}`}
+                    onClick={() => dispatch(compositionActions.addComponent({ component: component.name }))}
+                  >
+                    {component.name}
+                    <span aria-hidden="true" className="studio-palette-item__add">
+                      +
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }

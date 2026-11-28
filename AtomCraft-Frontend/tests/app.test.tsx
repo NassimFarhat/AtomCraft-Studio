@@ -48,7 +48,7 @@ describe("composition reducer", () => {
     expect(present.root.children).toHaveLength(2); // a leaf is never nested into another leaf: siblings
     expect(validateComposition(present, registry).ok).toBe(true);
     dispatch(compositionActions.moveSelected({ direction: "up" }));
-    expect((store.getState().composition.present.root.children?.[0] as { component: string }).component).toBe("Text");
+    expect(store.getState().composition.present.root.children?.[0]).toMatchObject({ component: "Text" });
     dispatch(compositionActions.undo());
     dispatch(compositionActions.undo());
     expect(store.getState().composition.present.root.children).toHaveLength(1);
@@ -98,21 +98,23 @@ describe("routing", () => {
 describe("playground", () => {
   it("keeps preview and code in sync when a prop changes, and focuses deep links", async () => {
     const user = userEvent.setup();
-    renderAt("/components/Button#playground-code");
+    renderAt("/components/Button#component-props-table");
+    await waitFor(() => expect(document.activeElement?.id).toBe("component-props-table-heading"));
+    await user.selectOptions(await screen.findByRole("combobox", { name: "variant" }), "soft");
+    await user.click(screen.getByRole("tab", { name: "Code" }));
     const code = (await screen.findByLabelText(/generated typescript code/i)) as HTMLTextAreaElement;
-    expect(code.value).toContain('variant="solid"');
-    await waitFor(() => expect(document.activeElement?.id).toBe("playground-code-heading"));
-    await user.click(screen.getByRole("radio", { name: "soft" }));
-    await waitFor(() => expect(code.value).toContain('variant="soft"'));
+    expect(code.value).toContain('variant="soft"');
   });
 
   it("shows an inline error for unparsable code and keeps the preview", async () => {
     const user = userEvent.setup();
     renderAt("/components/Button");
+    await user.click(await screen.findByRole("tab", { name: "Code" }));
     const code = (await screen.findByLabelText(/generated typescript code/i)) as HTMLTextAreaElement;
     await user.clear(code);
     await user.type(code, "<<<");
     expect(await screen.findByText(/cannot be read yet/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Preview" }));
     expect(screen.getByRole("region", { name: /live preview of button/i })).toBeInTheDocument();
   });
 
@@ -121,7 +123,6 @@ describe("playground", () => {
     expect(await screen.findByText(/no component called/i)).toBeInTheDocument();
   });
 });
-
 describe("accessibility (axe)", () => {
   it.each(["/", "/explorer", "/components/Button", "/studio", "/pricing", "/login", "/register", "/nope"])(
     "%s has no axe violations",

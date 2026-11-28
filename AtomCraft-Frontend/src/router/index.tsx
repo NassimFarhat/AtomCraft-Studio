@@ -1,5 +1,6 @@
-import { createBrowserRouter } from "react-router-dom";
+﻿import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "@/templates/AppLayout";
+import { DocsLayout } from "@/templates/DocsLayout";
 import { ComponentPage } from "@/pages/ComponentPage";
 import { ExplorerPage } from "@/pages/ExplorerPage";
 import { LandingPage } from "@/pages/LandingPage";
@@ -21,8 +22,13 @@ export const routes = [
     element: <AppLayout />,
     children: [
       { index: true, element: <LandingPage /> },
-      { path: "explorer", element: <ExplorerPage /> },
-      { path: "components/:name", element: <ComponentPage /> },
+      {
+        element: <DocsLayout />,
+        children: [
+          { path: "explorer", element: <ExplorerPage /> },
+          { path: "components/:name", element: <ComponentPage /> },
+        ],
+      },
       { path: "studio", element: <StudioPage /> },
       { path: "pricing", element: <PricingPage /> },
       { path: "login", element: <LoginPage /> },

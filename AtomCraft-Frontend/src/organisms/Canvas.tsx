@@ -1,18 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import type { DragEvent, MouseEvent } from "react";
-import { Alert, Switch, Text } from "@atomscraft/react";
+import {
+  Alert,
+  ButtonGroup,
+  EmptyState,
+  IconArrowDown,
+  IconArrowUp,
+  IconButton,
+  IconChevronLeft,
+  IconChevronRight,
+  IconCopy,
+  IconTrash,
+  Switch,
+  Text,
+  VisuallyHidden,
+} from "@atomscraft/react";
+import { findNode } from "@atomcraft-studio/shared";
 import { compositionActions } from "@/features/composition/compositionSlice";
 import { useStudioShortcuts } from "@/hooks/useStudioShortcuts";
 import { CompositionRenderer } from "@/molecules/CompositionRenderer";
-import { SectionHeading } from "@/molecules/SectionHeading";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { DRAG_TYPE } from "./Palette";
 
+type Move = "up" | "down" | "in" | "out";
+
 /**
- * The canvas renders the composition with the real components. In edit mode a click
- * selects the component under the pointer (and does not trigger it); switch to
- * interact mode to use the components as a visitor would. Arrow keys also move the
- * selection, so the canvas is operable without a pointer.
+ * Renders the composition with the real library components. In edit mode a click selects
+ * the component under the pointer instead of triggering it; interact mode uses them for real.
+ * The selection bar holds the actions for the selected component.
  */
 export function Canvas() {
   const dispatch = useAppDispatch();
@@ -24,8 +39,10 @@ export function Canvas() {
   const [dropping, setDropping] = useState(false);
   const [renderError, setRenderError] = useState<string | null>(null);
   const empty = !composition.root.children?.length;
+  const selected =
+    selectedId && selectedId !== composition.root.id ? findNode(composition.root, selectedId) : undefined;
 
-  // Mark the selected node's element so CSS can outline it. Cleared and re-applied on every change.
+  // Outline the selected node's element; cleared and re-applied after every render.
   useEffect(() => {
     const host = surface.current;
     if (!host) return;
@@ -42,7 +59,6 @@ export function Canvas() {
     event.preventDefault();
     event.stopPropagation();
     dispatch(compositionActions.select(nodeIdAt(event.target)));
-    surface.current?.parentElement?.focus({ preventScroll: true });
   };
 
   const onDrop = (event: DragEvent) => {
@@ -54,45 +70,88 @@ export function Canvas() {
     dispatch(compositionActions.addComponent({ component: name, ...(parentId ? { parentId } : {}) }));
   };
 
+  const move = (direction: Move) => dispatch(compositionActions.moveSelected({ direction }));
+
   return (
-    <section id="studio-canvas" className="studio-canvas-wrap" aria-labelledby="studio-canvas-heading">
-      <div className="studio-panel__header">
-        <SectionHeading sectionId="studio-canvas" name="the canvas" level={2} size={5}>
+    <section id="studio-canvas" className="studio-canvas-area" aria-labelledby="studio-canvas-heading">
+      <VisuallyHidden>
+        <h2 id="studio-canvas-heading" tabIndex={-1} data-section-heading="">
           Canvas
-        </SectionHeading>
-        <Switch
-          checked={interact}
-          onCheckedChange={setInteract}
-          aria-label="Interact with components instead of selecting them"
-        />
-        <Text size="sm">{interact ? "Interact mode" : "Edit mode"}</Text>
+        </h2>
+      </VisuallyHidden>
+      <div className="studio-selectionbar">
+        {selected ? (
+          <>
+            <Text size="sm" weight="semibold">
+              {selected.component}
+            </Text>
+            <ButtonGroup aria-label={`Actions for ${selected.component}`}>
+              <IconButton label="Move up" size="xs" variant="ghost" onClick={() => move("up")}>
+                <IconArrowUp />
+              </IconButton>
+              <IconButton label="Move down" size="xs" variant="ghost" onClick={() => move("down")}>
+                <IconArrowDown />
+              </IconButton>
+              <IconButton label="Move out of its parent" size="xs" variant="ghost" onClick={() => move("out")}>
+                <IconChevronLeft />
+              </IconButton>
+              <IconButton label="Move into the previous sibling" size="xs" variant="ghost" onClick={() => move("in")}>
+                <IconChevronRight />
+              </IconButton>
+              <IconButton
+                label="Duplicate"
+                size="xs"
+                variant="ghost"
+                onClick={() => dispatch(compositionActions.duplicateSelected(undefined))}
+              >
+                <IconCopy />
+              </IconButton>
+              <IconButton
+                label="Remove"
+                size="xs"
+                variant="ghost"
+                tone="danger"
+                onClick={() => dispatch(compositionActions.removeSelected(undefined))}
+              >
+                <IconTrash />
+              </IconButton>
+            </ButtonGroup>
+          </>
+        ) : (
+          <Text size="sm" tone="secondary">
+            Click a component to select it.
+          </Text>
+        )}
+        <label className="studio-toolbar-row studio-toolbar-row__spacer">
+          <Switch checked={interact} onCheckedChange={setInteract} size="sm" />
+          <Text size="sm">Interact</Text>
+        </label>
       </div>
       <div
         className={`studio-stage studio-stage--canvas studio-canvas${dropping ? " studio-canvas--drop" : ""}`}
         tabIndex={0}
         role="group"
-        aria-label="Composition canvas. Arrow keys select components, Delete removes the selection."
+        aria-label="Canvas. Arrow keys select components, Delete removes the selection."
         onKeyDown={onShortcut}
         onDragOver={(event) => {
-          if (event.dataTransfer.types.includes(DRAG_TYPE)) {
-            event.preventDefault();
-            event.dataTransfer.dropEffect = "copy";
-            setDropping(true);
-          }
+          if (!event.dataTransfer.types.includes(DRAG_TYPE)) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "copy";
+          setDropping(true);
         }}
         onDragLeave={() => setDropping(false)}
         onDrop={onDrop}
       >
+        {empty ? (
+          <EmptyState
+            title="Start composing"
+            description="Pick a component on the left, drag it here, or describe a layout to the AI assistant."
+          />
+        ) : null}
         <div ref={surface} onClickCapture={onClickCapture}>
           <CompositionRenderer composition={composition} markNodes onError={(error) => setRenderError(error.message)} />
         </div>
       </div>
-      {empty ? (
-        <Alert tone="info" title="The canvas is empty">
-          Drag a component from the palette, or use “Add component” in the toolbar. The root is a Stack that holds
-          everything.
-        </Alert>
-      ) : null}
       {renderError ? (
         <Alert tone="warning" title="A component could not render" role="alert">
           {renderError}

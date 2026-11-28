@@ -32,7 +32,7 @@ import { InstallLine } from "@/molecules/InstallLine";
 const SKIP = [
   { id: "hero", label: "Skip to introduction" },
   { id: "catalogue", label: "Skip to the full catalogue" },
-  { id: "features", label: "Skip to features" },
+  { id: "features", label: "Skip to how it works" },
 ];
 
 const HERO_DEMO: Composition = {
@@ -74,22 +74,21 @@ const HERO_DEMO: Composition = {
   },
 };
 
-const FEATURES = [
+const STEPS = [
   {
-    title: "Tune real props",
-    body: "Controls are generated from the package's own type declarations, so every switch, select and field is a real prop.",
+    title: "1. Pick a component",
+    body: "Browse every component of the published package, with a live preview of each.",
   },
   {
-    title: "Compose by drag and drop",
-    body: "Build screens on a canvas with undo, redo, nesting and a keyboard path for everything the mouse can do.",
+    title: "2. Set its real props",
+    body: "Controls come from the package's own type declarations: every option is a real prop.",
   },
-  { title: "Ask Gemini", body: "Describe a layout and get a validated composition you can edit, preview and export." },
   {
-    title: "Export code that runs",
-    body: "React with TypeScript or JavaScript, a composition file, a share link or a runnable Vite starter.",
+    title: "3. Compose a screen",
+    body: "Add components to the canvas, nest and reorder them, or let Gemini draft a layout.",
   },
+  { title: "4. Export", body: "Copy React (TSX or JSX) that imports @atomscraft/react, or save the composition JSON." },
 ];
-
 export function LandingPage() {
   usePageTitle("Explore, compose and export AtomCraft");
   useHashFocus();
@@ -165,10 +164,10 @@ export function LandingPage() {
       <section id="features" className="studio-section" aria-labelledby="features-heading">
         <div className="studio-container studio-container--wide">
           <SectionHeading sectionId="features" name="features" level={2} size={3}>
-            What you can do here
+            How it works
           </SectionHeading>
           <div className="studio-level-grid">
-            {FEATURES.map((feature) => (
+            {STEPS.map((feature) => (
               <Card key={feature.title} variant="outline">
                 <CardHeader>
                   <CardTitle>{feature.title}</CardTitle>

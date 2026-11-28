@@ -11,10 +11,11 @@ Branch `feat/studio`. See `CLAUDE.md` for permanent rules and `.claude/skills/` 
 
 ## Completed
 1. Shared package, registry generation, validator, 23 tests.
-2. Frontend: explorer, playground (preview, props, code both ways, theme), composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts, drag and drop), export menu (TSX, JSX, JSON, import, starter ZIP, share link, install line), pricing and mock upgrade, auth, projects, AI popup, upsell dialog, deep links with focus, skip links and in-page TOC.
+2. Frontend: explorer, playground (preview, props, code both ways, theme), composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts, drag and drop), export menu (TSX, JSX, JSON, import, install line), pricing and mock upgrade, auth, projects, AI popup, upsell dialog, deep links with focus, skip links and in-page TOC.
 3. Backend: argon2id passwords, JWT access token plus rotating refresh cookie (race grace), global guard, ownership-scoped repositories, plan limits, atomic daily AI quota with refund on failure, Gemini compose with structured output, one retry with validation feedback, sanitizer, throttling, uniform error shape, request logging without bodies.
 4. PostgreSQL via Prisma: schema and initial migration in `prisma/`. The same 18 e2e tests pass on both SQLite and PostgreSQL 17 (Docker).
 5. WireMock mappings, deployment and auth docs, `.env.example` files, `vercel.json`.
+6. UX redesign (audit of the whole frontend): docs-style component pages (sidebar of every component by category, Preview/Code tabs, installation, variants, props); Studio workspace with a Components/Layers sidebar, a canvas with a contextual selection bar, a contextual inspector (page theme and root layout when nothing is selected) and a code dock that opens on demand; neutral Studio chrome (`mono` theme) so library components stand out; props panel shows only real, useful props (curated DOM attributes under "More attributes", text only where it means something); export reduced to React (TSX/JSX) and composition JSON (ZIP starter, share link, `jszip` and `lz-string` removed); header simplified; committed log file removed from git.
 
 ## Commands run (all passing at the last commit)
 - Shared: `npm run build`, `npx vitest run` (23 tests).
