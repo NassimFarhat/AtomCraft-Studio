@@ -18,7 +18,10 @@ const SKIP = [
 
 /** Overview of the whole package: search, filter and live previews, level by level. */
 export function ExplorerPage() {
-  usePageTitle("Components");
+  usePageTitle(
+    "Components",
+    "Browse every AtomCraft component with live, type-accurate props and copy-ready TSX or JSX.",
+  );
   useHashFocus();
   const [filter, setFilter] = useState<CatalogueFilter>({ query: "", level: "all", category: "all" });
   const all = useMemo(() => catalogueComponents(), []);

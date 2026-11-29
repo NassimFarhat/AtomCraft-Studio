@@ -38,7 +38,10 @@ function option<T extends string>(value: string | null, values: readonly T[], fa
 
 /** Live explorer for every public AtomCraft theme axis, with a shareable URL and paste-ready provider code. */
 export function ThemeLabPage() {
-  usePageTitle("Theme Lab");
+  usePageTitle(
+    "Theme Lab",
+    "Explore light and dark, ten colour themes, density, shape and contrast, applied live across every component.",
+  );
   const { preferences: globalTheme, setPreferences } = useStudioTheme();
   const resolvedMode = useStudioMode();
   const [search, setSearch] = useSearchParams();

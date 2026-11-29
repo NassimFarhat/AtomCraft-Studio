@@ -2,15 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AtomCraft Studio — Compose interfaces with real components</title>
+    <meta
+      name="description"
+      content="Explore every AtomCraft component, tune real props, compose interfaces and export working code. Light and dark, ten themes, density, shape and contrast — applied live."
+    />
+    <link rel="canonical" href="https://atom-craft.tech/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="AtomCraft" />
+    <meta name="keywords" content="AtomCraft, React components, component library, UI playground, design tokens, theme builder, TSX export, open source" />
+    <meta name="theme-color" content="#8b5cf6" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AtomCraft Studio" />
+    <meta property="og:title" content="AtomCraft Studio — Compose interfaces with real components" />
+    <meta
+      property="og:description"
+      content="Explore every AtomCraft component, tune real props, compose interfaces and export working code."
+    />
+    <meta property="og:url" content="https://atom-craft.tech/" />
+    <meta property="og:image" content="https://atom-craft.tech/favicon.svg" />
+    <meta property="og:image:alt" content="AtomCraft logo" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AtomCraft Studio — Compose interfaces with real components" />
+    <meta
+      name="twitter:description"
+      content="Explore every AtomCraft component, tune real props, compose interfaces and export working code."
+    />
+    <meta name="twitter:image" content="https://atom-craft.tech/favicon.svg" />
+
+    <!-- Icons & manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Explore every AtomCraft component, tune real props, compose interfaces and export working code."
-    />
-    <title>AtomCraft Studio</title>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://atom-craft.tech/#website",
+            "url": "https://atom-craft.tech/",
+            "name": "AtomCraft Studio",
+            "description": "Explore, tune and compose interfaces with AtomCraft components.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://atom-craft.tech/#app",
+            "name": "AtomCraft Studio",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://atom-craft.tech/",
+            "description": "A live playground for the AtomCraft React component library with real props, theming and code export.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "sameAs": ["https://github.com/NassimFarhat/AtomCraft-UI"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

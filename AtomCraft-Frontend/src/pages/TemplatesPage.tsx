@@ -22,7 +22,10 @@ const SKIP = [
 
 /** Curated, validated compositions made exclusively from published AtomCraft components. */
 export function TemplatesPage() {
-  usePageTitle("Templates");
+  usePageTitle(
+    "Templates",
+    "Start from a ready-made AtomCraft template — dashboards, settings and more — then make it yours.",
+  );
   const dispatch = useAppDispatch();
   const { preferences: globalTheme, setPreferences } = useStudioTheme();
   const navigate = useNavigate();

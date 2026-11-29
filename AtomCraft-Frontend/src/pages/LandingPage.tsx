@@ -73,7 +73,10 @@ function ComponentMarquee({ names }: { names: string[] }) {
 }
 
 export function LandingPage() {
-  usePageTitle("Compose interfaces with AtomCraft");
+  usePageTitle(
+    "Compose interfaces with AtomCraft",
+    "Build interfaces from real AtomCraft React components with live props, theming and code export — no guessing, no placeholder APIs.",
+  );
   useHashFocus();
   useReveal();
   const components = catalogueComponents();

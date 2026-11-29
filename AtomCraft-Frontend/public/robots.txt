@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /login
+Disallow: /register
+Disallow: /projects
+Disallow: /studio/p/
+
+Sitemap: https://atom-craft.tech/sitemap.xml

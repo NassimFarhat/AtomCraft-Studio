@@ -58,7 +58,10 @@ export function ComponentPage() {
   const studioMode = useStudioMode();
   const ready = state.componentName === name;
 
-  usePageTitle(def ? def.name : "Component not found");
+  usePageTitle(
+    def ? def.name : "Component not found",
+    def ? `${def.name} — ${def.summary} Tune real props and export working code.` : undefined,
+  );
   useHashFocus(ready);
 
   useEffect(() => {

@@ -98,7 +98,10 @@ function useSavedProject(id: string | undefined): LoadState {
 
 /** The Composition Studio: library and layers on the left, canvas in the middle, inspector on the right. */
 export function StudioPage() {
-  usePageTitle("Studio");
+  usePageTitle(
+    "Studio",
+    "Compose interfaces visually with AtomCraft: drag in components, tune props and export clean TSX or JSON.",
+  );
   useHashFocus();
   const { id } = useParams();
   const navigate = useNavigate();

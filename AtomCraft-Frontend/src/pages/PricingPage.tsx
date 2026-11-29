@@ -54,7 +54,10 @@ const FAQ = [
 
 /** Plans are loaded from the API (so the limits stay in one place) and fall back to the shared defaults. */
 export function PricingPage() {
-  usePageTitle("Pricing");
+  usePageTitle(
+    "Pricing",
+    "Simple, transparent pricing for AtomCraft Studio. Start free and scale as your team grows.",
+  );
   useHashFocus();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
