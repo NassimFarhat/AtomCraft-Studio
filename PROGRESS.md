@@ -46,6 +46,11 @@ Updated 2026-11-29. This tracks the Studio audit and implementation pass on the
   unnecessary copy-link controls.
 - Added reusable template preview cards and responsive Studio styles using the
   existing semantic AtomCraft tokens and `studio-*` layout classes.
+- Refined the Templates theme preview panel into a contained, responsive
+  control surface: the five existing AtomCraft controls now form a compact
+  two-column layout on medium screens and a single desktop row, removing the
+  stretched full-width form while preserving the shared `SelectMenu` and
+  `SegmentedControl` behavior.
 - Made Theme Lab state site-wide and persistent: the root `AtomCraftProvider`,
   Templates controls, previews, navigation, dialogs, and other shell surfaces
   now read the same Redux-persisted mode, colour, density, shape, and contrast

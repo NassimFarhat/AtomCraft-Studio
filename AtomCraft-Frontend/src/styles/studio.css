@@ -717,6 +717,45 @@ body {
   inline-size: min(100%, 18rem);
 }
 
+.studio-template-theme {
+  display: grid;
+  gap: var(--ac-space-5);
+  padding: var(--ac-space-6);
+  border: var(--ac-border-width-1) solid var(--ac-color-border-subtle);
+  border-radius: var(--ac-radius-card);
+  background: var(--ac-color-bg-surface);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.studio-template-theme > :first-child {
+  display: grid;
+  gap: var(--ac-space-1);
+  max-inline-size: 48rem;
+}
+
+.studio-template-theme > .studio-controls {
+  display: grid;
+  gap: var(--ac-space-4);
+  min-inline-size: 0;
+}
+
+.studio-template-theme .ac-field {
+  min-inline-size: 0;
+}
+
+@media (min-width: 48rem) {
+  .studio-template-theme > .studio-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .studio-template-theme > .studio-controls {
+    grid-template-columns: minmax(11rem, 1.1fr) repeat(4, minmax(9rem, 1fr));
+    align-items: end;
+  }
+}
+
 .studio-template-grid {
   display: grid;
   gap: var(--ac-space-5);
