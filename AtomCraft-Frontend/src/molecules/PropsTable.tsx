@@ -24,7 +24,7 @@ const kindLabel = (kind: string): string => (kind === "node" ? "text / node" : k
 export function PropsTable({ component, includeNative = false }: PropsTableProps) {
   const props = component.props.filter((p) => p.name !== "children" && (includeNative || p.origin === "library"));
   return (
-    <div className="studio-props-table">
+    <div className="studio-props-table" role="region" tabIndex={0} aria-label={`Properties for ${component.name}`}>
       <Table density="compact">
         <TableCaption hidden>{`Props of ${component.name}`}</TableCaption>
         <TableHeader>

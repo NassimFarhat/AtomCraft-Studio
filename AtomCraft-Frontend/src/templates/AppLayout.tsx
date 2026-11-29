@@ -1,4 +1,5 @@
-import { SkipLink } from "@atomscraft/react";
+import { Suspense } from "react";
+import { SkipLink, Spinner } from "@atomscraft/react";
 import { Outlet } from "react-router-dom";
 import { AiAssistant } from "@/organisms/AiAssistant";
 import { GlobalSearch } from "@/organisms/GlobalSearch";
@@ -17,7 +18,15 @@ export function AppLayout() {
       </nav>
       <SiteHeader />
       <main id="main-content" className="studio-main" tabIndex={-1}>
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="studio-route-loading">
+              <Spinner size="lg" />
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <SiteFooter />
       <LiveRegion />

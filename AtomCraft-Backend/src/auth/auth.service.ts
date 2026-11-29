@@ -123,7 +123,15 @@ export class AuthService {
         code: 'NO_SESSION',
         message: 'No session.',
       });
-    await this.refreshTokens.revoke(record.id, now.toISOString());
+    const rotated = await this.refreshTokens.revoke(
+      record.id,
+      now.toISOString(),
+    );
+    if (!rotated)
+      throw new UnauthorizedException({
+        code: 'SESSION_RACE',
+        message: 'Session was just refreshed.',
+      });
     return this.issue(toAuthUser(user));
   }
 

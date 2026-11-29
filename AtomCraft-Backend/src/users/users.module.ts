@@ -2,7 +2,9 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
+  Inject,
   Module,
   NotFoundException,
   Patch,
@@ -10,6 +12,8 @@ import {
 import { z } from 'zod';
 import { PLAN_IDS } from '@atomcraft-studio/shared';
 import type { PlanId } from '@atomcraft-studio/shared';
+import { APP_CONFIG, ConfigModule } from '../config/config.module.js';
+import type { AppConfig } from '../config/app-config.js';
 import { CurrentUser } from '../common/public.decorator.js';
 import type { AuthUser } from '../common/public.decorator.js';
 import { DatabaseModule, repository } from '../database/database.module.js';
@@ -26,6 +30,7 @@ export class UsersController {
   constructor(
     private readonly users: UsersService,
     private readonly usage: UsageService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   @Get('me')
@@ -42,6 +47,11 @@ export class UsersController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: planSchema }) body: z.infer<typeof planSchema>,
   ) {
+    if (this.config.NODE_ENV === 'production')
+      throw new ForbiddenException({
+        code: 'DEMO_PLAN_SWITCH_DISABLED',
+        message: 'Plan changes require a verified billing subscription.',
+      });
     const updated = await this.users.changePlan(user.id, body.plan);
     if (!updated)
       throw new NotFoundException({
@@ -54,7 +64,7 @@ export class UsersController {
 }
 
 @Module({
-  imports: [DatabaseModule, UsageModule],
+  imports: [ConfigModule, DatabaseModule, UsageModule],
   controllers: [UsersController],
   providers: [
     UsersService,

@@ -4,13 +4,16 @@ import { useNavigate } from "react-router-dom";
 import { BrandLogo } from "@/molecules/BrandLogo";
 import { InstallLine } from "@/molecules/InstallLine";
 import { registry } from "@/registry";
+import { STUDIO_CONFIG } from "@/config/studio-config";
 
 const LINKS = [
   { id: "components", label: "Components", href: "/explorer" },
+  { id: "templates", label: "Templates", href: "/templates" },
+  { id: "themes", label: "Theme Lab", href: "/themes" },
   { id: "studio", label: "Studio", href: "/studio" },
   { id: "pricing", label: "Pricing", href: "/pricing" },
-  { id: "library", label: "AtomCraft UI on GitHub", href: "https://github.com/NassimFarhat/AtomCraft-UI" },
-  { id: "npm", label: "npm package", href: "https://www.npmjs.com/package/@atomscraft/react" },
+  { id: "library", label: "AtomCraft UI on GitHub", href: STUDIO_CONFIG.links.github },
+  { id: "npm", label: "npm package", href: STUDIO_CONFIG.links.npm },
 ];
 
 /** The library's Footer. Internal links go through the router instead of reloading the page. */

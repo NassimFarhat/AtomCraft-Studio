@@ -17,7 +17,8 @@ export abstract class RefreshTokensRepository {
   abstract findByHash(
     tokenHash: string,
   ): Promise<RefreshTokenRecord | undefined>;
-  abstract revoke(id: string, at: string): Promise<void>;
+  /** Returns true only for the request that successfully consumes this refresh token. */
+  abstract revoke(id: string, at: string): Promise<boolean>;
   abstract revokeAllForUser(userId: string, at: string): Promise<void>;
 }
 
@@ -66,12 +67,13 @@ export class SqliteRefreshTokensRepository extends RefreshTokensRepository {
     );
   }
 
-  async revoke(id: string, at: string): Promise<void> {
-    this.db
+  async revoke(id: string, at: string): Promise<boolean> {
+    const result = this.db
       .prepare(
         'UPDATE refresh_tokens SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL',
       )
       .run(at, id);
+    return Number(result.changes) > 0;
   }
 
   async revokeAllForUser(userId: string, at: string): Promise<void> {

@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { Field, Input, NumberInput, SegmentedControl, Select, Switch, Textarea } from "@atomscraft/react";
+import { Field, Input, NumberInput, SegmentedControl, SelectMenu, Switch, Textarea } from "@atomscraft/react";
 import type { PropValue, RegistryProp } from "@atomcraft-studio/shared";
 
 export interface ControlFieldProps {
@@ -99,14 +99,11 @@ export function ControlField(props: ControlFieldProps) {
     }
     return (
       <Field label={label} description={description}>
-        <Select value={current} onChange={(event) => onChange(decode(event.target.value))}>
-          <option value={DEFAULT_OPTION}>default</option>
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
+        <SelectMenu
+          value={current}
+          options={[{ value: DEFAULT_OPTION, label: "default" }, ...options]}
+          onValueChange={(raw) => onChange(decode(raw ?? DEFAULT_OPTION))}
+        />
       </Field>
     );
   }

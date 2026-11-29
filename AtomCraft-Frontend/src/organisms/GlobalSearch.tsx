@@ -8,6 +8,8 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 const PAGES = [
   { id: "page-home", label: "Home", to: "/" },
   { id: "page-components", label: "All components", to: "/explorer" },
+  { id: "page-templates", label: "Templates", to: "/templates" },
+  { id: "page-themes", label: "Theme Lab", to: "/themes" },
   { id: "page-studio", label: "Studio", to: "/studio" },
   { id: "page-pricing", label: "Pricing", to: "/pricing" },
   { id: "page-projects", label: "My projects", to: "/projects" },
@@ -22,9 +24,11 @@ export function SearchTrigger() {
       tone="neutral"
       size="sm"
       className="studio-search-trigger"
+      aria-label="Search components Ctrl K"
       onClick={() => dispatch(uiActions.setSearchOpen(true))}
     >
-      <IconSearch /> <span className="studio-search-trigger__text">Search components</span> <Kbd>Ctrl K</Kbd>
+      <IconSearch /> <span className="studio-search-trigger__text">Search components</span>{" "}
+      <Kbd aria-hidden="true">Ctrl K</Kbd>
     </Button>
   );
 }

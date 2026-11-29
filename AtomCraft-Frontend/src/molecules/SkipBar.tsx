@@ -8,13 +8,14 @@ export interface SkipTarget {
 
 export interface SkipBarProps {
   targets: SkipTarget[];
+  onBeforeFocus?: (target: SkipTarget) => void;
 }
 
 /**
  * Page-level skip links. They are hidden until focused, so the first Tab on a page
  * offers a jump to each major region. Activating one moves focus to that section.
  */
-export function SkipBar({ targets }: SkipBarProps) {
+export function SkipBar({ targets, onBeforeFocus }: SkipBarProps) {
   return (
     <nav aria-label="Skip to section" data-slot="skip-bar">
       {targets.map((target) => (
@@ -24,7 +25,8 @@ export function SkipBar({ targets }: SkipBarProps) {
           onClick={(event) => {
             event.preventDefault();
             history.replaceState(null, "", `#${target.id}`);
-            focusSection(target.id);
+            onBeforeFocus?.(target);
+            requestAnimationFrame(() => focusSection(target.id));
           }}
         >
           {target.label}

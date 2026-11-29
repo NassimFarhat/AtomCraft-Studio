@@ -15,6 +15,7 @@ import {
   Grid,
   Heading,
   Skeleton,
+  Text,
   toast,
 } from "@atomscraft/react";
 import { NavLink } from "react-router-dom";
@@ -22,8 +23,8 @@ import { refreshUsage } from "@/features/auth/authSlice";
 import { uiActions } from "@/features/ui/uiSlice";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { SectionHeading } from "@/molecules/SectionHeading";
 import { UsageMeter } from "@/molecules/UsageMeter";
+import { StudioBreadcrumb } from "@/molecules/StudioBreadcrumb";
 import { compositionsApi } from "@/services/api";
 import { ApiError } from "@/services/http";
 import { useAppDispatch } from "@/store/hooks";
@@ -79,15 +80,62 @@ export function ProjectsPage() {
   };
 
   return (
-    <div className="studio-container studio-section">
-      <Heading level={1} size="2">
-        My projects
-      </Heading>
-      <UsageMeter />
-      <section id="projects-list" aria-labelledby="projects-list-heading" className="studio-section">
-        <SectionHeading sectionId="projects-list" name="saved compositions" level={2} size={3}>
-          Saved compositions
-        </SectionHeading>
+    <div className="studio-container studio-section studio-projects-page">
+      <StudioBreadcrumb current="My projects" />
+      <header className="studio-projects-page__header">
+        <div>
+          <Heading level={1} size="2">
+            My projects
+          </Heading>
+          <Text tone="secondary">Your saved compositions, usage and a quick path back to the canvas.</Text>
+        </div>
+        <Button asChild>
+          <NavLink to="/studio">New composition</NavLink>
+        </Button>
+      </header>
+
+      <div className="studio-projects-page__overview">
+        <Card variant="outline" className="studio-projects-page__usage-card">
+          <CardHeader>
+            <CardTitle>Plan usage</CardTitle>
+            <CardDescription>Keep an eye on your saved compositions and AI requests.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <UsageMeter />
+          </CardContent>
+        </Card>
+        <Card variant="outline">
+          <CardHeader>
+            <CardTitle>Build with AtomCraft</CardTitle>
+            <CardDescription>Explore, compose and export without leaving your workflow.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ol className="studio-projects-page__steps">
+              <li>
+                <bdi>1.</bdi> Pick a real component from the catalogue.
+              </li>
+              <li>
+                <bdi>2.</bdi> Arrange it on the responsive canvas.
+              </li>
+              <li>
+                <bdi>3.</bdi> Export paste-ready React code.
+              </li>
+            </ol>
+          </CardContent>
+          <CardFooter>
+            <Button asChild variant="outline" tone="neutral" size="sm">
+              <NavLink to="/explorer">Explore components</NavLink>
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+
+      <section id="projects-list" aria-labelledby="projects-list-heading" className="studio-projects-page__list">
+        <div className="studio-page-section-heading">
+          <Heading id="projects-list-heading" level={2} size="3">
+            Saved compositions
+          </Heading>
+        </div>
         {state.status === "loading" ? (
           <div role="status" aria-label="Loading your projects" className="studio-controls">
             <Skeleton height="5rem" />

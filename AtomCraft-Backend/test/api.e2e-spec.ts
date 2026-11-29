@@ -3,6 +3,8 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
+import { APP_CONFIG } from '../src/config/config.module.js';
+import type { AppConfig } from '../src/config/app-config.js';
 import { GeminiClient } from '../src/ai/gemini.client.js';
 import { configureApp } from '../src/configure-app.js';
 
@@ -173,6 +175,28 @@ describe('auth', () => {
     void agent;
   });
 
+  it('consumes a refresh token only once when requests race', async () => {
+    const { cookie } = await signUp();
+    const config = app.get<AppConfig>(APP_CONFIG);
+    const previousGrace = config.REFRESH_REUSE_GRACE_SECONDS;
+    config.REFRESH_REUSE_GRACE_SECONDS = 10;
+    try {
+      const responses = await Promise.all([
+        http().post('/auth/refresh').set('Cookie', cookie),
+        http().post('/auth/refresh').set('Cookie', cookie),
+      ]);
+      expect(
+        responses.map((response) => response.status).sort((a, b) => a - b),
+      ).toEqual([200, 401]);
+      const winner = responses.find((response) => response.status === 200);
+      if (!winner) throw new Error('Expected one refresh request to succeed.');
+      const rotated = winner.headers['set-cookie'] as unknown as string[];
+      await http().post('/auth/refresh').set('Cookie', rotated).expect(200);
+    } finally {
+      config.REFRESH_REUSE_GRACE_SECONDS = previousGrace;
+    }
+  });
+
   it('logs out by revoking the refresh token', async () => {
     const { cookie } = await signUp();
     await http().post('/auth/logout').set('Cookie', cookie).expect(204);
@@ -275,6 +299,35 @@ describe('compositions', () => {
       .send({ name: 'Third', composition: validComposition })
       .expect(201);
   });
+
+  it('enforces the free-plan composition limit for concurrent writes', async () => {
+    const { token } = await signUp();
+    await http()
+      .post('/compositions')
+      .set(auth(token))
+      .send({ name: 'First', composition: validComposition })
+      .expect(201);
+
+    const responses = await Promise.all(
+      ['Second', 'Third'].map((name) =>
+        http()
+          .post('/compositions')
+          .set(auth(token))
+          .send({ name, composition: validComposition }),
+      ),
+    );
+    expect(
+      responses.map((response) => response.status).sort((a, b) => a - b),
+    ).toEqual([201, 403]);
+    expect(
+      responses.find((response) => response.status === 403)?.body.code,
+    ).toBe('PLAN_LIMIT');
+    const saved = await http()
+      .get('/compositions')
+      .set(auth(token))
+      .expect(200);
+    expect(saved.body).toHaveLength(2);
+  });
 });
 
 describe('plans', () => {
@@ -282,6 +335,25 @@ describe('plans', () => {
     const res = await http().get('/plans').expect(200);
     expect(res.body.map((p: { id: string }) => p.id)).toEqual(['free', 'pro']);
     expect(res.body[0].limits.maxCompositions).toBe(2);
+  });
+
+  it('does not allow the demo plan switch in production', async () => {
+    const { token } = await signUp();
+    const config = app.get<AppConfig>(APP_CONFIG);
+    const previousEnvironment = config.NODE_ENV;
+    config.NODE_ENV = 'production';
+    try {
+      const response = await http()
+        .patch('/users/me/plan')
+        .set(auth(token))
+        .send({ plan: 'pro' })
+        .expect(403);
+      expect(response.body.code).toBe('DEMO_PLAN_SWITCH_DISABLED');
+    } finally {
+      config.NODE_ENV = previousEnvironment;
+    }
+    const me = await http().get('/users/me').set(auth(token)).expect(200);
+    expect(me.body.user.plan).toBe('free');
   });
 });
 

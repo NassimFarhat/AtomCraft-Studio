@@ -70,25 +70,26 @@ export class CompositionsService {
     input: { name: string; composition: unknown },
   ): Promise<SavedComposition> {
     const limit = this.plans.limitsFor(user.plan).maxCompositions;
-    if ((await this.repository.countByUser(user.id)) >= limit) {
-      throw new ForbiddenException({
-        code: 'PLAN_LIMIT',
-        message: `Your ${user.plan} plan keeps up to ${limit} saved compositions.`,
-        details: { limit: 'compositions', max: limit },
-      });
-    }
     assertValid(input.composition);
     const now = new Date().toISOString();
-    return present(
-      await this.repository.insert({
+    const inserted = await this.repository.insertIfBelowLimit(
+      {
         id: randomUUID(),
         userId: user.id,
         name: input.name,
         composition: input.composition,
         createdAt: now,
         updatedAt: now,
-      }),
+      },
+      limit,
     );
+    if (!inserted)
+      throw new ForbiddenException({
+        code: 'PLAN_LIMIT',
+        message: `Your ${user.plan} plan keeps up to ${limit} saved compositions.`,
+        details: { limit: 'compositions', max: limit },
+      });
+    return present(inserted);
   }
 
   async update(

@@ -6,7 +6,7 @@ import {
   Alert,
   Field,
   Input,
-  Select,
+  SelectMenu,
   Text,
 } from "@atomscraft/react";
 import { HIDDEN_PROPS, childNodes, findNode, isSerializableProp, walk } from "@atomcraft-studio/shared";
@@ -112,14 +112,14 @@ export function PropsPanel({
     <div className="studio-controls" role="group" aria-label={`Props of ${node.component}`}>
       {nodes.length > 1 ? (
         <Field label="Part to edit">
-          <Select value={node.id} onChange={(event) => onSelect?.(event.target.value)}>
-            {nodes.map(({ node: item, depth }) => (
-              <option key={item.id} value={item.id}>
-                {"  ".repeat(depth)}
-                {item.component}
-              </option>
-            ))}
-          </Select>
+          <SelectMenu
+            value={node.id}
+            options={nodes.map(({ node: item, depth }) => ({
+              value: item.id,
+              label: `${"  ".repeat(depth)}${item.component}`,
+            }))}
+            onValueChange={(value) => value && onSelect?.(value)}
+          />
         </Field>
       ) : null}
 

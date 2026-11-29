@@ -5,6 +5,7 @@ import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
+import { StudioBreadcrumb } from "@/molecules/StudioBreadcrumb";
 import { CatalogueFilters } from "@/organisms/CatalogueFilters";
 import { ComponentCatalogue } from "@/organisms/ComponentCatalogue";
 import { catalogueComponents, filterComponents, iconComponents, registry } from "@/registry";
@@ -27,6 +28,7 @@ export function ExplorerPage() {
   return (
     <>
       <SkipBar targets={SKIP} />
+      <StudioBreadcrumb current="Components" />
       <header className="studio-doc__header">
         <Heading level={1} size="2">
           Components

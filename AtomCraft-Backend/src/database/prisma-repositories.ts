@@ -119,6 +119,34 @@ export class PrismaCompositionsRepository extends CompositionsRepository {
     return toComposition(row);
   }
 
+  async insertIfBelowLimit(
+    record: CompositionRecord,
+    limit: number,
+  ): Promise<CompositionRecord | undefined> {
+    return this.prisma.$transaction(
+      async (tx) => {
+        // Serialize creates for one account; then count rows committed by earlier transactions.
+        await tx.$queryRaw`SELECT id FROM users WHERE id = ${record.userId} FOR UPDATE`;
+        const count = await tx.composition.count({
+          where: { userId: record.userId },
+        });
+        if (count >= limit) return undefined;
+        const row = await tx.composition.create({
+          data: {
+            id: record.id,
+            userId: record.userId,
+            name: record.name,
+            data: record.composition as unknown as object,
+            createdAt: new Date(record.createdAt),
+            updatedAt: new Date(record.updatedAt),
+          },
+        });
+        return toComposition(row);
+      },
+      { isolationLevel: 'ReadCommitted' },
+    );
+  }
+
   async updateOwned(
     userId: string,
     id: string,
@@ -180,11 +208,12 @@ export class PrismaRefreshTokensRepository extends RefreshTokensRepository {
       : undefined;
   }
 
-  async revoke(id: string, at: string): Promise<void> {
-    await this.prisma.refreshToken.updateMany({
+  async revoke(id: string, at: string): Promise<boolean> {
+    const result = await this.prisma.refreshToken.updateMany({
       where: { id, revokedAt: null },
       data: { revokedAt: new Date(at) },
     });
+    return result.count > 0;
   }
 
   async revokeAllForUser(userId: string, at: string): Promise<void> {

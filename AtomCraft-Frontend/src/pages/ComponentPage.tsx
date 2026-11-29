@@ -31,6 +31,7 @@ import { InstallLine } from "@/molecules/InstallLine";
 import { PropsTable } from "@/molecules/PropsTable";
 import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
+import { StudioBreadcrumb } from "@/molecules/StudioBreadcrumb";
 import { ThemeControls } from "@/molecules/ThemeControls";
 import { VariantGallery } from "@/molecules/VariantGallery";
 import { CodePanel } from "@/organisms/CodePanel";
@@ -105,10 +106,8 @@ export function ComponentPage() {
   return (
     <article className="studio-doc" aria-labelledby={`${sectionId}-heading`}>
       <SkipBar targets={SKIP} />
+      <StudioBreadcrumb items={[{ label: "Components", to: "/explorer" }]} current={def.name} />
       <header id={sectionId} className="studio-doc__header">
-        <Text size="sm" tone="secondary">
-          <NavLink to="/explorer">Components</NavLink> / {def.category}
-        </Text>
         <Heading id={`${sectionId}-heading`} level={1} size="2" data-section-heading="" tabIndex={-1}>
           {def.name}
         </Heading>

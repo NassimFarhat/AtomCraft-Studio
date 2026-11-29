@@ -1,10 +1,11 @@
-import { Button, Carousel, Text } from "@atomscraft/react";
+import { Carousel } from "@atomscraft/react";
+import { DEFAULT_THEME } from "@atomcraft-studio/shared";
 import { useNavigate } from "react-router-dom";
 import { compositionActions } from "@/features/composition/compositionSlice";
 import { TEMPLATES, templateComposition } from "@/features/templates/templates";
 import type { Template } from "@/features/templates/templates";
 import { useStudioMode } from "@/hooks/useStudioMode";
-import { CompositionRenderer } from "@/molecules/CompositionRenderer";
+import { TemplatePreviewCard } from "@/molecules/TemplatePreviewCard";
 import { useAppDispatch } from "@/store/hooks";
 
 /** The library's Carousel showing ready-made compositions; each one opens in the Studio. */
@@ -34,20 +35,7 @@ export function TemplateCarousel() {
       loop
       className="studio-templates"
       items={TEMPLATES.map((template) => (
-        <div key={template.id} className="studio-template">
-          <div className="studio-template__preview" inert>
-            <CompositionRenderer composition={templateComposition(template, { mode })} />
-          </div>
-          <div className="studio-template__meta">
-            <Text weight="semibold">{template.name}</Text>
-            <Text size="sm" tone="secondary">
-              {template.description}
-            </Text>
-            <Button size="sm" onClick={() => open(template)}>
-              Open in Studio
-            </Button>
-          </div>
-        </div>
+        <TemplatePreviewCard key={template.id} template={template} theme={{ ...DEFAULT_THEME, mode }} onOpen={open} />
       ))}
     />
   );

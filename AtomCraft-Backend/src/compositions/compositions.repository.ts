@@ -25,6 +25,11 @@ export abstract class CompositionsRepository {
     id: string,
   ): Promise<CompositionRecord | undefined>;
   abstract insert(record: CompositionRecord): Promise<CompositionRecord>;
+  /** Insert only if the owner is still below their plan limit, atomically. */
+  abstract insertIfBelowLimit(
+    record: CompositionRecord,
+    limit: number,
+  ): Promise<CompositionRecord | undefined>;
   abstract updateOwned(
     userId: string,
     id: string,
@@ -50,6 +55,19 @@ const toRecord = (row: Row): CompositionRecord => ({
   createdAt: row.created_at,
   updatedAt: row.updated_at,
 });
+
+const insertSqliteRecord = (db: DatabaseSync, record: CompositionRecord) => {
+  db.prepare(
+    'INSERT INTO compositions (id, user_id, name, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+  ).run(
+    record.id,
+    record.userId,
+    record.name,
+    JSON.stringify(record.composition),
+    record.createdAt,
+    record.updatedAt,
+  );
+};
 
 @Injectable()
 export class SqliteCompositionsRepository extends CompositionsRepository {
@@ -84,19 +102,30 @@ export class SqliteCompositionsRepository extends CompositionsRepository {
   }
 
   async insert(record: CompositionRecord): Promise<CompositionRecord> {
-    this.db
-      .prepare(
-        'INSERT INTO compositions (id, user_id, name, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-      )
-      .run(
-        record.id,
-        record.userId,
-        record.name,
-        JSON.stringify(record.composition),
-        record.createdAt,
-        record.updatedAt,
-      );
+    insertSqliteRecord(this.db, record);
     return record;
+  }
+
+  async insertIfBelowLimit(
+    record: CompositionRecord,
+    limit: number,
+  ): Promise<CompositionRecord | undefined> {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const count = this.db
+        .prepare('SELECT COUNT(*) AS n FROM compositions WHERE user_id = ?')
+        .get(record.userId) as { n: number };
+      if (count.n >= limit) {
+        this.db.exec('ROLLBACK');
+        return undefined;
+      }
+      insertSqliteRecord(this.db, record);
+      this.db.exec('COMMIT');
+      return record;
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
   }
 
   async updateOwned(

@@ -18,6 +18,7 @@ function MeterRow({ label, used, limit }: MeterRowProps) {
       <ProgressBar
         value={Math.min(used, limit)}
         max={limit}
+        size="sm"
         tone={ratio >= 1 ? "danger" : ratio >= 0.8 ? "warning" : "primary"}
         aria-label={label}
       />
@@ -31,7 +32,7 @@ export function UsageMeter() {
   const usage = useAppSelector((state) => state.auth.usage);
   if (!user || !usage) return null;
   return (
-    <section className="studio-panel" aria-label="Plan usage">
+    <section className="studio-panel studio-usage-meter" aria-label="Plan usage">
       <PlanBadge plan={user.plan} />
       <MeterRow label="Saved compositions" used={usage.compositions.used} limit={usage.compositions.limit} />
       <MeterRow label="AI requests today" used={usage.ai.used} limit={usage.ai.limit} />

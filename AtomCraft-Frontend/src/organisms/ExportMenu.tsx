@@ -13,6 +13,8 @@ import {
 import { formatIssues, validateComposition } from "@atomcraft-studio/shared";
 import type { Composition } from "@atomcraft-studio/shared";
 import { INSTALL_COMMAND, generateCode, toJson } from "@/codegen/generate";
+import { STUDIO_CONFIG } from "@/config/studio-config";
+import type { StudioExportFormat } from "@/config/studio-config";
 import { useCopy } from "@/hooks/useCopy";
 import { registry } from "@/registry";
 import { downloadText, fileSafe } from "@/utils/download";
@@ -30,7 +32,7 @@ export function ExportMenu({ composition, name, onImport }: ExportMenuProps) {
   const { copy } = useCopy();
   const fileInput = useRef<HTMLInputElement>(null);
   const base = fileSafe(name);
-  const code = (language: "tsx" | "jsx") => generateCode(composition, registry, { language });
+  const code = (language: StudioExportFormat) => generateCode(composition, registry, { language });
 
   const importFile = async (file: File) => {
     try {
@@ -59,10 +61,22 @@ export function ExportMenu({ composition, name, onImport }: ExportMenuProps) {
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuLabel>React</DropdownMenuLabel>
-          <DropdownMenuItem onSelect={() => void copy(code("tsx"), "TypeScript code")}>Copy TSX</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => void copy(code("jsx"), "JavaScript code")}>Copy JSX</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => downloadText(`${base}.tsx`, code("tsx"))}>Download .tsx</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => downloadText(`${base}.jsx`, code("jsx"))}>Download .jsx</DropdownMenuItem>
+          {STUDIO_CONFIG.exportFormats.map((format) => (
+            <DropdownMenuItem
+              key={`copy-${format.id}`}
+              onSelect={() => void copy(code(format.id), `${format.label} code`)}
+            >
+              Copy {format.id.toUpperCase()}
+            </DropdownMenuItem>
+          ))}
+          {STUDIO_CONFIG.exportFormats.map((format) => (
+            <DropdownMenuItem
+              key={`download-${format.id}`}
+              onSelect={() => downloadText(`${base}.${format.extension}`, code(format.id))}
+            >
+              Download .{format.extension}
+            </DropdownMenuItem>
+          ))}
           <DropdownMenuSeparator />
           <DropdownMenuLabel>Composition JSON</DropdownMenuLabel>
           <DropdownMenuItem onSelect={() => downloadText(`${base}.json`, toJson(composition), "application/json")}>

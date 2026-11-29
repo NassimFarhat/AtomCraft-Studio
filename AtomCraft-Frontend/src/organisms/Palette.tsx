@@ -29,7 +29,7 @@ function useContextParts(): RegistryComponent[] {
  * The component library, by category. Click (or Enter) adds a component next to or into
  * the selection; dragging onto the canvas is the pointer alternative.
  */
-export function Palette() {
+export function Palette({ onAdd }: { onAdd?: () => void }) {
   const dispatch = useAppDispatch();
   const [query, setQuery] = useState("");
   const parts = useContextParts();
@@ -77,7 +77,10 @@ export function Palette() {
                     className="studio-palette-item"
                     title={component.summary}
                     aria-label={`Add ${component.name}`}
-                    onClick={() => dispatch(compositionActions.addComponent({ component: component.name }))}
+                    onClick={() => {
+                      dispatch(compositionActions.addComponent({ component: component.name }));
+                      onAdd?.();
+                    }}
                   >
                     {component.name}
                     <span aria-hidden="true" className="studio-palette-item__add">

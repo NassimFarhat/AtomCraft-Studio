@@ -1,5 +1,15 @@
-﻿import { useEffect, useState } from "react";
-import { Alert, Button, Spinner, Tabs, TabsContent, TabsList, TabsTrigger, VisuallyHidden } from "@atomscraft/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Alert,
+  Button,
+  SegmentedControl,
+  Spinner,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  VisuallyHidden,
+} from "@atomscraft/react";
 import { useNavigate, useParams } from "react-router-dom";
 import { formatIssues, validateComposition } from "@atomcraft-studio/shared";
 import { toJson } from "@/codegen/generate";
@@ -29,6 +39,13 @@ const SKIP = [
 ];
 
 type LoadState = { status: "idle" } | { status: "loading" } | { status: "error"; message: string };
+type WorkspacePanel = "library" | "canvas" | "inspector";
+
+const panelForHash = (hash: string): WorkspacePanel => {
+  if (hash === "#studio-library" || hash === "#studio-outline") return "library";
+  if (hash === "#studio-properties") return "inspector";
+  return "canvas";
+};
 
 /** Opens a saved project from /studio/p/:id and reports loading and errors. */
 function useSavedProject(id: string | undefined): LoadState {
@@ -87,12 +104,24 @@ export function StudioPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const present = useAppSelector((state) => state.composition.present);
+  const selectedId = useAppSelector((state) => state.composition.selectedId);
   const name = useAppSelector((state) => state.composition.name);
   const pristine = useAppSelector((state) => state.composition.past.length === 0 && !state.composition.dirty);
   const studioMode = useStudioMode();
   const load = useSavedProject(id);
   const [codeOpen, setCodeOpen] = useState(false);
   const [language, setLanguage] = useState<CodeLanguage>("tsx");
+  const [workspacePanel, setWorkspacePanel] = useState<WorkspacePanel>(() => panelForHash(window.location.hash));
+  const previousPanel = useRef(workspacePanel);
+  const previousSelectedId = useRef(selectedId);
+
+  useEffect(() => {
+    if (previousPanel.current === "canvas" && previousSelectedId.current !== selectedId && selectedId) {
+      setWorkspacePanel("inspector");
+    }
+    previousPanel.current = workspacePanel;
+    previousSelectedId.current = selectedId;
+  }, [selectedId, workspacePanel]);
 
   // An untouched canvas follows the Studio colour mode (not recorded in history).
   useEffect(() => {
@@ -102,12 +131,31 @@ export function StudioPage() {
   if (load.status === "loading") return <Spinner label="Opening your project" />;
 
   return (
-    <div className="studio-app">
-      <SkipBar targets={SKIP} />
+    <div className="studio-app" data-mobile-panel={workspacePanel}>
+      <SkipBar
+        targets={SKIP}
+        onBeforeFocus={(target) => {
+          if (target.id === "studio-library") setWorkspacePanel("library");
+          else if (target.id === "studio-canvas") setWorkspacePanel("canvas");
+          else if (target.id === "studio-properties") setWorkspacePanel("inspector");
+        }}
+      />
       <VisuallyHidden>
         <h1>Studio</h1>
       </VisuallyHidden>
       <StudioToolbar codeOpen={codeOpen} onToggleCode={() => setCodeOpen((open) => !open)} />
+      <div className="studio-mobile-workspace">
+        <SegmentedControl
+          label="Workspace panel"
+          value={workspacePanel}
+          onValueChange={(value) => setWorkspacePanel(value as WorkspacePanel)}
+          options={[
+            { value: "library", label: "Library" },
+            { value: "canvas", label: "Canvas" },
+            { value: "inspector", label: "Inspector" },
+          ]}
+        />
+      </div>
       {load.status === "error" ? (
         <Alert
           tone="danger"
@@ -130,7 +178,7 @@ export function StudioPage() {
               <TabsTrigger value="layers">Layers</TabsTrigger>
             </TabsList>
             <TabsContent value="add">
-              <Palette />
+              <Palette onAdd={() => setWorkspacePanel("canvas")} />
             </TabsContent>
             <TabsContent value="layers">
               <Outline />

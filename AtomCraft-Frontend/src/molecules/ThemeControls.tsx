@@ -1,4 +1,4 @@
-import { Field, SegmentedControl, Select } from "@atomscraft/react";
+import { Field, SegmentedControl, SelectMenu } from "@atomscraft/react";
 import { CONTRASTS, DENSITIES, SHAPES, THEME_MODES, THEME_NAMES } from "@atomcraft-studio/shared";
 import type { CompositionTheme } from "@atomcraft-studio/shared";
 
@@ -28,13 +28,11 @@ export function ThemeControls({ theme, onChange }: ThemeControlsProps) {
       </Field>
       {AXES.map((axis) => (
         <Field key={axis.key} label={axis.label}>
-          <Select value={theme[axis.key]} onChange={(event) => onChange({ [axis.key]: event.target.value })}>
-            {axis.values.map((value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </Select>
+          <SelectMenu
+            value={theme[axis.key]}
+            options={axis.values.map((value) => ({ value, label: value }))}
+            onValueChange={(value) => value !== null && onChange({ [axis.key]: value })}
+          />
         </Field>
       ))}
     </div>

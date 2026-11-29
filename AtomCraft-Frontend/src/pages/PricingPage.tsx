@@ -5,6 +5,11 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
   Button,
   ConfirmationDialog,
   ConfirmationDialogContent,
@@ -21,8 +26,8 @@ import { changePlan } from "@/features/auth/authSlice";
 import { uiActions } from "@/features/ui/uiSlice";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { SectionHeading } from "@/molecules/SectionHeading";
 import { SkipBar } from "@/molecules/SkipBar";
+import { StudioBreadcrumb } from "@/molecules/StudioBreadcrumb";
 import { UsageMeter } from "@/molecules/UsageMeter";
 import { plansApi } from "@/services/api";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -96,24 +101,41 @@ export function PricingPage() {
   };
 
   return (
-    <div className="studio-container studio-section">
+    <div className="studio-container studio-section studio-pricing-page">
       <SkipBar targets={SKIP} />
-      <Heading level={1} size="2">
-        Pricing
-      </Heading>
-      <Text className="studio-prose" tone="secondary">
-        Everything for exploring and building is free. Pro makes room for more saved projects and AI requests.
-      </Text>
-      <Alert tone="info" title="Demo upgrade">
-        Upgrading is a mock flow for demonstration. It changes your plan and limits, and takes no payment.
-      </Alert>
+      <StudioBreadcrumb current="Pricing" />
+      <header className="studio-pricing-page__header">
+        <Heading level={1} size="2">
+          Pricing
+        </Heading>
+        <Text className="studio-prose" tone="secondary">
+          Everything for exploring and building is free. Pro makes room for more saved projects and AI requests.
+        </Text>
+      </header>
+      <div className="studio-pricing-page__notice">
+        <Alert tone="info" title="Demo upgrade">
+          Upgrading is a mock flow for demonstration. It changes your plan and limits, and takes no payment.
+        </Alert>
+      </div>
 
-      {user ? <UsageMeter /> : null}
+      {user ? (
+        <Card variant="outline" className="studio-pricing-page__usage-card">
+          <CardHeader>
+            <CardTitle>Plan usage</CardTitle>
+            <CardDescription>Your current limits are shared with Projects and the Studio.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <UsageMeter />
+          </CardContent>
+        </Card>
+      ) : null}
 
-      <section id="pricing-plans" aria-labelledby="pricing-plans-heading" className="studio-section">
-        <SectionHeading sectionId="pricing-plans" name="plans" level={2} size={3}>
-          Plans
-        </SectionHeading>
+      <section id="pricing-plans" aria-labelledby="pricing-plans-heading" className="studio-pricing-page__plans">
+        <div className="studio-page-section-heading">
+          <Heading id="pricing-plans-heading" level={2} size="3">
+            Plans
+          </Heading>
+        </div>
         <PricingTable
           label="Plan comparison"
           actionLabel={user ? "Choose this plan" : "Get started"}
@@ -146,10 +168,12 @@ export function PricingPage() {
         />
       </ConfirmationDialog>
 
-      <section id="pricing-faq" aria-labelledby="pricing-faq-heading" className="studio-section">
-        <SectionHeading sectionId="pricing-faq" name="questions" level={2} size={3}>
-          Questions
-        </SectionHeading>
+      <section id="pricing-faq" aria-labelledby="pricing-faq-heading" className="studio-pricing-page__faq">
+        <div className="studio-page-section-heading">
+          <Heading id="pricing-faq-heading" level={2} size="3">
+            Questions
+          </Heading>
+        </div>
         <Accordion type="single" collapsible>
           {FAQ.map((item) => (
             <AccordionItem key={item.q} value={item.q}>

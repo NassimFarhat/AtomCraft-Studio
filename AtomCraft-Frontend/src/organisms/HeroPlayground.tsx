@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, CardContent, Code, Field, SegmentedControl, Select, Switch, Text } from "@atomscraft/react";
+import { Button, Card, CardContent, Code, Field, SegmentedControl, SelectMenu, Switch, Text } from "@atomscraft/react";
 import { registry } from "@/registry";
 
 const button = registry.byName.get("Button");
@@ -27,18 +27,18 @@ export function HeroPlayground() {
         </div>
         <div className="studio-hero-demo__controls">
           <Field label="variant">
-            <Select value={variant} onChange={(event) => setVariant(event.target.value as Variant)}>
-              {optionsOf("variant").map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </Select>
+            <SelectMenu
+              value={variant}
+              options={optionsOf("variant").map((value) => ({ value, label: value }))}
+              onValueChange={(value) => value && setVariant(value as Variant)}
+            />
           </Field>
           <Field label="tone">
-            <Select value={tone} onChange={(event) => setTone(event.target.value as Tone)}>
-              {optionsOf("tone").map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </Select>
+            <SelectMenu
+              value={tone}
+              options={optionsOf("tone").map((value) => ({ value, label: value }))}
+              onValueChange={(value) => value && setTone(value as Tone)}
+            />
           </Field>
           <Field label="size">
             <SegmentedControl

@@ -1,56 +1,141 @@
 # AtomCraft Studio: progress
 
-Branch `feat/studio`.
+Updated 2026-11-29. This is a local, uncommitted audit and implementation pass on
+the `main` branch. No package was published, deployed, pushed, or released.
 
-## Architecture
-- `AtomCraft-Shared`: registry generator (TypeScript compiler API over the published `@atomscraft/react` types, 298 components), merged registry, the single validator and sanitizer, tree helpers, insertion rules, AI catalog, plans.
-- `AtomCraft-Frontend`: Vite, React, TypeScript, Redux Toolkit (`redux-persist` whitelist `auth.user`, `theme`), React Router with protected routes and 404, Atomic Design folders.
-- `AtomCraft-Backend`: NestJS 12. Modules: auth, users, plans, usage, compositions, ai. Storage behind abstract repositories: PostgreSQL through Prisma when `DATABASE_URL` is set, SQLite (`node:sqlite`) otherwise.
-- `wiremock/`: mappings for every endpoint the frontend calls.
-- Package scope is `@atomscraft/*` (with an "s"), version 0.3.0. `@atomcraft/*` is an obsolete line and is not used.
+## Current architecture
 
-## Completed
-1. Shared package, registry generation, validator, 23 tests.
-2. Frontend: explorer, playground (preview, props, code both ways, theme), composition studio (palette, canvas, outline, properties, add dialog, undo/redo, keyboard shortcuts, drag and drop), export menu (TSX, JSX, JSON, import, install line), pricing and mock upgrade, auth, projects, AI popup, upsell dialog, deep links with focus, skip links and in-page TOC.
-3. Backend: argon2id passwords, JWT access token plus rotating refresh cookie (race grace), global guard, ownership-scoped repositories, plan limits, atomic daily AI quota with refund on failure, Gemini compose with structured output, one retry with validation feedback, sanitizer, throttling, uniform error shape, request logging without bodies.
-4. PostgreSQL via Prisma: schema and initial migration in `prisma/`. The same 18 e2e tests pass on both SQLite and PostgreSQL 17 (Docker).
-5. WireMock mappings, deployment and auth docs, `.env.example` files, `vercel.json`.
-6. UX redesign (audit of the whole frontend): docs-style component pages (sidebar of every component by category, Preview/Code tabs, installation, variants, props); Studio workspace with a Components/Layers sidebar, a canvas with a contextual selection bar, a contextual inspector (page theme and root layout when nothing is selected) and a code dock that opens on demand; neutral Studio chrome (`mono` theme) so library components stand out; props panel shows only real, useful props (curated DOM attributes under "More attributes", text only where it means something); export reduced to React (TSX/JSX) and composition JSON (ZIP starter, share link, `jszip` and `lz-string` removed); header simplified; committed log file removed from git.
+- `AtomCraft-Shared` generates the registry from the published
+  `@atomscraft/react@0.3.0` declarations and owns the composition schema,
+  validator, sanitizer, tree helpers, AI catalogue, and plan limits.
+- `AtomCraft-Frontend` is a Vite/React application using the published
+  `@atomscraft/core`, `@atomscraft/css`, `@atomscraft/react`, and
+  `@atomscraft/tokens` packages. It uses React Router, Redux Toolkit, and the
+  existing AtomCraft primitives only.
+- `AtomCraft-Backend` is NestJS with SQLite for development and a Prisma-backed
+  PostgreSQL adapter for deployment. It provides authentication, plans,
+  compositions, usage limits, and the optional Gemini assistant.
+- The dependency direction remains shared registry -> frontend/backend usage;
+  Storybook/package code is not copied into Studio and no external component
+  library was added.
 
-7. Design pass 2: the chrome now uses the library's own Header (with NavItem and mobile drawer), Sidebar (SidebarProvider, SidebarGroup, SidebarItem, mobile Sheet) for the component docs, Footer, Logo with a new Studio mark (`atoms/BrandMark.tsx`) and Carousel. New landing page: interactive hero playground (real Button props and code), component marquee, Stat cards, template Carousel, bento features, catalogue by level, call to action; scroll-reveal and entrance motion that switches off with `prefers-reduced-motion`. Templates feature (`features/templates`: sign-in, pricing, analytics, settings; validated by a test) available on the landing page and on the empty canvas. Canvas preview widths (desktop, tablet, mobile). Studio accent: `violet`. Mobile header overflow fixed.
+## Completed in this pass
 
-8. Design pass 3: syntax-highlighted code editor (`molecules/CodeEditor`: line numbers, file tab, editable, native textarea underneath for accessibility) used for generated code, JSON, imports and usage; component pages gain Usage (paste-ready example), Anatomy (parts with descriptions) and Related sections; descriptions for every component (26 written, compound parts described from their role); site-wide search with the library CommandPalette (Ctrl+K, mounted once); secondary buttons use the `neutral` tone for readable contrast in light mode; footer copyright centred.
+- Added a first-class `/templates` library page with category filtering,
+  accessible result status, full theme-axis controls for every preview, real
+  rendered previews, and an Open in Studio flow.
+- Expanded the validated template library from four to eight compositions:
+  sign-in, pricing, analytics, settings, product launch, contact form, team
+  overview, and release status.
+- Added a first-class `/themes` Theme Lab. It previews real AtomCraft
+  compositions inside `AtomCraftProvider`, exposes mode, colour, density, shape,
+  and contrast axes, generates a shareable URL, and provides paste-ready
+  provider/theme JSON output.
+- Added Templates and Themes to the site header, footer, global search, and
+  landing page. The landing page now explains the theme axes and links directly
+  into the Theme Lab.
+- Renamed the primary navigation entry to Theme Lab and added accessible GitHub
+  repository and npm package actions to the navbar, with external-link safety
+  and responsive token styling.
+- Refined the signed-in Projects page into a constrained dashboard layout with
+  plan-usage and build-guidance cards, a clear New composition action, compact
+  progress meters, and a responsive saved-compositions section. The navbar now
+  uses a real local GitHub SVG mark instead of a text-only badge.
+- Refined Pricing with the same readable width, a contained usage card, a
+  clearer demo notice, plan comparison section, and FAQ headings without
+  unnecessary copy-link controls.
+- Added reusable template preview cards and responsive Studio styles using the
+  existing semantic AtomCraft tokens and `studio-*` layout classes.
+- Made Theme Lab state site-wide and persistent: the root `AtomCraftProvider`,
+  Templates controls, previews, navigation, dialogs, and other shell surfaces
+  now read the same Redux-persisted mode, colour, density, shape, and contrast
+  preferences. Shared Studio links, export formats, and the default template
+  are centralized in `src/config/studio-config.ts` rather than duplicated.
+- Removed the remaining Studio CSS literals that were acting as design-token
+  values (mask colour, editor dot dimensions, and wide page widths), and added a
+  reducer regression test for all persisted theme axes.
+- Replaced Studio's native select controls with the published AtomCraft
+  `SelectMenu` across Theme Lab, Templates, Explorer filters, component props,
+  the landing playground, and theme controls. Updated interaction tests to use
+  the real keyboard-accessible listbox menu.
+- Made catalogue cards clickable: clicking a preview or card body opens a
+  focused component quick view with a live preview, install command, generated
+  React usage, full documentation link, and Add to Studio action. Existing title
+  links and copy-link actions remain independent.
+- Replaced the browser-native card `title` hint with the published AtomCraft
+  `Tooltip`, so component documentation affordances use the same hover, focus,
+  positioning, and semantic tooltip behavior as the rest of the system.
+- Added a shared Studio breadcrumb wrapper built from AtomCraft's published
+  `Breadcrumb` molecule and applied it to the component catalogue, component
+  details, Templates, Theme Lab, Pricing, and Projects pages.
+- Kept the existing docs experience: catalogue search, component descriptions,
+  anatomy, usage, variants, props, code, install instructions, related
+  components, and the composition Studio with layers, responsive canvas,
+  undo/redo, export, import, save, and AI entry point.
 
-## Commands run (all passing at the last commit)
-- Shared: `npm run build`, `npx vitest run` (23 tests).
-- Frontend: `npx tsc --noEmit`, `npx oxlint src tests` (1 warning, 1 in a test), `npx vitest run` (24 tests: codegen with a real `tsc` compile of every component example, round trip of every example, reducers, route guards, deep-link focus, code editing errors, axe on `/`, `/explorer`, `/components/Button`, `/studio`, `/pricing`, `/login`, `/register`, 404), `npm run build`.
-- Backend: `npx tsc --noEmit`, `npx oxlint --type-aware src test`, prettier check, `npx vitest run` (3), `npm run test:e2e` (18, on SQLite and on PostgreSQL), `npm run build`.
-- Live check on real servers (browser): register, redirect to Studio, add two components (siblings), save, reload, session restored from the cookie, project listed with usage. This found and fixed two bugs the tests missed (NestJS Observe wrapping `DatabaseSync`; refresh-token race under React StrictMode).
+## Inventory
 
-## Not verified (honest limits)
-- A real Gemini call: no key was available. The client is isolated behind `GeminiClient` and tested with a fake. Uses `@google/genai` 3.6.1 `generateContent` with `responseJsonSchema`. Default model `gemini-3.5-flash-lite` came from a docs read and must be checked against your key; set `GEMINI_MODEL`.
-- Deployment: nothing is deployed. `docs/DEPLOYMENT.md` lists the steps.
-- Axe runs in jsdom without colour contrast; contrast was not measured. A manual keyboard walk-through of every page has not been done.
-- Reopening a saved project by clicking "Open" was not clicked in the browser (covered by the e2e API test and the route).
+- 298 generated package definitions from `@atomscraft/react@0.3.0`.
+- 300 merged registry entries after Studio intrinsic entries.
+- 163 public catalogue root pages, 89 compound parts, and 48 icon definitions.
+- Theme axes: 2 modes, 10 colour presets, 3 densities, 3 shapes, and 2
+  contrast levels.
 
-## Remaining
-- Google sign-in (documented stub, `docs/AUTH.md`).
-- Real contrast audit in both modes; manual screen-reader pass.
-- Component descriptions: many are generic one-liners (the library has no component JSDoc).
-- Code-split the 1.5 MB frontend bundle (lazy routes).
-- Default values in the props table ("not declared": the library has no `@default` JSDoc).
-- Copy of the development SQLite data to PostgreSQL is not provided (development data is disposable).
+## Verification completed
 
-## Next step
-Provide a `GEMINI_API_KEY`, run the backend with it, and test `POST /ai/compose` from the AI popup; then deploy following `docs/DEPLOYMENT.md`.
+| Area | Result |
+| --- | --- |
+| Shared registry generation | Passed; 298 package definitions generated |
+| Shared build/typecheck/tests | Passed; 23 tests |
+| Frontend typecheck/lint | Passed |
+| Frontend tests | Passed; 44 tests across 4 files |
+| Frontend production build | Passed; Vite reports a large main chunk warning |
+| Backend lint/typecheck/build | Passed in the current audit run |
+| Backend unit tests | Passed; 3 tests |
+| Backend SQLite e2e | Passed; 21 tests |
+| Dependency audit | Passed; 0 high-severity vulnerabilities reported by npm audit |
+| Component route matrix | Passed; 978/978 checks at 320, 375, 768, 1024, 1440, and 1920px |
+| Frontend service | `http://localhost:5173` returns HTTP 200 |
+| Backend service | `GET /plans` returns Free and Pro plan data |
 
-## Library gaps
-1. No `@default` JSDoc, so defaults are not discoverable.
-2. `Select` needs native `<option>` children; the Studio models `option` and `optgroup` itself.
-3. No icon prop on `Button`; icons go in as children.
-4. Compound parts are not declared in types; inferred from names.
-5. Required callbacks (`DataTable.getRowId`, `Carousel.slideLabel`, `OnboardingTour.stepLabel`) need functions, so the Studio supplies fixed implementations.
-6. `ListboxContent` and `ListboxItems` need a hook value, so they are code-only.
-7. `CommandPalette` renders stale items when commands use many `group` values while filtering; the Studio uses two groups to avoid it.
-8. Ghost and outline Buttons with the default `primary` tone are pale in light mode with the `violet` theme; the Studio uses `tone="neutral"` for secondary actions.
-9. Redesign check: `@atomscraft/css@0.3.0` tokens are identical to the library repo.
+The route matrix confirmed the expected heading and route for every public page
+and found no document-level horizontal overflow. Automated axe coverage in the
+frontend tests found no detected violations on the tested routes. That is not a
+claim of WCAG certification: a manual keyboard, screen-reader, and real-browser
+contrast pass is still required.
+
+## Known limitations and remaining work
+
+1. The current Node host is 22.16.0 while the package declares Node
+   `^22.22.3 || ^24.15.0 || >=26.0.0`; use a supported version before CI or
+   release.
+2. PostgreSQL has not been exercised in this final local run because Docker is
+   not available. Run the deployment/e2e checks against PostgreSQL 17 before a
+   public release.
+3. Google sign-in is still a documented stub. The Pro switch is a demo and does
+   not process payment; production billing is intentionally disabled.
+4. Gemini is server-side and configured locally, but the API key was supplied
+   in chat. Rotate it before any production use and store the replacement only
+   in a secret manager.
+5. Manual screen-reader testing, keyboard traversal of every interactive state,
+   and a measured colour-contrast matrix remain release gates.
+6. The frontend build still reports a main chunk above 1.2 MB. Route lazy
+   loading is present, but further vendor/component chunking would improve
+   first-load performance.
+7. Theme Lab currently controls the supported provider axes; it is not yet an
+   arbitrary token editor. The supported axes already apply to the complete
+   Studio shell and persist across reloads. Composition share links, a drag/drop
+   block library, CLI export, and a visual contrast diagnostic are logical next
+   milestones.
+8. Repository-wide formatting still contains baseline warnings outside the
+   files changed in this pass; all changed files were formatted and the source
+   checks pass.
+
+## Running locally
+
+Use the instructions in [README.md](README.md). Start the backend at
+`http://localhost:3000`, then the frontend at `http://localhost:5173`. The
+development backend currently has a local ignored `.env`; never commit it.
+
+See the full assessment in
+[docs/PRODUCTION-AUDIT-2026-11-29.md](docs/PRODUCTION-AUDIT-2026-11-29.md).

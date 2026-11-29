@@ -15,6 +15,7 @@
 } from "@atomscraft/react";
 import { NavLink } from "react-router-dom";
 import { THEME_NAMES } from "@atomcraft-studio/shared";
+import { STUDIO_CONFIG } from "@/config/studio-config";
 import { useHashFocus } from "@/hooks/useHashFocus";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useReveal } from "@/hooks/useReveal";
@@ -28,6 +29,7 @@ import { LEVEL_BLURBS, LEVEL_LABELS, catalogueComponents, groupByLevel, iconComp
 const SKIP = [
   { id: "hero", label: "Skip to introduction" },
   { id: "templates", label: "Skip to templates" },
+  { id: "themes", label: "Skip to themes" },
   { id: "features", label: "Skip to features" },
   { id: "catalogue", label: "Skip to the catalogue" },
 ];
@@ -119,7 +121,7 @@ export function LandingPage() {
         <Stat label="Components" value={String(components.length)} caption="read from the package types" />
         <Stat label="Icons" value={String(iconComponents().length)} caption="each one a component" />
         <Stat label="Colour themes" value={String(THEME_NAMES.length)} caption="plus light and dark" />
-        <Stat label="Export formats" value="2" caption="React code and JSON" />
+        <Stat label="Export formats" value={String(STUDIO_CONFIG.exportFormats.length)} caption="React code and JSON" />
       </section>
 
       <section id="templates" className="studio-section" aria-labelledby="templates-heading">
@@ -131,6 +133,36 @@ export function LandingPage() {
             Each template is a composition of library components. Open one, then change anything.
           </Text>
           <TemplateCarousel />
+          <div className="studio-toolbar-row">
+            <Button asChild variant="outline" tone="neutral">
+              <NavLink to="/templates">Browse all templates</NavLink>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="themes" className="studio-section" aria-labelledby="themes-heading">
+        <div className="studio-container studio-container--wide studio-theme-callout" data-reveal="">
+          <div className="studio-theme-callout__lead">
+            <SectionHeading sectionId="themes" name="themes" level={2} size={2}>
+              One provider, every visual axis
+            </SectionHeading>
+            <Text tone="secondary" className="studio-prose">
+              Compare the package’s ten semantic colour presets, light and dark modes, density, shape and contrast on a
+              complete interface. The selected configuration becomes a shareable URL and paste-ready provider code.
+            </Text>
+            <Button asChild>
+              <NavLink to="/themes">Open Theme Lab</NavLink>
+            </Button>
+          </div>
+          <div className="studio-theme-callout__presets" aria-label="Available colour presets">
+            {THEME_NAMES.map((name) => (
+              <span key={name} className="ac-root studio-theme-chip" data-ac-mode="light" data-ac-theme={name}>
+                <span className="studio-theme-chip__dot" aria-hidden="true" />
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 

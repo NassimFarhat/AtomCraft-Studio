@@ -1,4 +1,4 @@
-﻿import { Field, SearchField, Select } from "@atomscraft/react";
+import { Field, SearchField, SelectMenu } from "@atomscraft/react";
 import type { AtomicLevel } from "@atomcraft-studio/shared";
 import { LEVEL_LABELS, LEVEL_ORDER, categories } from "@/registry";
 import type { CatalogueFilter } from "@/registry";
@@ -28,27 +28,27 @@ export function CatalogueFilters({ filter, onChange, resultsId }: CatalogueFilte
         />
       </Field>
       <Field label="Atomic level">
-        <Select
+        <SelectMenu
           value={filter.level}
-          onChange={(event) => onChange({ ...filter, level: event.target.value as AtomicLevel | "all" })}
-        >
-          <option value="all">All levels</option>
-          {LEVEL_ORDER.filter((level) => level !== "other").map((level) => (
-            <option key={level} value={level}>
-              {LEVEL_LABELS[level]}
-            </option>
-          ))}
-        </Select>
+          options={[
+            { value: "all", label: "All levels" },
+            ...LEVEL_ORDER.filter((level) => level !== "other").map((level) => ({
+              value: level,
+              label: LEVEL_LABELS[level],
+            })),
+          ]}
+          onValueChange={(value) => onChange({ ...filter, level: (value ?? "all") as AtomicLevel | "all" })}
+        />
       </Field>
       <Field label="Category">
-        <Select value={filter.category} onChange={(event) => onChange({ ...filter, category: event.target.value })}>
-          <option value="all">All categories</option>
-          {categories().map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </Select>
+        <SelectMenu
+          value={filter.category}
+          options={[
+            { value: "all", label: "All categories" },
+            ...categories().map((category) => ({ value: category, label: category })),
+          ]}
+          onValueChange={(value) => onChange({ ...filter, category: value ?? "all" })}
+        />
       </Field>
     </form>
   );
