@@ -18,9 +18,22 @@
       }
     },
     {
-      "source": "/(.*)",
+      "source": "/assets/(.*)",
       "destination": {
         "service": "atomcraft-frontend"
+      }
+    },
+    {
+      "source": "/(favicon.svg|manifest.webmanifest|apple-touch-icon.png|robots.txt)",
+      "destination": {
+        "service": "atomcraft-frontend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "atomcraft-frontend",
+        "path": "/index.html"
       }
     }
   ]
