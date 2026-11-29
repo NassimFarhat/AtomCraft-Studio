@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "atomcraft-backend": {
+      "root": "AtomCraft-Backend",
+      "entrypoint": "src/main.ts"
+    },
+    "atomcraft-frontend": {
+      "root": "AtomCraft-Frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(auth|users|plans|compositions|ai)(.*)",
+      "destination": {
+        "service": "atomcraft-backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "atomcraft-frontend"
+      }
+    }
+  ]
+}

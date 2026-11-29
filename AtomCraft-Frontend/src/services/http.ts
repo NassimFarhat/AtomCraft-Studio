@@ -1,8 +1,12 @@
 import type { ApiErrorBody } from "@/types";
 
-/** The API base URL is configurable so the frontend can talk to Nest or to WireMock. */
-export const API_URL: string =
-  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "http://localhost:3000";
+/**
+ * The API base URL is configurable for local development and external API hosts.
+ * Production Services deployments use the same origin, so browser requests are
+ * routed to Nest by the root vercel.json without a second public domain.
+ */
+const configuredApiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
+export const API_URL: string = configuredApiUrl ?? (import.meta.env.DEV ? "http://localhost:3000" : "");
 
 export class ApiError extends Error {
   readonly status: number;
