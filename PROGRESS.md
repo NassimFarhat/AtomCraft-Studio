@@ -77,6 +77,10 @@ Updated 2026-11-29. This tracks the Studio audit and implementation pass on the
   override.
 - Replaced native browser title hints on the GitHub and npm navbar actions with
   the published AtomCraft `Tooltip` primitive.
+- Reworked the sign-in and registration experience into a branded responsive
+  layout with an AtomCraft Studio introduction panel, token-based surface
+  treatment, clearer account hierarchy, and an honest low-emphasis Google
+  sign-in coming-soon state.
 - Added a shared Studio breadcrumb wrapper built from AtomCraft's published
   `Breadcrumb` molecule and applied it to the component catalogue, component
   details, Templates, Theme Lab, Pricing, and Projects pages.

@@ -1,9 +1,10 @@
 ﻿import { useState } from "react";
 import type { FormEvent } from "react";
-import { Alert, Button, Field, Heading, Input, PasswordInput, Text } from "@atomscraft/react";
+import { Alert, Badge, Button, Field, Heading, Input, PasswordInput, Text } from "@atomscraft/react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { authActions, login, register } from "@/features/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { BrandMark } from "@/atoms/BrandMark";
 import { useEffect } from "react";
 
 export interface AuthFormProps {
@@ -60,70 +61,96 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <form
-      className="studio-auth studio-panel"
-      onSubmit={(event) => void submit(event)}
-      noValidate
-      aria-labelledby="auth-heading"
-    >
-      <Heading id="auth-heading" level={1} size="4">
-        {isRegister ? "Create your free account" : "Sign in"}
-      </Heading>
-      <Text tone="secondary">
-        {isRegister ? "Save compositions and use the AI assistant." : "Welcome back. Pick up where you left off."}
-      </Text>
-      {error ? (
-        <Alert tone="danger" title={isRegister ? "Could not create the account" : "Could not sign in"} role="alert">
-          {error}
-        </Alert>
-      ) : null}
-      {isRegister ? (
-        <Field label="Name" required {...(errors.displayName ? { error: errors.displayName } : {})}>
+    <div className="studio-auth-layout">
+      <aside className="studio-auth-aside" aria-labelledby="auth-aside-heading">
+        <div className="studio-auth-aside__brand">
+          <BrandMark size={40} />
+          <span>
+            AtomCraft <span className="studio-brand__studio">Studio</span>
+          </span>
+        </div>
+        <Badge variant="soft" tone="primary">
+          Design with the real system
+        </Badge>
+        <Heading id="auth-aside-heading" level={2} size="2">
+          From idea to interface, without starting from scratch.
+        </Heading>
+        <Text tone="secondary">
+          Compose with published AtomCraft components, tune your theme, and keep every decision ready to ship.
+        </Text>
+        <ul className="studio-auth-aside__list">
+          <li>Explore the complete component catalogue</li>
+          <li>Build reusable compositions in Studio</li>
+          <li>Export React code using AtomCraft packages</li>
+        </ul>
+      </aside>
+
+      <form
+        className="studio-auth studio-panel"
+        onSubmit={(event) => void submit(event)}
+        noValidate
+        aria-labelledby="auth-heading"
+      >
+        <div className="studio-auth__header">
+          <Heading id="auth-heading" level={1} size="4">
+            {isRegister ? "Create your free account" : "Sign in"}
+          </Heading>
+          <Text tone="secondary">
+            {isRegister ? "Save compositions and use the AI assistant." : "Welcome back. Pick up where you left off."}
+          </Text>
+        </div>
+        {error ? (
+          <Alert tone="danger" title={isRegister ? "Could not create the account" : "Could not sign in"} role="alert">
+            {error}
+          </Alert>
+        ) : null}
+        {isRegister ? (
+          <Field label="Name" required {...(errors.displayName ? { error: errors.displayName } : {})}>
+            <Input
+              autoComplete="name"
+              value={values.displayName}
+              onChange={(event) => setValues({ ...values, displayName: event.target.value })}
+            />
+          </Field>
+        ) : null}
+        <Field label="Email" required {...(errors.email ? { error: errors.email } : {})}>
           <Input
-            autoComplete="name"
-            value={values.displayName}
-            onChange={(event) => setValues({ ...values, displayName: event.target.value })}
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => setValues({ ...values, email: event.target.value })}
           />
         </Field>
-      ) : null}
-      <Field label="Email" required {...(errors.email ? { error: errors.email } : {})}>
-        <Input
-          type="email"
-          autoComplete="email"
-          value={values.email}
-          onChange={(event) => setValues({ ...values, email: event.target.value })}
-        />
-      </Field>
-      <Field
-        label="Password"
-        required
-        description={isRegister ? "At least 8 characters." : undefined}
-        {...(errors.password ? { error: errors.password } : {})}
-      >
-        <PasswordInput
-          autoComplete={isRegister ? "new-password" : "current-password"}
-          value={values.password}
-          onChange={(event) => setValues({ ...values, password: event.target.value })}
-        />
-      </Field>
-      <Button type="submit" loading={status === "loading"} block>
-        {isRegister ? "Create account" : "Sign in"}
-      </Button>
-      <Button
-        variant="outline"
-        tone="neutral"
-        disabled
-        block
-        title="Google sign-in is documented but not configured in this build"
-      >
-        Continue with Google (not configured)
-      </Button>
-      <Text size="sm" tone="secondary">
-        {isRegister ? "Already have an account? " : "New here? "}
-        <NavLink to={isRegister ? "/login" : "/register"} state={location.state}>
-          {isRegister ? "Sign in" : "Create an account"}
-        </NavLink>
-      </Text>
-    </form>
+        <Field
+          label="Password"
+          required
+          description={isRegister ? "At least 8 characters." : undefined}
+          {...(errors.password ? { error: errors.password } : {})}
+        >
+          <PasswordInput
+            autoComplete={isRegister ? "new-password" : "current-password"}
+            value={values.password}
+            onChange={(event) => setValues({ ...values, password: event.target.value })}
+          />
+        </Field>
+        <Button type="submit" loading={status === "loading"} block>
+          {isRegister ? "Create account" : "Sign in"}
+        </Button>
+        <div className="studio-auth__social">
+          <Button variant="outline" tone="neutral" disabled block aria-describedby="auth-google-note">
+            Continue with Google
+          </Button>
+          <Text id="auth-google-note" size="xs" tone="tertiary">
+            Google sign-in is coming soon.
+          </Text>
+        </div>
+        <Text size="sm" tone="secondary">
+          {isRegister ? "Already have an account? " : "New here? "}
+          <NavLink to={isRegister ? "/login" : "/register"} state={location.state}>
+            {isRegister ? "Sign in" : "Create an account"}
+          </NavLink>
+        </Text>
+      </form>
+    </div>
   );
 }
