@@ -1,0 +1,17 @@
+{
+  "name": "AtomCraft Studio",
+  "short_name": "AtomCraft",
+  "description": "Explore, tune and compose interfaces with AtomCraft components.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1014",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

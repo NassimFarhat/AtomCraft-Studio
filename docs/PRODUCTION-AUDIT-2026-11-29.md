@@ -71,6 +71,12 @@ before it can be rendered or sent to the AI route.
   design-system interaction model.
 - Internal library and account surfaces use one shared Studio breadcrumb built
   from AtomCraft's `Breadcrumb` molecule, with proper current-page semantics.
+- The Studio now ships the current AtomCraft atom favicon, web manifest, and
+  Apple touch icon metadata. Route content, header resource actions, and
+  clickable catalogue previews have restrained token-driven motion, while the
+  existing reduced-motion rule disables all animation and transitions.
+- GitHub and npm navbar actions use the published AtomCraft `Tooltip` instead
+  of native browser title popups, keeping the interaction language consistent.
 - The navbar calls the destination “Theme Lab” and exposes accessible GitHub
   repository and npm package actions without hiding the destinations behind
   ambiguous icons.
@@ -140,6 +146,8 @@ code updates, and mobile overflow checks all behaved as expected.
 
 - Shared generation, build, typecheck, and 23 tests passed.
 - Frontend typecheck, lint, 44 tests, and production build passed.
+- The frontend build includes the favicon and manifest assets and passed after
+  the motion and interaction polish pass.
 - Backend lint, typecheck, build, 3 unit tests, and 21 SQLite e2e tests passed.
 - `npm audit --audit-level=high` reported zero vulnerabilities in the audited
   Studio packages.
@@ -187,5 +195,6 @@ registry-heavy and editor-only code further.
 - Deployment: [DEPLOYMENT.md](DEPLOYMENT.md)
 - Authentication limitations: [AUTH.md](AUTH.md)
 
-No commit, push, deployment, npm publish, or release-state change was performed
-as part of this audit.
+No deployment, npm publish, or release-state change was performed as part of
+this audit. The implementation changes are committed and pushed separately in
+the Studio repository after verification.

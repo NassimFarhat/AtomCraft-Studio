@@ -1,7 +1,7 @@
 # AtomCraft Studio: progress
 
-Updated 2026-11-29. This is a local, uncommitted audit and implementation pass on
-the `main` branch. No package was published, deployed, pushed, or released.
+Updated 2026-11-29. This tracks the Studio audit and implementation pass on the
+`main` branch. No package was published, deployed, or released.
 
 ## Current architecture
 
@@ -65,6 +65,13 @@ the `main` branch. No package was published, deployed, pushed, or released.
 - Replaced the browser-native card `title` hint with the published AtomCraft
   `Tooltip`, so component documentation affordances use the same hover, focus,
   positioning, and semantic tooltip behavior as the rest of the system.
+- Replaced the legacy lightning favicon with the current AtomCraft atom mark,
+  added an installable web manifest and Apple touch icon metadata, and added a
+  branded page entrance animation plus subtle header-resource and catalogue
+  preview motion. All motion remains covered by the existing reduced-motion
+  override.
+- Replaced native browser title hints on the GitHub and npm navbar actions with
+  the published AtomCraft `Tooltip` primitive.
 - Added a shared Studio breadcrumb wrapper built from AtomCraft's published
   `Breadcrumb` molecule and applied it to the component catalogue, component
   details, Templates, Theme Lab, Pricing, and Projects pages.

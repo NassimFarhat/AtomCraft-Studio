@@ -28,6 +28,10 @@ body {
   outline: none;
 }
 
+.studio-main > * {
+  animation: studio-page-in var(--ac-duration-slow) var(--ac-easing-decelerate) both;
+}
+
 .studio-route-loading {
   display: grid;
   place-items: center;
@@ -258,6 +262,17 @@ body {
   gap: var(--ac-space-1);
   color: inherit;
   text-decoration: none;
+}
+
+.studio-header__resource {
+  transition:
+    background-color var(--ac-duration-normal) var(--ac-easing-smooth),
+    color var(--ac-duration-normal) var(--ac-easing-smooth),
+    transform var(--ac-duration-normal) var(--ac-easing-smooth);
+}
+
+.studio-header__resource:hover {
+  transform: translateY(-1px);
 }
 
 .studio-header__resource-mark {
@@ -653,6 +668,13 @@ body {
   }
 }
 
+@keyframes studio-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ac-space-3));
+  }
+}
+
 @keyframes studio-drift {
   to {
     transform: translate3d(8%, 6%, 0) scale(1.1);
@@ -903,6 +925,9 @@ body {
   padding: var(--ac-space-4);
   background: var(--ac-color-bg-subtle);
   border-block-end: var(--ac-border-width-1) solid var(--ac-color-border-subtle);
+  transition:
+    background-color var(--ac-duration-normal) var(--ac-easing-smooth),
+    transform var(--ac-duration-normal) var(--ac-easing-smooth);
 }
 
 .studio-card__preview .ac-root {
@@ -1585,6 +1610,16 @@ body {
 
 .studio-card--clickable {
   cursor: pointer;
+}
+
+.studio-card--clickable:hover .studio-card__preview,
+.studio-card--clickable:focus-within .studio-card__preview {
+  background: var(--ac-color-bg-surface);
+  transform: scale(1.01);
+}
+
+.studio-card--clickable:active {
+  transform: translateY(-1px) scale(0.995);
 }
 
 .studio-card:hover,

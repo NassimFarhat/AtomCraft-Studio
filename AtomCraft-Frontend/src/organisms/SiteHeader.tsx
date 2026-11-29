@@ -12,6 +12,7 @@ import {
   IconUser,
   NavItem,
   ThemeSwitcher,
+  Tooltip,
 } from "@atomscraft/react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { PLANS } from "@atomcraft-studio/shared";
@@ -43,15 +44,17 @@ export function SiteHeader() {
   const links = user ? [...NAV, { to: "/projects", label: "Projects" }] : NAV;
 
   const externalLinks = EXTERNAL_LINKS.map((link) => (
-    <Button key={link.href} asChild variant="ghost" tone="neutral" size="sm" className="studio-header__resource">
-      <a href={link.href} target="_blank" rel="noreferrer" title={link.label}>
-        <span className="studio-header__resource-mark" aria-hidden="true">
-          {link.mark === "GH" ? <GitHubMark /> : link.mark}
-        </span>
-        <span className="studio-header__resource-label">{link.mark === "GH" ? "GitHub" : "Package"}</span>
-        <IconExternalLink aria-hidden="true" />
-      </a>
-    </Button>
+    <Tooltip key={link.href} content={link.label}>
+      <Button asChild variant="ghost" tone="neutral" size="sm" className="studio-header__resource">
+        <a href={link.href} target="_blank" rel="noreferrer">
+          <span className="studio-header__resource-mark" aria-hidden="true">
+            {link.mark === "GH" ? <GitHubMark /> : link.mark}
+          </span>
+          <span className="studio-header__resource-label">{link.mark === "GH" ? "GitHub" : "Package"}</span>
+          <IconExternalLink aria-hidden="true" />
+        </a>
+      </Button>
+    </Tooltip>
   ));
 
   const account = user ? (
